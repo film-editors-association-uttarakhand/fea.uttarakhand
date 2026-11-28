@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certifications | FEA</title>
+    <link rel="icon" type="image/png" href="1000021500-modified.png">
+    <meta property="og:title" content="Certifications | FEA Uttarakhand">
+    <meta property="og:description" content="430+ Official FEA Uttarakhand post-production, design, VFX, and technical mastery certifications.">
+    <meta property="og:image" content="1000021500-modified.png">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+<div id="site-header"></div>
+
+    <div class="page-header">
+        <h1>Official FEA Certifications</h1>
+        <p style="color: var(--text-muted); margin-top: 10px;">Explore 430+ official post-production, design, VFX, audio, and pipeline mastery credentials. Click any certification to view prerequisites and assessment criteria.</p>
+        <div class="divider"></div>
+    </div>
+
+    <div class="voting-controls">
+        <div class="voting-stats-bar">
+            <div class="stat-pill">Official Credentials: <strong id="certs-total-count">430</strong></div>
+            <div class="stat-pill">Showing: <strong id="certs-showing-count">430</strong></div>
+            <div class="stat-pill">Specialization Tracks: <strong>4</strong></div>
+        </div>
+
+        <div class="filter-tabs" id="certs-filters">
+            <button class="filter-btn active" data-track="all">All Tracks</button>
+            <button class="filter-btn" data-track="elite">Elite Master</button>
+            <button class="filter-btn" data-track="video">Video Editing</button>
+            <button class="filter-btn" data-track="design">Graphic Design</button>
+            <button class="filter-btn" data-track="tech">VFX, Audio &amp; Tech</button>
+        </div>
+
+        <div class="level-filter-bar" id="certs-level-filters">
+            <button class="level-pill-btn active" data-level="all">All Levels</button>
+            <button class="level-pill-btn" data-level="Master">Master</button>
+            <button class="level-pill-btn" data-level="Expert">Expert</button>
+            <button class="level-pill-btn" data-level="Advanced">Advanced</button>
+            <button class="level-pill-btn" data-level="Specialist">Specialist</button>
+            <button class="level-pill-btn" data-level="Core">Core</button>
+            <button class="level-pill-btn" data-level="Business">Business</button>
+        </div>
+
+        <input type="text" id="certs-search" class="vote-search" placeholder="Search 430+ certifications by title, ID (e.g. FEA-M01), or skill...">
+    </div>
+
+    <p id="certs-empty-state" class="empty-search-msg" style="display: none;">No matching certifications found.</p>
+
+    <div id="certs-dynamic-container"></div>
+
+    <!-- Interactive Certification Detail & Assessment Modal -->
+    <div id="cert-detail-modal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 720px; text-align: left;">
+            <span class="close-btn" id="close-cert-detail-modal">×</span>
+            <div class="notice-modal-meta">
+                <span id="cert-modal-id" class="member-id-pill">FEA-M01</span>
+                <span id="cert-modal-level" class="notice-badge">Level: Master</span>
+            </div>
+            <p id="cert-modal-track" style="color: var(--gold-light); font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; font-weight: 700;">Track</p>
+            <h2 id="cert-modal-title" style="font-size: 1.7rem; color: #fff; line-height: 1.25;">Certification Title</h2>
+            <div class="divider" style="margin: 16px 0 18px;"></div>
+            <p id="cert-modal-desc" style="color: rgba(255,255,255,0.88); font-size: 0.96rem; line-height: 1.75;"></p>
+
+            <div class="cert-dossier-box">
+                <h4>Eligibility &amp; Prerequisites</h4>
+                <p id="cert-modal-prereq" style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6;"></p>
+            </div>
+
+            <div class="cert-dossier-box">
+                <h4>Assessment Dossier Requirements (Winter 2026)</h4>
+                <ul class="cert-dossier-list">
+                    <li>• Unwatermarked project breakdown or final rendered master deliverable.</li>
+                    <li>• Timeline screenshots, color node-tree exports, or layered PSD/Nuke script proof.</li>
+                    <li>• Short technical workflow statement explaining software stack and creative decisions.</li>
+                    <li>• Blind evaluation conducted by a 3-member FEA Directorate Review Panel.</li>
+                </ul>
+            </div>
+
+            <div class="notice-modal-footer">
+                <span style="font-size: 0.76rem; color: var(--text-muted);">Official Credential • FEA Uttarakhand</span>
+                <a id="cert-modal-apply-btn" href="mailto:fea.uttarakhand@gmail.com" class="glass-btn" style="text-decoration: none; text-align: center;">Apply for Assessment ↗</a>
+            </div>
+        </div>
+    </div>
+
+<div id="site-modals"></div>
+<div id="site-footer"></div>
+
+<script src="components.js?v=1"></script>
+<script src="script.js?v=9"></script>
+<script src="certifications.js?v=1"></script>
+</body>
+</html>

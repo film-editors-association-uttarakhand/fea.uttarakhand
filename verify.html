@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Member ID | FEA Uttarakhand</title>
+    <link rel="icon" type="image/png" href="1000021500-modified.png">
+    <meta property="og:title" content="Verify Member ID | FEA Uttarakhand">
+    <meta property="og:description" content="Official Member ID Verification Portal for the Film Editor's Association, Uttarakhand.">
+    <meta property="og:image" content="1000021500-modified.png">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body class="theme-verify">
+<div id="site-header"></div>
+
+<div class="page-header">
+    <h1>Official Member Verification</h1>
+    <p style="color: var(--text-muted); margin-top: 10px;">Enter an official FEA Member ID (e.g., FEA-CC1794, FEA-ED2481, FEA-GD5724) to check credentials and extend validity up to 2027.</p>
+    <div class="divider"></div>
+</div>
+
+<section class="verify-section">
+    <div class="verify-box">
+        <span class="corner-mark tl"></span>
+        <span class="corner-mark br"></span>
+
+        <form id="verify-form" class="verify-form">
+            <input type="text" id="verify-input" class="glass-input" placeholder="Enter Member ID (e.g. FEA-ED2481)" required autocomplete="off">
+            <button type="submit" class="glass-btn">Check ID</button>
+        </form>
+
+        <div class="verify-hints">
+            <span>Prefix Guide:</span>
+            <code>FEA-CC####</code> Core Committee &nbsp;•&nbsp;
+            <code>FEA-ED####</code> Editorial &nbsp;•&nbsp;
+            <code>FEA-GD####</code> Graphic Design
+        </div>
+
+        <div id="verify-result" class="verify-result"></div>
+    </div>
+</section>
+
+<!-- ADMIN VERIFICATION AUDIT SECTION -->
+<section class="admin-audit-section">
+    <div class="admin-audit-toolbar">
+        <div id="verify-admin-session" class="admin-session-pill" style="display: none;">
+            <span class="live-dot"></span>
+            <span id="verify-admin-label">Admin Authenticated</span>
+        </div>
+        <div class="admin-btn-group">
+            <button type="button" id="open-verify-admin-btn" class="share-ballot-btn">🔒 Admin Verification Audit</button>
+            <button type="button" id="export-audit-csv-btn" class="share-ballot-btn" style="display: none;">⬇ Export Audit CSV</button>
+            <button type="button" id="verify-admin-logout-btn" class="back-btn" style="display: none; margin-bottom: 0;">Logout</button>
+        </div>
+    </div>
+
+    <div id="admin-audit-panel" class="admin-audit-panel" style="display: none;">
+        <div class="audit-header">
+            <h2>Member Verification Audit (2026–2027)</h2>
+            <p style="color: var(--text-muted); font-size: 0.88rem;">Live status of all 46 registered FEA Uttarakhand members.</p>
+        </div>
+
+        <div class="voting-stats-bar" style="margin: 22px auto;">
+            <div class="stat-pill">Total Members: <strong id="audit-total-count">46</strong></div>
+            <div class="stat-pill">Verified (2027): <strong id="audit-verified-count" style="-webkit-text-fill-color: #4ade80;">0</strong></div>
+            <div class="stat-pill">Not Verified (2026): <strong id="audit-unverified-count" style="-webkit-text-fill-color: #fbbf24;">46</strong></div>
+        </div>
+
+        <div class="audit-controls">
+            <div class="filter-tabs" id="audit-status-filters">
+                <button type="button" class="filter-btn active" data-audit-filter="all">All Members</button>
+                <button type="button" class="filter-btn" data-audit-filter="verified">Verified (2027)</button>
+                <button type="button" class="filter-btn" data-audit-filter="unverified">Not Verified (2026)</button>
+            </div>
+            <input type="text" id="audit-search-input" class="vote-search" placeholder="Search by ID, name, role, or directorate...">
+        </div>
+
+        <div class="audit-table-wrap">
+            <table class="audit-table">
+                <thead>
+                    <tr>
+                        <th>Member ID</th>
+                        <th>Name &amp; Role</th>
+                        <th>Directorate</th>
+                        <th>Status</th>
+                        <th>Validity</th>
+                        <th>Verified On</th>
+                    </tr>
+                </thead>
+                <tbody id="audit-table-body"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Verify Admin Login Modal (Firebase Auth) -->
+<div id="verify-admin-login-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 480px; text-align: center;">
+        <span class="close-btn" id="close-verify-admin-login">×</span>
+        <div class="modal-header">
+            <h2>Admin Audit Login</h2>
+            <p style="color: var(--accent-gold); font-size: 0.85rem; margin-top: 6px;">Sign in with your Firebase Admin account to view verification status.</p>
+            <div class="divider" style="margin-bottom: 24px;"></div>
+        </div>
+        <form id="verify-admin-login-form" style="display: flex; flex-direction: column; gap: 14px; text-align: left;">
+            <label class="admin-field-label">Admin ID (cc, ed, or gd)</label>
+            <input type="text" id="verify-admin-email" class="glass-input" placeholder="e.g. cc or cc@fea.in" required autocomplete="username">
+
+            <label class="admin-field-label">Password</label>
+            <div class="password-input-wrap">
+                <input type="password" id="verify-admin-pass" class="glass-input" placeholder="Enter Firebase Admin Password" required autocomplete="current-password" style="padding-right: 76px;">
+                <button type="button" id="toggle-verify-admin-pass" class="toggle-pass-btn">Show</button>
+            </div>
+
+            <p id="verify-admin-error" class="admin-error-msg" style="display: none;"></p>
+            <button type="submit" class="glass-btn" style="width: 100%; margin-top: 6px;">Sign In &amp; View Audit</button>
+        </form>
+    </div>
+</div>
+
+<div id="site-modals"></div>
+<div id="vote-toast" class="vote-toast"></div>
+<div id="site-footer"></div>
+
+<script src="components.js?v=1"></script>
+<script src="script.js?v=15"></script>
+</body>
+</html>
