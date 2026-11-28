@@ -2820,3 +2820,30 @@ body.theme-voting {
     color: var(--gold-light);
     white-space: nowrap;
 }
+/* =========================================================
+ADMIN PORTAL — OBSIDIAN AMBER THEME & DASHBOARD GRID
+   ========================================================= */
+body.theme-admin {
+    --bg-color: #0b0704;
+    --obsidian: #140c06;
+    --obsidian-elevated: #1e1309;
+    --accent-gold: #f59e0b;
+    --gold-light: #fde68a;
+    --gold-mid: #f59e0b;
+    --gold-deep: #b45309;
+    --gold-gradient: linear-gradient(135deg, #fde68a 0%, #f59e0b 50%, #b45309 100%);
+    --theme-rgb: 245, 158, 11;
+    --accent-glow: rgba(245, 158, 11, 0.18);
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(217, 119, 6, 0.08), transparent 42%),
+        radial-gradient(circle at 50% 0%, #241508 0%, #0b0704 72%);
+}
+
+.admin-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 820px;
+    margin: 0 auto;
+}
