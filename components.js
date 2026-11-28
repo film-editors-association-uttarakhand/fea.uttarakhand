@@ -29,6 +29,7 @@
             <li><a href="voting.html"${activeClass('voting.html')}>Voting 2026</a></li>
             <li><a href="certifications.html"${activeClass('certifications.html')}>Certifications</a></li>
             <li><a href="verify.html"${activeClass('verify.html')}>Verify ID</a></li>
+            <li><a href="admin.html"${activeClass('admin.html')}>Admin</a></li>
             <li><a href="#" class="join-trigger">Join FEA</a></li>
         </ul>
     </nav>
@@ -99,7 +100,7 @@
                         <option value="General Member">General Member</option>
                         <option value="Editorial Directorate (FEA-ED)">Editorial Directorate (FEA-ED)</option>
                         <option value="Creative Directorate (FEA-GD)">Creative Directorate (FEA-GD)</option>
-                        <option value="VFX, Audio & Technical Specialist">VFX, Audio &amp; Technical Specialist</option>
+                        <option value="VFX, Audio & Technical Specialist">VFX, Audio & Technical Specialist</option>
                         <option value="Studio / Production House Affiliate">Studio / Production House Affiliate</option>
                     </select>
                     <p class="join-exp-note">* Note: All categories except General Member require up to 3 years of experience.</p>
