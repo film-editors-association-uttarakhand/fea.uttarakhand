@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | FEA Uttarakhand</title>
+    <link rel="icon" type="image/png" href="1000021500-modified.png">
+    <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body class="theme-notices">
+<div id="site-header"></div>
+
+<div class="page-header">
+    <h1>FEA Admin Portal</h1>
+    <p style="color: var(--text-muted); margin-top: 10px;">Unified control center for Notice Management & Member ID Verification Audit.</p>
+    <div class="divider"></div>
+</div>
+
+<!-- LOGIN VIEW -->
+<section id="admin-login-section" class="verify-section" style="max-width: 520px;">
+    <div class="verify-box">
+        <span class="corner-mark tl"></span>
+        <span class="corner-mark br"></span>
+        <h2 style="text-align: center; font-size: 1.5rem; margin-bottom: 6px;">Authorized Official Login</h2>
+        <p style="text-align: center; color: var(--accent-gold); font-size: 0.82rem; margin-bottom: 22px;">Single login unlocks Notices & Verification Audit</p>
+
+        <form id="unified-admin-login-form" style="display: flex; flex-direction: column; gap: 15px;">
+            <div>
+                <label class="admin-field-label">Admin Wing</label>
+                <select id="unified-role-select" class="glass-input" required>
+                    <option value="" disabled selected>Select Admin Category</option>
+                    <option value="Core Committee">1. Core Committee Member</option>
+                    <option value="Editorial Directorate">2. Editorial Directorate</option>
+                    <option value="Graphic Designer">3. Graphic Designer</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="admin-field-label">Admin ID (cc, ed, or gd)</label>
+                <input type="text" id="unified-id-input" class="glass-input" placeholder="e.g. cc, ed, or gd" required autocomplete="username">
+            </div>
+
+            <div>
+                <label class="admin-field-label">Passcode</label>
+                <div class="password-input-wrap">
+                    <input type="password" id="unified-pass-input" class="glass-input" placeholder="Enter Admin Passcode" required autocomplete="current-password" style="padding-right: 76px;">
+                    <button type="button" id="toggle-unified-pass" class="toggle-pass-btn">Show</button>
+                </div>
+            </div>
+
+            <p id="unified-login-error" class="admin-error-msg" style="display: none;"></p>
+            <button type="submit" class="glass-btn" style="width: 100%; margin-top: 6px;">Sign In to Admin Portal</button>
+        </form>
+    </div>
+</section>
+
+<!-- DASHBOARD VIEW (SHOWN AFTER LOGIN) -->
+<section id="admin-dashboard-section" class="admin-audit-section" style="display: none; margin-top: 0;">
+    <div class="admin-audit-toolbar">
+        <div class="admin-session-pill">
+            <span class="live-dot"></span>
+            <span id="unified-session-label">Admin Logged In</span>
+        </div>
+        <div class="admin-btn-group">
+            <a href="notices.html" class="glass-btn" style="text-decoration: none; text-align: center;">📢 Manage Notices ↗</a>
+            <button type="button" id="unified-export-csv-btn" class="share-ballot-btn">⬇ Export Audit CSV</button>
+            <button type="button" id="unified-logout-btn" class="back-btn" style="margin-bottom: 0;">Logout</button>
+        </div>
+    </div>
+
+    <div class="admin-audit-panel">
+        <div class="audit-header">
+            <h2>Member Verification Audit (2026–2027)</h2>
+            <p style="color: var(--text-muted); font-size: 0.88rem;">Live status of all 46 registered FEA Uttarakhand members.</p>
+        </div>
+
+        <div class="voting-stats-bar" style="margin: 22px auto;">
+            <div class="stat-pill">Total Members: <strong id="audit-total-count">46</strong></div>
+            <div class="stat-pill">Verified (2027): <strong id="audit-verified-count" style="-webkit-text-fill-color: #4ade80;">0</strong></div>
+            <div class="stat-pill">Not Verified (2026): <strong id="audit-unverified-count" style="-webkit-text-fill-color: #fbbf24;">46</strong></div>
+        </div>
+
+        <div class="audit-controls">
+            <div class="filter-tabs" id="audit-status-filters">
+                <button type="button" class="filter-btn active" data-audit-filter="all">All Members</button>
+                <button type="button" class="filter-btn" data-audit-filter="verified">Verified (2027)</button>
+                <button type="button" class="filter-btn" data-audit-filter="unverified">Not Verified (2026)</button>
+            </div>
+            <input type="text" id="audit-search-input" class="vote-search" placeholder="Search by ID, name, role, or directorate...">
+        </div>
+
+        <div class="audit-table-wrap">
+            <table class="audit-table">
+                <thead>
+                    <tr>
+                        <th>Member ID</th>
+                        <th>Name & Role</th>
+                        <th>Directorate</th>
+                        <th>Status</th>
+                        <th>Validity</th>
+                        <th>Verified On</th>
+                    </tr>
+                </thead>
+                <tbody id="audit-table-body"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<div id="site-modals"></div>
+<div id="vote-toast" class="vote-toast"></div>
+<div id="site-footer"></div>
+
+<script src="components.js?v=2"></script>
+<script src="script.js?v=17"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>
