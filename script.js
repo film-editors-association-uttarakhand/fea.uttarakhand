@@ -913,47 +913,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     e.target.reset();
                     adminLoginModal.classList.remove('active');
                     document.body.style.overflow = 'auto';
-                    // --- Live Verification Deadline Countdown (5 DEC 2026, 11:59 PM IST) ---
-        const vCdBar = document.getElementById('verify-countdown-bar');
-        const vCdLabel = document.getElementById('verify-countdown-label');
-        const vCdDigits = document.getElementById('verify-countdown-digits');
-        const vCdDays = document.getElementById('vcd-days');
-        const vCdHours = document.getElementById('vcd-hours');
-        const vCdMins = document.getElementById('vcd-mins');
-        const vCdSecs = document.getElementById('vcd-secs');
-        let vWasClosed = isVerifyClosed();
-
-        function updateVerifyCountdown() {
-            if (!vCdBar) return;
-            const closed = isVerifyClosed();
-            const diff = Math.max(0, new Date(VERIFY_DEADLINE).getTime() - Date.now());
-
-            if (closed) {
-                vCdBar.classList.add('sealed');
-                if (vCdLabel) vCdLabel.innerText = '🔒 VERIFICATION DEADLINE PASSED (5 DEC 2026 • 11:59 PM IST)';
-                if (vCdDigits) vCdDigits.style.display = 'none';
-                if (!vWasClosed) {
-                    vWasClosed = true;
-                    if (currentLookupId) runVerification(currentLookupId);
-                }
-                return;
-            }
-
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const mins = Math.floor((diff / (1000 * 60)) % 60);
-            const secs = Math.floor((diff / 1000) % 60);
-
-            if (vCdDays) vCdDays.innerText = String(days).padStart(2, '0');
-            if (vCdHours) vCdHours.innerText = String(hours).padStart(2, '0');
-            if (vCdMins) vCdMins.innerText = String(mins).padStart(2, '0');
-            if (vCdSecs) vCdSecs.innerText = String(secs).padStart(2, '0');
-        }
-
-        updateVerifyCountdown();
-        setInterval(updateVerifyCountdown, 1000);
-
-        updateVerifyAdminUI();
+                    updateVerifyAdminUI();
                     showVerifyToast(`Admin Audit Unlocked — ${matched.wing}`);
                 } else if (adminErrorEl) {
                     adminErrorEl.innerText = "Invalid Admin ID or Password.";
@@ -1015,6 +975,46 @@ document.addEventListener('DOMContentLoaded', () => {
                 renderAuditTable();
             });
         }
+
+        // --- Live Verification Deadline Countdown (5 DEC 2026, 11:59 PM IST) ---
+        const vCdBar = document.getElementById('verify-countdown-bar');
+        const vCdLabel = document.getElementById('verify-countdown-label');
+        const vCdDigits = document.getElementById('verify-countdown-digits');
+        const vCdDays = document.getElementById('vcd-days');
+        const vCdHours = document.getElementById('vcd-hours');
+        const vCdMins = document.getElementById('vcd-mins');
+        const vCdSecs = document.getElementById('vcd-secs');
+        let vWasClosed = isVerifyClosed();
+
+        function updateVerifyCountdown() {
+            if (!vCdBar) return;
+            const closed = isVerifyClosed();
+            const diff = Math.max(0, new Date(VERIFY_DEADLINE).getTime() - Date.now());
+
+            if (closed) {
+                vCdBar.classList.add('sealed');
+                if (vCdLabel) vCdLabel.innerText = '🔒 VERIFICATION DEADLINE PASSED (5 DEC 2026 • 11:59 PM IST)';
+                if (vCdDigits) vCdDigits.style.display = 'none';
+                if (!vWasClosed) {
+                    vWasClosed = true;
+                    if (currentLookupId) runVerification(currentLookupId);
+                }
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            if (vCdDays) vCdDays.innerText = String(days).padStart(2, '0');
+            if (vCdHours) vCdHours.innerText = String(hours).padStart(2, '0');
+            if (vCdMins) vCdMins.innerText = String(mins).padStart(2, '0');
+            if (vCdSecs) vCdSecs.innerText = String(secs).padStart(2, '0');
+        }
+
+        updateVerifyCountdown();
+        setInterval(updateVerifyCountdown, 1000);
 
         updateVerifyAdminUI();
 
