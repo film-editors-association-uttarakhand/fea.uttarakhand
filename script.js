@@ -591,6 +591,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (verifyForm && verifyInput && verifyResult) {
         const VERIFY_LOCAL_KEY = 'fea_2026_verifications_local_v1';
+        const VERIFY_DEADLINE = '2026-12-05T23:59:59+05:30';
+
+        function isVerifyClosed() {
+            return Date.now() >= new Date(VERIFY_DEADLINE).getTime();
+        }
         const firebaseConfig = {
             apiKey: "AIzaSyC7iCcElQL-XNuaGh6DRWVhc3phR-BYpV4",
             authDomain: "fea-voting2026.firebaseapp.com",
@@ -634,6 +639,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         async function markMemberVerified(member) {
+            if (isVerifyClosed()) {
+                showVerifyToast("Verification deadline (5 DEC 2026, 11:59 PM IST) has passed.");
+                return;
+            }
             const record = {
                 verified: true,
                 validUntil: "2027",
@@ -686,13 +695,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const verifyActionBar = isVerified
                     ? `<div class="verify-extended-banner">✓ Verified on <strong>${rec.verifiedDate || '2026'}</strong> — Membership validity is officially extended up to <strong>2027</strong>.</div>`
-                    : `<div class="verify-extend-box">
-                           <div>
-                               <strong>Extend Your Validity to 2027</strong>
-                               <p>This ID is currently valid only up to <strong>2026</strong>. Click below to complete your official verification and extend validity up to <strong>2027</strong>.</p>
-                           </div>
-                           <button type="button" id="confirm-verify-2027-btn" class="glass-btn">✓ Verify My ID (Extend to 2027)</button>
-                       </div>`;
+                    : (isVerifyClosed()
+                        ? `<div class="verify-extend-box" style="background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.45);">
+                               <div>
+                                   <strong style="color: #fca5a5;">🔒 Verification Window Closed (5 DEC 2026, 11:59 PM IST)</strong>
+                                   <p>This ID was not verified before the deadline. Validity remains limited to <strong>2026</strong> and no further extensions are permitted.</p>
+                               </div>
+                           </div>`
+                        : `<div class="verify-extend-box">
+                               <div>
+                                   <strong>Extend Your Validity to 2027</strong>
+                                   <p>This ID is currently valid only up to <strong>2026</strong>. Click below to complete your official verification and extend validity up to <strong>2027</strong>.</p>
+                               </div>
+                               <button type="button" id="confirm-verify-2027-btn" class="glass-btn">✓ Verify My ID (Extend to 2027)</button>
+                           </div>`);
 
                 verifyResult.innerHTML = `
                     <div class="verified-card">
@@ -897,7 +913,47 @@ document.addEventListener('DOMContentLoaded', () => {
                     e.target.reset();
                     adminLoginModal.classList.remove('active');
                     document.body.style.overflow = 'auto';
-                    updateVerifyAdminUI();
+                    // --- Live Verification Deadline Countdown (5 DEC 2026, 11:59 PM IST) ---
+        const vCdBar = document.getElementById('verify-countdown-bar');
+        const vCdLabel = document.getElementById('verify-countdown-label');
+        const vCdDigits = document.getElementById('verify-countdown-digits');
+        const vCdDays = document.getElementById('vcd-days');
+        const vCdHours = document.getElementById('vcd-hours');
+        const vCdMins = document.getElementById('vcd-mins');
+        const vCdSecs = document.getElementById('vcd-secs');
+        let vWasClosed = isVerifyClosed();
+
+        function updateVerifyCountdown() {
+            if (!vCdBar) return;
+            const closed = isVerifyClosed();
+            const diff = Math.max(0, new Date(VERIFY_DEADLINE).getTime() - Date.now());
+
+            if (closed) {
+                vCdBar.classList.add('sealed');
+                if (vCdLabel) vCdLabel.innerText = '🔒 VERIFICATION DEADLINE PASSED (5 DEC 2026 • 11:59 PM IST)';
+                if (vCdDigits) vCdDigits.style.display = 'none';
+                if (!vWasClosed) {
+                    vWasClosed = true;
+                    if (currentLookupId) runVerification(currentLookupId);
+                }
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            if (vCdDays) vCdDays.innerText = String(days).padStart(2, '0');
+            if (vCdHours) vCdHours.innerText = String(hours).padStart(2, '0');
+            if (vCdMins) vCdMins.innerText = String(mins).padStart(2, '0');
+            if (vCdSecs) vCdSecs.innerText = String(secs).padStart(2, '0');
+        }
+
+        updateVerifyCountdown();
+        setInterval(updateVerifyCountdown, 1000);
+
+        updateVerifyAdminUI();
                     showVerifyToast(`Admin Audit Unlocked — ${matched.wing}`);
                 } else if (adminErrorEl) {
                     adminErrorEl.innerText = "Invalid Admin ID or Password.";
