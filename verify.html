@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Member ID | FEA Uttarakhand</title>
+    <link rel="icon" type="image/png" href="1000021500-modified.png">
+    <meta property="og:title" content="Verify Member ID | FEA Uttarakhand">
+    <meta property="og:description" content="Official Member ID Verification Portal for the Film Editor's Association, Uttarakhand.">
+    <meta property="og:image" content="1000021500-modified.png">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body class="theme-verify">
+<div id="site-header"></div>
+
+<div class="page-header">
+    <h1>Official Member Verification</h1>
+    <p style="color: var(--text-muted); margin-top: 10px;">Enter an official FEA Member ID (e.g., FEA-CC1794, FEA-ED2481, FEA-GD5724) to check credentials and extend validity up to 2027.</p>
+    <div class="divider"></div>
+</div>
+
+<section class="verify-section">
+    <div id="verify-countdown-bar" class="voting-countdown-bar" style="margin-bottom: 24px;">
+        <span id="verify-countdown-label" class="countdown-status-label">⏳ VERIFICATION CLOSES IN (5 DEC • 11:59 PM IST)</span>
+        <div id="verify-countdown-digits" class="countdown-digits">
+            <div class="cd-unit"><strong id="vcd-days">00</strong><span>Days</span></div>
+            <div class="cd-unit"><strong id="vcd-hours">00</strong><span>Hours</span></div>
+            <div class="cd-unit"><strong id="vcd-mins">00</strong><span>Mins</span></div>
+            <div class="cd-unit"><strong id="vcd-secs">00</strong><span>Secs</span></div>
+        </div>
+    </div>
+
+    <div class="verify-box">
+        <span class="corner-mark tl"></span>
+        <span class="corner-mark br"></span>
+
+        <form id="verify-form" class="verify-form">
+            <input type="text" id="verify-input" class="glass-input" placeholder="Enter Member ID (e.g. FEA-ED2481)" required autocomplete="off">
+            <button type="submit" class="glass-btn">Check ID</button>
+        </form>
+
+        <div class="verify-hints">
+            <span>Prefix Guide:</span>
+            <code>FEA-CC####</code> Core Committee  • 
+            <code>FEA-ED####</code> Editorial  • 
+            <code>FEA-GD####</code> Graphic Design
+        </div>
+
+        <div id="verify-result" class="verify-result"></div>
+
+        <div class="verify-official-note" style="margin-top: 24px; padding: 16px 20px; border-radius: 8px; background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.35); color: rgba(255, 255, 255, 0.86); font-size: 0.84rem; line-height: 1.65; text-align: left;">
+            <strong style="color: #fca5a5; letter-spacing: 0.5px;">Note:</strong> The President, Vice President & Secretary have the right to remove anyone from their designations or membership according to the rules & regulations of the Association. If any member fails to complete the verification within the given deadline, it will be solely their own responsibility, and all of their benefits and privileges will be revoked. No separate reminders or extensions will be provided after <strong style="color: #fff;">5 DEC 2026</strong>, and all decisions taken by the Secretariat in this regard shall be final and binding.
+        </div>
+    </div>
+</section>
+
+<div id="site-modals"></div>
+<div id="vote-toast" class="vote-toast"></div>
+<div id="site-footer"></div>
+
+<script src="components.js?v=2"></script>
+<script src="script.js?v=17"></script>
+</body>
+</html>
