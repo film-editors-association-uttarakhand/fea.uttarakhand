@@ -5825,3 +5825,204 @@ body.theme-admin {
     max-width: 820px;
     margin: 0 auto;
 }
+/* =========================================================
+   OFFICIAL DIGITAL ID CARD (verify.html)
+   ========================================================= */
+.fea-id-card {
+    position: relative;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 28px 32px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #061711 0%, #030b08 100%);
+    border: 1.5px solid rgba(52, 211, 153, 0.35);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    text-align: left;
+    overflow: hidden;
+}
+
+.fea-id-card .corner-mark {
+    border-color: rgba(52, 211, 153, 0.45);
+}
+
+.fea-id-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.fea-id-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.fea-id-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid rgba(52, 211, 153, 0.45);
+}
+
+.fea-id-brand h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.25rem;
+    letter-spacing: 2.5px;
+    color: #fff;
+    margin: 0;
+}
+
+.fea-id-brand span {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 2.4px;
+    color: #6ee7b7;
+    margin-top: 3px;
+    text-transform: uppercase;
+}
+
+.fea-id-badge {
+    padding: 7px 14px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.fea-id-badge.verified {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.5);
+}
+
+.fea-id-badge.pending {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+}
+
+.fea-id-badge.expired {
+    color: #f87171;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+}
+
+.fea-id-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.fea-id-identity {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.fea-id-avatar {
+    width: 74px;
+    height: 74px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6ee7b7 0%, #10b981 100%);
+    color: #03150e;
+    font-family: 'Cinzel', serif;
+    font-size: 1.65rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 28px rgba(16, 185, 129, 0.45);
+}
+
+.fea-id-code {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: #6ee7b7;
+    margin-bottom: 4px;
+}
+
+.fea-id-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ffffff;
+    margin: 0 0 6px;
+    line-height: 1.15;
+    text-transform: uppercase;
+}
+
+.fea-id-role {
+    font-size: 0.82rem;
+    letter-spacing: 2.2px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.fea-id-qr-box {
+    background: #ffffff;
+    padding: 10px 10px 8px;
+    border-radius: 12px;
+    border: 2px solid #6ee7b7;
+    text-align: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 22px rgba(16, 185, 129, 0.2);
+}
+
+.fea-id-qr-box img {
+    display: block;
+    width: 112px;
+    height: 112px;
+}
+
+.fea-id-qr-box span {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: #04120d;
+    text-transform: uppercase;
+}
+
+.fea-id-footer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding-top: 22px;
+}
+
+.fea-id-meta span {
+    display: block;
+    font-size: 0.66rem;
+    letter-spacing: 2px;
+    color: #64748b;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.fea-id-meta strong {
+    display: block;
+    font-size: 0.95rem;
+    color: #f8fafc;
+    line-height: 1.35;
+}
+
+@media (max-width: 680px) {
+    .fea-id-card { padding: 20px; }
+    .fea-id-header, .fea-id-body { flex-direction: column; align-items: flex-start; }
+    .fea-id-footer { grid-template-columns: repeat(2, 1fr); }
+    .fea-id-name { font-size: 1.4rem; }
+}
