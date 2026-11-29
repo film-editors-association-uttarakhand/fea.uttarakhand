@@ -1239,4 +1239,27 @@ document.addEventListener('DOMContentLoaded', () => {
             navLinksList.appendChild(adminLi);
         }
     }
+// 14. Auto-Apply Page-Specific Cinematic Dark Mode Theme
+    const currentPage = window.location.pathname.split('/').pop().toLowerCase();
+    const pageThemeMap = {
+        'notices.html': 'theme-notices',
+        'awards.html': 'theme-awards',
+        'voting.html': 'theme-voting',
+        'certifications.html': 'theme-certifications',
+        'verify.html': 'theme-verify',
+        'admin.html': 'theme-admin'
+    };
+    if (pageThemeMap[currentPage]) {
+        document.body.classList.add(pageThemeMap[currentPage]);
+    }
+
+    // 15. Ensure "Admin" Tab Is Accessible From Every Page
+    const navLinksList = document.querySelector('.nav-links');
+    if (navLinksList && !navLinksList.querySelector('a[href="admin.html"]')) {
+        const adminLi = document.createElement('li');
+        adminLi.innerHTML = `<a href="admin.html"${currentPage === 'admin.html' ? ' class="active"' : ''}>Admin</a>`;
+        const joinLi = navLinksList.querySelector('.join-trigger')?.closest('li');
+        if (joinLi) navLinksList.insertBefore(adminLi, joinLi);
+        else navLinksList.appendChild(adminLi);
+    }
 });
