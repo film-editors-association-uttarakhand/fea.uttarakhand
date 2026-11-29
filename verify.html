@@ -6,60 +6,195 @@
     <title>Verify Member ID | FEA Uttarakhand</title>
     <link rel="icon" type="image/png" href="1000021500-modified.png">
     <meta property="og:title" content="Verify Member ID | FEA Uttarakhand">
-    <meta property="og:description" content="Official Member ID Verification Portal for the Film Editor's Association, Uttarakhand.">
+    <meta property="og:description" content="Verify official FEA Uttarakhand Member IDs, extend validity through 2027, and download your digital ID card.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body class="theme-verify">
-<div id="site-header"></div>
+<header>
+    <a href="index.html" class="logo-link">
+        <img src="1000021500-modified.png" alt="FEA Logo" class="header-logo-img">
+        <div class="logo">FEA <span>Uttarakhand</span></div>
+    </a>
+
+    <div class="menu-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+
+    <nav class="nav-container">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
+            <li><a href="index.html#masterminds">Masterminds</a></li>
+            <li><a href="notices.html">Notices</a></li>
+            <li><a href="awards.html">Titles</a></li>
+            <li><a href="voting.html">Voting 2026</a></li>
+            <li><a href="certifications.html">Certifications</a></li>
+            <li><a href="verify.html" class="active">Verify ID</a></li>
+            <li><a href="admin.html">Admin</a></li>
+            <li><a href="#" class="join-trigger">Join FEA</a></li>
+        </ul>
+    </nav>
+</header>
 
 <div class="page-header">
-    <h1>Official Member Verification</h1>
-    <p style="color: var(--text-muted); margin-top: 10px;">Enter an official FEA Member ID (e.g., FEA-CC1794, FEA-ED2481, FEA-GD5724) to check credentials and extend validity up to 2027.</p>
+    <h1>Member ID Verification</h1>
+    <p style="color: var(--text-muted); margin-top: 10px;">Authenticate your FEA Uttarakhand Member ID, extend validity through Dec 2027, and download your official digital ID card.</p>
     <div class="divider"></div>
 </div>
 
-<section class="verify-section">
-    <div id="verify-countdown-bar" class="voting-countdown-bar" style="margin-bottom: 24px;">
-        <span id="verify-countdown-label" class="countdown-status-label">⏳ VERIFICATION CLOSES IN (5 DEC • 11:59 PM IST)</span>
-        <div id="verify-countdown-digits" class="countdown-digits">
-            <div class="cd-unit"><strong id="vcd-days">00</strong><span>Days</span></div>
-            <div class="cd-unit"><strong id="vcd-hours">00</strong><span>Hours</span></div>
-            <div class="cd-unit"><strong id="vcd-mins">00</strong><span>Mins</span></div>
-            <div class="cd-unit"><strong id="vcd-secs">00</strong><span>Secs</span></div>
+<!-- LIVE COUNTDOWN TIMER (DEADLINE: 5 DEC 2026, 11:59 PM IST) -->
+<section style="max-width: 680px; margin: 0 auto 28px; padding: 0 20px;">
+    <div id="verify-timer-box" style="padding: 18px 20px; border-radius: 8px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35); text-align: center;">
+        <div style="font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: #34d399; font-weight: 700; margin-bottom: 10px;">
+            2027 Validity Verification Deadline — 5 DEC 2026 (11:59 PM IST)
+        </div>
+        <div id="verify-countdown" style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+            <div style="min-width: 64px; padding: 8px 10px; border-radius: 6px; background: rgba(0,0,0,0.45); border: 1px solid rgba(52,211,153,0.25);">
+                <div id="cd-days" style="font-size: 1.4rem; font-weight: 800; color: #fff;">00</div>
+                <div style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Days</div>
+            </div>
+            <div style="min-width: 64px; padding: 8px 10px; border-radius: 6px; background: rgba(0,0,0,0.45); border: 1px solid rgba(52,211,153,0.25);">
+                <div id="cd-hours" style="font-size: 1.4rem; font-weight: 800; color: #fff;">00</div>
+                <div style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Hours</div>
+            </div>
+            <div style="min-width: 64px; padding: 8px 10px; border-radius: 6px; background: rgba(0,0,0,0.45); border: 1px solid rgba(52,211,153,0.25);">
+                <div id="cd-mins" style="font-size: 1.4rem; font-weight: 800; color: #fff;">00</div>
+                <div style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Mins</div>
+            </div>
+            <div style="min-width: 64px; padding: 8px 10px; border-radius: 6px; background: rgba(0,0,0,0.45); border: 1px solid rgba(52,211,153,0.25);">
+                <div id="cd-secs" style="font-size: 1.4rem; font-weight: 800; color: #34d399;">00</div>
+                <div style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Secs</div>
+            </div>
         </div>
     </div>
+</section>
 
+<section class="verify-section" style="padding-top: 0;">
     <div class="verify-box">
         <span class="corner-mark tl"></span>
         <span class="corner-mark br"></span>
 
         <form id="verify-form" class="verify-form">
-            <input type="text" id="verify-input" class="glass-input" placeholder="Enter Member ID (e.g. FEA-ED2481)" required autocomplete="off">
+            <input type="text" id="verify-input" class="glass-input" placeholder="Enter Member ID (e.g. FEA-CC2951, FEA-ED2322, FEA-GD5786)" required autocomplete="off">
             <button type="submit" class="glass-btn">Check ID</button>
         </form>
 
-        <div class="verify-hints">
-            <span>Prefix Guide:</span>
-            <code>FEA-CC####</code> Core Committee  • 
-            <code>FEA-ED####</code> Editorial  • 
-            <code>FEA-GD####</code> Graphic Design
-        </div>
-
-        <div id="verify-result" class="verify-result"></div>
-
-        <div class="verify-official-note" style="margin-top: 24px; padding: 16px 20px; border-radius: 8px; background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.35); color: rgba(255, 255, 255, 0.86); font-size: 0.84rem; line-height: 1.65; text-align: left;">
-            <strong style="color: #fca5a5; letter-spacing: 0.5px;">Note:</strong> The President, Vice President & Secretary have the right to remove anyone from their designations or membership according to the rules & regulations of the Association. If any member fails to complete the verification within the given deadline, it will be solely their own responsibility, and all of their benefits and privileges will be revoked. No separate reminders or extensions will be provided after <strong style="color: #fff;">5 DEC 2026</strong>, and all decisions taken by the Secretariat in this regard shall be final and binding.
-        </div>
+        <div id="verify-result" style="margin-top: 24px;"></div>
     </div>
 </section>
 
-<div id="site-modals"></div>
-<div id="vote-toast" class="vote-toast"></div>
-<div id="site-footer"></div>
+<!-- About Us Modal -->
+<div id="about-modal" class="modal-overlay">
+    <div class="modal-content" style="text-align: center;">
+        <span class="close-btn" id="close-about-modal">×</span>
+        <div class="modal-header">
+            <h2 id="about-modal-title">Title</h2>
+            <div class="divider" style="margin-bottom: 20px;"></div>
+        </div>
+        <div class="modal-body">
+            <p id="about-modal-desc" class="main-desc">Details will appear here...</p>
+        </div>
+    </div>
+</div>
 
-<script src="components.js?v=2"></script>
-<script src="script.js?v=17"></script>
+<!-- Join FEA Modal -->
+<div id="join-modal" class="modal-overlay">
+    <div class="modal-content glass-panel" style="text-align: center;">
+        <span class="close-btn" id="close-join-modal">×</span>
+        <div class="modal-header">
+            <h2>Join FEA Uttarakhand</h2>
+            <p style="color: var(--accent-gold); font-size: 0.9rem; margin-top: 5px;">Become a part of the state's largest post-production community.</p>
+            <div class="divider" style="margin-bottom: 20px;"></div>
+        </div>
+        <div class="modal-body">
+            <form id="join-form" action="https://formspree.io/f/mdeeelgj" method="POST" style="display: flex; flex-direction: column; gap: 14px; text-align: left;">
+                <div class="join-form-row">
+                    <input type="text" name="name" placeholder="Full Name *" required class="glass-input">
+                    <input type="email" name="email" placeholder="Email Address *" required class="glass-input">
+                </div>
+                <div class="join-form-row">
+                    <select name="district" required class="glass-input">
+                        <option value="" disabled selected>Select District *</option>
+                        <option value="Almora">Almora</option>
+                        <option value="Bageshwar">Bageshwar</option>
+                        <option value="Chamoli">Chamoli</option>
+                        <option value="Champawat">Champawat</option>
+                        <option value="Dehradun">Dehradun</option>
+                        <option value="Haridwar">Haridwar</option>
+                        <option value="Nainital">Nainital</option>
+                        <option value="Pauri Garhwal">Pauri Garhwal</option>
+                        <option value="Pithoragarh">Pithoragarh</option>
+                        <option value="Rudraprayag">Rudraprayag</option>
+                        <option value="Tehri Garhwal">Tehri Garhwal</option>
+                        <option value="Udham Singh Nagar">Udham Singh Nagar</option>
+                        <option value="Uttarkashi">Uttarkashi</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <select name="experience" required class="glass-input">
+                        <option value="" disabled selected>Years of Experience *</option>
+                        <option value="Student / Fresher">Student / Fresher</option>
+                        <option value="1-2 Years">1–2 Years</option>
+                        <option value="3-5 Years">3–5 Years</option>
+                        <option value="5+ Years">5+ Years</option>
+                    </select>
+                </div>
+                <div>
+                    <select name="role" required class="glass-input">
+                        <option value="" disabled selected>Select Membership Type / Directorate *</option>
+                        <option value="General Member">General Member</option>
+                        <option value="Editorial Directorate (FEA-ED)">Editorial Directorate (FEA-ED)</option>
+                        <option value="Creative Directorate (FEA-GD)">Creative Directorate (FEA-GD)</option>
+                        <option value="VFX, Audio & Technical Specialist">VFX, Audio & Technical Specialist</option>
+                        <option value="Studio / Production House Affiliate">Studio / Production House Affiliate</option>
+                    </select>
+                    <p class="join-exp-note">* Note: All categories except General Member require up to 3 years of experience.</p>
+                </div>
+                <div>
+                    <label class="join-field-label">Primary Software / Tools</label>
+                    <div class="join-tools-grid">
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Premiere Pro"><span>Premiere Pro</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="DaVinci Resolve"><span>DaVinci Resolve</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="After Effects"><span>After Effects</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Nuke"><span>Nuke</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Photoshop"><span>Photoshop</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Illustrator"><span>Illustrator</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Blender"><span>Blender</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Other"><span>Other</span></label>
+                    </div>
+                </div>
+                <input type="url" name="portfolio" placeholder="Portfolio / Reel Link (Optional)" class="glass-input">
+                <textarea name="bio" rows="2" required class="glass-input" placeholder="Short Bio / Reason for Joining *" style="resize: vertical;"></textarea>
+                <label class="join-declaration">
+                    <input type="checkbox" name="declaration" value="Agreed" required>
+                    <span>I confirm my details are accurate and agree to abide by the FEA Uttarakhand Code of Conduct.</span>
+                </label>
+                <button type="submit" class="glass-btn">Submit Application</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-around; text-align: left; max-width: 1200px; margin: 0 auto; gap: 20px; padding-bottom: 20px;">
+        <div>
+            <div class="footer-logo"><span class="highlight">FEA</span> UTTARAKHAND</div>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Sahastradhara Road, Dehradun, UK 248013</p>
+        </div>
+        <div>
+            <h4 style="color: #fff; margin-bottom: 10px; font-size: 1rem;">Contact</h4>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">
+                📧 <a href="mailto:fea.uttarakhand@gmail.com" style="color: var(--text-muted); text-decoration: none;">fea.uttarakhand@gmail.com</a>
+            </p>
+        </div>
+    </div>
+    <div class="divider" style="width: 100%; opacity: 0.2; margin-bottom: 20px;"></div>
+    <p>© 2021-2026 Film Editor's Association. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js?v=3"></script>
 </body>
 </html>
