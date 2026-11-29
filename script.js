@@ -1225,5 +1225,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+// 14. Ensure "Admin" tab is present in the navbar on all pages
+    const navLinksList = document.querySelector('.nav-links');
+    if (navLinksList && !navLinksList.querySelector('a[href="admin.html"]')) {
+        const adminLi = document.createElement('li');
+        const isAdminPage = window.location.pathname.endsWith('admin.html');
+        adminLi.innerHTML = `<a href="admin.html"${isAdminPage ? ' class="active"' : ''}>Admin</a>`;
 
+        const joinLi = navLinksList.querySelector('.join-trigger')?.closest('li');
+        if (joinLi) {
+            navLinksList.insertBefore(adminLi, joinLi);
+        } else {
+            navLinksList.appendChild(adminLi);
+        }
+    }
 });
