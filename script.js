@@ -627,13 +627,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 11. Verification Page Logic (verify.html) — Live Timer, 2027 Validity Extension & PNG ID Download
+// 11. Verification Page Logic (verify.html) — Member Login Gate + Original Verify Portal
+    const VERIFY_SESSION_KEY = 'fea_2026_member_verify_session';
+    const LOCAL_VERIFIED_KEY = 'fea_2026_verified_members_local';
+    const VERIFY_DEADLINE_MS = new Date('2026-12-05T23:59:59+05:30').getTime();
+
+    const verifyLoginGate = document.getElementById('verify-login-gate');
+    const verifyPortalContent = document.getElementById('verify-portal-content');
+    const verifyLoginForm = document.getElementById('verify-login-form');
+    const verifyLoginIdInput = document.getElementById('verify-login-id');
+    const verifyLoginPassInput = document.getElementById('verify-login-pass');
+    const toggleVerifyPassBtn = document.getElementById('toggle-verify-pass');
+    const verifyLoginError = document.getElementById('verify-login-error');
+    const verifySessionLabel = document.getElementById('verify-session-label');
+    const verifyLogoutBtn = document.getElementById('verify-logout-btn');
+
     const verifyForm = document.getElementById('verify-form');
     const verifyInput = document.getElementById('verify-input');
     const verifyResult = document.getElementById('verify-result');
-
-    const LOCAL_VERIFIED_KEY = 'fea_2026_verified_members_local';
-    const VERIFY_DEADLINE_MS = new Date('2026-12-05T23:59:59+05:30').getTime();
 
     // Live Countdown Timer on verify.html
     const cdDays = document.getElementById('cd-days');
@@ -692,11 +703,16 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (e) {}
 
         try {
-            const { db, ref, get } = await getFirebaseDbForVerify();
-            const snap = await get(ref(db, `fea_2026_verified_members/${memberId}`));
-            if (snap.exists()) return snap.val();
+            const fbPromise = (async () => {
+                const { db, ref, get } = await getFirebaseDbForVerify();
+                const snap = await get(ref(db, `fea_2026_verified_members/${memberId}`));
+                return snap.exists() ? snap.val() : null;
+            })();
+            const timeoutPromise = new Promise(resolve => setTimeout(() => resolve(null), 3500));
+            const fbRec = await Promise.race([fbPromise, timeoutPromise]);
+            if (fbRec) return fbRec;
         } catch (err) {
-            console.error("Firebase verification lookup error:", err);
+            console.warn("Firebase verification lookup fallback to local:", err);
         }
         return localRec;
     }
@@ -725,14 +741,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             const { db, ref, set } = await getFirebaseDbForVerify();
-            await set(ref(db, `fea_2026_verified_members/${member.id}`), record);
+            await Promise.race([
+                set(ref(db, `fea_2026_verified_members/${member.id}`), record),
+                new Promise(resolve => setTimeout(resolve, 3500))
+            ]);
         } catch (err) {
-            console.error("Failed to save 2027 verification to Firebase:", err);
+            console.warn("Firebase save fallback (saved locally):", err);
         }
         return record;
     }
 
-    function loadImg(src) {
+    function loadImgSafe(src) {
         return new Promise((resolve) => {
             const img = new Image();
             img.crossOrigin = 'anonymous';
@@ -756,19 +775,11 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.closePath();
     }
 
-    async function downloadMemberIdCard(member, isVerified2027) {
-        if (document.fonts && document.fonts.ready) {
-            await document.fonts.ready;
-        }
-
+    function renderCardToCanvas(member, isVerified2027, logoImg, qrImg) {
         const canvas = document.createElement('canvas');
         canvas.width = 1000;
         canvas.height = 580;
         const ctx = canvas.getContext('2d');
-
-        const verifyUrl = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(member.id)}`;
-        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(verifyUrl)}`;
-        const [logoImg, qrImg] = await Promise.all([loadImg('1000021500-modified.png'), loadImg(qrUrl)]);
 
         // Card Background
         drawRoundedRect(ctx, 8, 8, 984, 564, 22);
@@ -781,7 +792,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)';
         ctx.stroke();
 
-        // Corner Crop Marks (TL & BR)
+        // Corner Crop Marks
         ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
@@ -919,13 +930,38 @@ document.addEventListener('DOMContentLoaded', () => {
             isVerified2027 ? '#34d399' : '#fbbf24'
         );
 
+        return canvas;
+    }
+
+    async function downloadMemberIdCard(member, isVerified2027) {
+        if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+        }
+
+        const verifyUrl = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(member.id)}`;
+        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(verifyUrl)}`;
+        const [logoImg, qrImg] = await Promise.all([loadImgSafe('1000021500-modified.png'), loadImgSafe(qrUrl)]);
+
+        let dataUrl = null;
+        try {
+            const canvas = renderCardToCanvas(member, isVerified2027, logoImg, qrImg);
+            dataUrl = canvas.toDataURL('image/png');
+        } catch (err) {
+            // Fallback if local file:// or external QR triggers CORS taint
+            const fallbackCanvas = renderCardToCanvas(member, isVerified2027, null, null);
+            dataUrl = fallbackCanvas.toDataURL('image/png');
+        }
+
         const link = document.createElement('a');
         link.download = `${member.id}-FEA-ID-Card.png`;
-        link.href = canvas.toDataURL('image/png');
+        link.href = dataUrl;
+        document.body.appendChild(link);
         link.click();
+        link.remove();
     }
 
     async function runVerification(rawId) {
+        if (!verifyResult) return;
         const cleanId = rawId.trim().toUpperCase();
         const found = memberRegistry.find(m => m.id === cleanId);
 
@@ -973,7 +1009,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             actionBtnsHtml = `
                 <div style="max-width: 820px; margin: 18px auto 0; display: flex; flex-wrap: wrap; gap: 12px;">
-                    <button type="button" id="btn-extend-2027" class="glass-btn" style="flex: 1 1 260px;">✓ Verify &amp; Extend Validity to Dec 2027</button>
+                    <button type="button" id="btn-extend-2027" class="glass-btn" style="flex: 1 1 260px;">✓ Verify & Extend Validity to Dec 2027</button>
                     <button type="button" id="btn-download-id" class="share-ballot-btn" style="flex: 1 1 200px;">⬇ Download ID Card (PNG)</button>
                 </div>
             `;
@@ -1044,17 +1080,76 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    function getMemberPasscode(memberId) {
+        return `FEA@${memberId.slice(-4)}`;
+    }
+
+    function renderVerifyAuthState() {
+        if (!verifyLoginGate || !verifyPortalContent) return;
+        const savedId = sessionStorage.getItem(VERIFY_SESSION_KEY);
+        const member = savedId ? memberRegistry.find(m => m.id === savedId) : null;
+
+        if (member) {
+            verifyLoginGate.style.display = 'none';
+            verifyPortalContent.style.display = 'block';
+            if (verifySessionLabel) verifySessionLabel.innerText = `${member.name} (${member.id})`;
+
+            const urlId = new URLSearchParams(window.location.search).get('id');
+            if (urlId && verifyInput && !verifyInput.value) {
+                verifyInput.value = urlId.trim().toUpperCase();
+                runVerification(urlId);
+            }
+        } else {
+            verifyLoginGate.style.display = 'block';
+            verifyPortalContent.style.display = 'none';
+            if (verifyInput) verifyInput.value = '';
+            if (verifyResult) verifyResult.innerHTML = '';
+        }
+    }
+
+    if (toggleVerifyPassBtn && verifyLoginPassInput) {
+        toggleVerifyPassBtn.addEventListener('click', () => {
+            const isHidden = verifyLoginPassInput.type === 'password';
+            verifyLoginPassInput.type = isHidden ? 'text' : 'password';
+            toggleVerifyPassBtn.innerText = isHidden ? 'Hide' : 'Show';
+        });
+    }
+
     if (verifyForm && verifyInput && verifyResult) {
         verifyForm.addEventListener('submit', (e) => {
             e.preventDefault();
             runVerification(verifyInput.value);
         });
+    }
 
-        const urlId = new URLSearchParams(window.location.search).get('id');
-        if (urlId) {
-            verifyInput.value = urlId;
-            runVerification(urlId);
-        }
+    if (verifyLoginForm && verifyLoginIdInput && verifyLoginPassInput) {
+        verifyLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const enteredId = verifyLoginIdInput.value.trim().toUpperCase();
+            const enteredPass = verifyLoginPassInput.value.trim();
+            const found = memberRegistry.find(m => m.id === enteredId);
+
+            if (found && enteredPass === getMemberPasscode(found.id)) {
+                sessionStorage.setItem(VERIFY_SESSION_KEY, found.id);
+                if (verifyLoginError) verifyLoginError.style.display = 'none';
+                verifyLoginForm.reset();
+                verifyLoginPassInput.type = 'password';
+                if (toggleVerifyPassBtn) toggleVerifyPassBtn.innerText = 'Show';
+                renderVerifyAuthState();
+            } else {
+                if (verifyLoginError) {
+                    verifyLoginError.innerText = 'Invalid Member ID or Passcode. Please check your credentials and try again.';
+                    verifyLoginError.style.display = 'block';
+                }
+            }
+        });
+
+        verifyLogoutBtn?.addEventListener('click', () => {
+            sessionStorage.removeItem(VERIFY_SESSION_KEY);
+            renderVerifyAuthState();
+        });
+
+        renderVerifyAuthState();
     }
 
     // 12. Interactive Stats Counter on Home
