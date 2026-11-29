@@ -627,184 +627,190 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-// 11. Verification Page Logic (verify.html) — Live Timer, 2027 Validity Extension & PNG ID Download
-    const verifyForm = document.getElementById('verify-form');
-    const verifyInput = document.getElementById('verify-input');
-    const verifyResult = document.getElementById('verify-result');
-
-    const LOCAL_VERIFIED_KEY = 'fea_2026_verified_members_local';
-    const VERIFY_DEADLINE_MS = new Date('2026-12-05T23:59:59+05:30').getTime();
-
-    // Live Countdown Timer on verify.html
-    const cdDays = document.getElementById('cd-days');
-    const cdHours = document.getElementById('cd-hours');
-    const cdMins = document.getElementById('cd-mins');
-    const cdSecs = document.getElementById('cd-secs');
-    const timerBox = document.getElementById('verify-timer-box');
-
-    function updateVerifyCountdown() {
-        if (!cdDays || !cdHours || !cdMins || !cdSecs) return;
-        const diff = VERIFY_DEADLINE_MS - Date.now();
-        if (diff <= 0) {
-            if (timerBox) {
-                timerBox.style.background = 'rgba(239, 68, 68, 0.1)';
-                timerBox.style.borderColor = 'rgba(239, 68, 68, 0.45)';
-                timerBox.innerHTML = `<div style="font-size: 0.85rem; font-weight: 800; letter-spacing: 1.5px; color: #f87171; text-transform: uppercase;">✕ 2027 Verification Window Closed (5 DEC 2026)</div>`;
-            }
-            return;
-        }
-        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const m = Math.floor((diff / (1000 * 60)) % 60);
-        const s = Math.floor((diff / 1000) % 60);
-        cdDays.innerText = String(d).padStart(2, '0');
-        cdHours.innerText = String(h).padStart(2, '0');
-        cdMins.innerText = String(m).padStart(2, '0');
-        cdSecs.innerText = String(s).padStart(2, '0');
+function loadImg(src) {
+        return new Promise((resolve) => {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => resolve(img);
+            img.onerror = () => resolve(null);
+            img.src = src;
+        });
     }
 
-    if (cdDays) {
-        updateVerifyCountdown();
-        setInterval(updateVerifyCountdown, 1000);
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
     }
 
-    async function getFirebaseDbForVerify() {
-        const { initializeApp, getApps, getApp } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
-        const { getDatabase, ref, set, get } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
-        const firebaseConfig = {
-            apiKey: "AIzaSyC7iCcElQL-XNuaGh6DRWVhc3phR-BYpV4",
-            authDomain: "fea-voting2026.firebaseapp.com",
-            databaseURL: "https://fea-voting2026-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "fea-voting2026",
-            storageBucket: "fea-voting2026.firebasestorage.app",
-            messagingSenderId: "509840519426",
-            appId: "1:509840519426:web:1295c7f5f61f7afa61121b"
-        };
-        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-        return { db: getDatabase(app), ref, set, get };
-    }
-
-    async function checkMember2027Record(memberId) {
-        let localRec = null;
-        try {
-            const localMap = JSON.parse(localStorage.getItem(LOCAL_VERIFIED_KEY) || '{}');
-            localRec = localMap[memberId] || null;
-        } catch (e) {}
-
-        try {
-            const { db, ref, get } = await getFirebaseDbForVerify();
-            const snap = await get(ref(db, `fea_2026_verified_members/${memberId}`));
-            if (snap.exists()) return snap.val();
-        } catch (err) {
-            console.error("Firebase verification lookup error:", err);
-        }
-        return localRec;
-    }
-
-    async function verifyAndExtendTo2027(member) {
-        if (Date.now() > VERIFY_DEADLINE_MS) {
-            alert("The 2027 verification window closed on 5 DEC 2026.");
-            return null;
-        }
-        const record = {
-            id: member.id,
-            name: member.name,
-            role: member.role,
-            directorate: member.directorate,
-            verifiedFor2027: true,
-            validUntil: "31 DEC 2027",
-            verifiedAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
-            timestamp: Date.now()
-        };
-
-        try {
-            const localMap = JSON.parse(localStorage.getItem(LOCAL_VERIFIED_KEY) || '{}');
-            localMap[member.id] = record;
-            localStorage.setItem(LOCAL_VERIFIED_KEY, JSON.stringify(localMap));
-        } catch (e) {}
-
-        try {
-            const { db, ref, set } = await getFirebaseDbForVerify();
-            await set(ref(db, `fea_2026_verified_members/${member.id}`), record);
-        } catch (err) {
-            console.error("Failed to save 2027 verification to Firebase:", err);
-        }
-        return record;
-    }
-
-    // Generate & Download Official PNG ID Card
-    function downloadMemberIdCard(member, isVerified2027) {
+    // Generate & Download Official PNG ID Card (Exact Layout Match)
+    async function downloadMemberIdCard(member, isVerified2027) {
         const canvas = document.createElement('canvas');
-        canvas.width = 960;
-        canvas.height = 560;
+        canvas.width = 1000;
+        canvas.height = 580;
         const ctx = canvas.getContext('2d');
 
-        // Background gradient
-        const bg = ctx.createLinearGradient(0, 0, 960, 560);
-        bg.addColorStop(0, '#04120d');
-        bg.addColorStop(1, '#091f17');
+        const verifyUrl = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(member.id)}`;
+        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(verifyUrl)}`;
+        const [logoImg, qrImg] = await Promise.all([loadImg('1000021500-modified.png'), loadImg(qrUrl)]);
+
+        // Outer rounded card background
+        drawRoundedRect(ctx, 8, 8, 984, 564, 24);
+        const bg = ctx.createLinearGradient(0, 0, 1000, 580);
+        bg.addColorStop(0, '#071a13');
+        bg.addColorStop(1, '#030b08');
         ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, 960, 560);
-
-        // Border & Top Accent Bar
-        ctx.strokeStyle = isVerified2027 ? '#10b981' : '#f59e0b';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(20, 20, 920, 520);
-        ctx.fillStyle = isVerified2027 ? '#10b981' : '#f59e0b';
-        ctx.fillRect(20, 20, 920, 12);
-
-        // Header
-        ctx.fillStyle = '#34d399';
-        ctx.font = 'bold 20px Inter, sans-serif';
-        ctx.fillText("FILM EDITOR'S ASSOCIATION, UTTARAKHAND", 56, 86);
-
-        ctx.fillStyle = '#9ca3af';
-        ctx.font = '14px Inter, sans-serif';
-        ctx.fillText('OFFICIAL DIGITAL MEMBERSHIP CREDENTIAL  •  ESTD. 2021', 56, 112);
-
-        // Member ID Pill
-        ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
-        ctx.fillRect(56, 145, 230, 42);
-        ctx.strokeStyle = '#34d399';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(56, 145, 230, 42);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 22px Inter, sans-serif';
-        ctx.fillText(member.id, 78, 174);
-
-        // Name & Role
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 44px Georgia, serif';
-        ctx.fillText(member.name, 56, 252);
-
-        ctx.fillStyle = '#34d399';
-        ctx.font = 'bold 20px Inter, sans-serif';
-        ctx.fillText(member.role.toUpperCase(), 56, 290);
-
-        // Divider
-        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(56, 326);
-        ctx.lineTo(904, 326);
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
         ctx.stroke();
 
-        // Details Grid
-        const drawField = (label, val, x, y, valColor = '#ffffff') => {
-            ctx.fillStyle = '#9ca3af';
-            ctx.font = '13px Inter, sans-serif';
-            ctx.fillText(label, x, y);
+        // Corner crop marks (TL & BR)
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(26, 46); ctx.lineTo(26, 26); ctx.lineTo(46, 26);
+        ctx.moveTo(954, 554); ctx.lineTo(974, 554); ctx.lineTo(974, 534);
+        ctx.stroke();
+
+        // Header Logo
+        if (logoImg) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(76, 78, 30, 0, Math.PI * 2);
+            ctx.clip();
+            ctx.drawImage(logoImg, 46, 48, 60, 60);
+            ctx.restore();
+            ctx.beginPath();
+            ctx.arc(76, 78, 30, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(52, 211, 153, 0.55)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+
+        // Header Title
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 26px Georgia, serif';
+        ctx.fillText('FEA UTTARAKHAND', 124, 74);
+
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = '600 13px Inter, sans-serif';
+        ctx.fillText("FILM EDITOR'S ASSOCIATION  •  ESTD. 2021", 124, 100);
+
+        // Top-right Status Badge
+        const badgeText = isVerified2027 ? 'VERIFIED 2027' : 'PENDING 2027';
+        const badgeColor = isVerified2027 ? '#34d399' : '#fbbf24';
+        drawRoundedRect(ctx, 770, 54, 184, 42, 6);
+        ctx.fillStyle = isVerified2027 ? 'rgba(16, 185, 129, 0.14)' : 'rgba(245, 158, 11, 0.14)';
+        ctx.fill();
+        ctx.strokeStyle = badgeColor;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = badgeColor;
+        ctx.font = 'bold 14px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(badgeText, 862, 80);
+        ctx.textAlign = 'left';
+
+        // Divider 1
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(46, 134);
+        ctx.lineTo(954, 134);
+        ctx.stroke();
+
+        // Glowing Initials Avatar
+        ctx.save();
+        ctx.shadowColor = 'rgba(16, 185, 129, 0.55)';
+        ctx.shadowBlur = 28;
+        const avGrad = ctx.createLinearGradient(50, 220, 146, 316);
+        avGrad.addColorStop(0, '#6ee7b7');
+        avGrad.addColorStop(1, '#10b981');
+        ctx.fillStyle = avGrad;
+        ctx.beginPath();
+        ctx.arc(98, 272, 48, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = '#03150e';
+        ctx.font = 'bold 34px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(getInitials(member.name), 98, 284);
+        ctx.textAlign = 'left';
+
+        // Member ID, Name & Role
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = 'bold 18px Inter, sans-serif';
+        ctx.fillText(member.id, 174, 236);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 38px Georgia, serif';
+        ctx.fillText(member.name.toUpperCase(), 174, 284);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 16px Inter, sans-serif';
+        ctx.fillText(member.role.toUpperCase(), 174, 318);
+
+        // Right QR Code Box
+        drawRoundedRect(ctx, 770, 166, 184, 212, 14);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = '#6ee7b7';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        if (qrImg) {
+            ctx.drawImage(qrImg, 784, 178, 156, 156);
+        }
+        ctx.fillStyle = '#04120d';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('SCAN TO VERIFY', 862, 360);
+        ctx.textAlign = 'left';
+
+        // Divider 2
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(46, 410);
+        ctx.lineTo(954, 410);
+        ctx.stroke();
+
+        // Bottom 4-Column Metadata Grid
+        const drawCol = (label, line1, line2, x, valColor = '#ffffff') => {
+            ctx.fillStyle = '#64748b';
+            ctx.font = '600 13px Inter, sans-serif';
+            ctx.fillText(label, x, 450);
             ctx.fillStyle = valColor;
-            ctx.font = 'bold 22px Inter, sans-serif';
-            ctx.fillText(val, x, y + 32);
+            ctx.font = 'bold 21px Inter, sans-serif';
+            ctx.fillText(line1, x, 488);
+            if (line2) ctx.fillText(line2, x, 518);
         };
 
-        drawField('DIRECTORATE', member.directorate, 56, 370);
-        drawField('EXPERIENCE', member.exp, 420, 370);
-        drawField('VALID UNTIL', isVerified2027 ? '31 DEC 2027' : 'NOT VERIFIED FOR 2027', 56, 455, isVerified2027 ? '#4ade80' : '#f87171');
-        drawField('STATUS', isVerified2027 ? '✓ VERIFIED ACTIVE' : 'PENDING VERIFICATION', 420, 455, isVerified2027 ? '#4ade80' : '#fbbf24');
+        const dirParts = member.directorate.split(' ');
+        const dirLine1 = dirParts.length > 2 ? dirParts.slice(0, 2).join(' ') : dirParts[0];
+        const dirLine2 = dirParts.length > 2 ? dirParts.slice(2).join(' ') : dirParts.slice(1).join(' ');
 
-        // Trigger download
+        drawCol('DIRECTORATE', dirLine1, dirLine2, 46);
+        drawCol('EXPERIENCE', member.exp, '', 286);
+        drawCol('JURISDICTION', 'Uttarakhand, India', '', 510);
+        drawCol(
+            'VALIDITY',
+            isVerified2027 ? 'Up to 2027' : 'Pending 2027',
+            isVerified2027 ? '(Verified)' : '(Unverified)',
+            746,
+            isVerified2027 ? '#34d399' : '#fbbf24'
+        );
+
         const link = document.createElement('a');
         link.download = `${member.id}-FEA-ID-Card.png`;
         link.href = canvas.toDataURL('image/png');
@@ -830,50 +836,92 @@ document.addEventListener('DOMContentLoaded', () => {
         const isVerified2027 = Boolean(existingRec && existingRec.verifiedFor2027 !== false);
         const deadlinePassed = Date.now() > VERIFY_DEADLINE_MS;
 
-        let statusBadgeHtml = '';
-        let validityText = '';
-        let validityColor = '#4ade80';
+        const verifyUrl = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(found.id)}`;
+        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=4&data=${encodeURIComponent(verifyUrl)}`;
+
+        let badgeClass = 'pending';
+        let badgeText = 'PENDING 2027';
+        let validityHtml = `<strong style="color: #fbbf24;">Pending 2027<br>(Unverified)</strong>`;
         let actionBtnsHtml = '';
 
         if (isVerified2027) {
-            statusBadgeHtml = `<span class="verified-status">✓ Verified & Active Through 2027</span>`;
-            validityText = '31 DEC 2027';
-            validityColor = '#4ade80';
+            badgeClass = 'verified';
+            badgeText = 'VERIFIED 2027';
+            validityHtml = `<strong style="color: #34d399;">Up to 2027<br>(Verified)</strong>`;
             actionBtnsHtml = `
-                <button type="button" id="btn-download-id" class="glass-btn" style="margin-top: 18px; width: 100%;">⬇ Download Official ID Card (PNG)</button>
+                <div style="max-width: 780px; margin: 18px auto 0;">
+                    <button type="button" id="btn-download-id" class="glass-btn" style="width: 100%;">⬇ Download Official ID Card (PNG)</button>
+                </div>
             `;
         } else if (deadlinePassed) {
-            statusBadgeHtml = `<span class="verified-status" style="color: #f87171; border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.12);">✕ Not Verified for 2027</span>`;
-            validityText = 'Expired (Missed 5 DEC 2026 Deadline)';
-            validityColor = '#f87171';
+            badgeClass = 'expired';
+            badgeText = 'NOT VERIFIED';
+            validityHtml = `<strong style="color: #f87171;">Expired<br>(Missed 5 Dec 2026)</strong>`;
             actionBtnsHtml = `
-                <p style="margin-top: 16px; font-size: 0.82rem; color: #f87171;">This ID was not verified before 5 DEC 2026 and is not valid for 2027. Contact fea.uttarakhand@gmail.com for manual review.</p>
+                <p style="max-width: 780px; margin: 14px auto 0; font-size: 0.82rem; color: #f87171; text-align: center;">
+                    This ID was not verified before 5 DEC 2026 and is not valid for 2027.
+                </p>
             `;
         } else {
-            statusBadgeHtml = `<span class="verified-status" style="color: #fbbf24; border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12);">⚠ Pending 2027 Verification</span>`;
-            validityText = 'Not Verified for 2027 Yet';
-            validityColor = '#fbbf24';
             actionBtnsHtml = `
-                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;">
-                    <button type="button" id="btn-extend-2027" class="glass-btn" style="flex: 1 1 220px;">✓ Verify & Extend Validity to Dec 2027</button>
-                    <button type="button" id="btn-download-id" class="share-ballot-btn" style="flex: 1 1 180px;">⬇ Download ID Card</button>
+                <div style="max-width: 780px; margin: 18px auto 0; display: flex; flex-wrap: wrap; gap: 12px;">
+                    <button type="button" id="btn-extend-2027" class="glass-btn" style="flex: 1 1 260px;">✓ Verify & Extend Validity to Dec 2027</button>
+                    <button type="button" id="btn-download-id" class="share-ballot-btn" style="flex: 1 1 200px;">⬇ Download ID Card (PNG)</button>
                 </div>
             `;
         }
 
         verifyResult.innerHTML = `
-            <div class="verified-card">
-                ${statusBadgeHtml}
-                <h3 style="font-size: 1.8rem; color: #fff; margin-bottom: 4px;">${found.name}</h3>
-                <p style="color: var(--gold-light); font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;">${found.role}</p>
-                <div class="verified-grid">
-                    <div class="verified-field"><span>Member ID</span><strong>${found.id}</strong></div>
-                    <div class="verified-field"><span>Directorate</span><strong>${found.directorate}</strong></div>
-                    <div class="verified-field"><span>Experience</span><strong>${found.exp}</strong></div>
-                    <div class="verified-field"><span>Validity</span><strong style="color: ${validityColor};">${validityText}</strong></div>
+            <div class="fea-id-card">
+                <span class="corner-mark tl"></span>
+                <span class="corner-mark br"></span>
+
+                <div class="fea-id-header">
+                    <div class="fea-id-brand">
+                        <img src="1000021500-modified.png" alt="FEA Logo" class="fea-id-logo">
+                        <div>
+                            <h4>FEA UTTARAKHAND</h4>
+                            <span>FILM EDITOR'S ASSOCIATION • ESTD. 2021</span>
+                        </div>
+                    </div>
+                    <div class="fea-id-badge ${badgeClass}">${badgeText}</div>
                 </div>
-                ${actionBtnsHtml}
+
+                <div class="fea-id-body">
+                    <div class="fea-id-identity">
+                        <div class="fea-id-avatar">${getInitials(found.name)}</div>
+                        <div>
+                            <div class="fea-id-code">${found.id}</div>
+                            <h3 class="fea-id-name">${found.name}</h3>
+                            <p class="fea-id-role">${found.role}</p>
+                        </div>
+                    </div>
+                    <div class="fea-id-qr-box">
+                        <img src="${qrSrc}" alt="Scan to Verify ${found.id}">
+                        <span>SCAN TO VERIFY</span>
+                    </div>
+                </div>
+
+                <div class="fea-id-footer">
+                    <div class="fea-id-meta">
+                        <span>DIRECTORATE</span>
+                        <strong>${found.directorate}</strong>
+                    </div>
+                    <div class="fea-id-meta">
+                        <span>EXPERIENCE</span>
+                        <strong>${found.exp}</strong>
+                    </div>
+                    <div class="fea-id-meta">
+                        <span>JURISDICTION</span>
+                        <strong>Uttarakhand, India</strong>
+                    </div>
+                    <div class="fea-id-meta">
+                        <span>VALIDITY</span>
+                        ${validityHtml}
+                    </div>
+                </div>
             </div>
+            ${actionBtnsHtml}
         `;
 
         document.getElementById('btn-extend-2027')?.addEventListener('click', async (e) => {
@@ -886,19 +934,6 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('btn-download-id')?.addEventListener('click', () => {
             downloadMemberIdCard(found, isVerified2027);
         });
-    }
-
-    if (verifyForm && verifyInput && verifyResult) {
-        verifyForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            runVerification(verifyInput.value);
-        });
-
-        const urlId = new URLSearchParams(window.location.search).get('id');
-        if (urlId) {
-            verifyInput.value = urlId;
-            runVerification(urlId);
-        }
     }
     // 12. Interactive Stats Counter on Home
     const statNumbers = document.querySelectorAll('.stat-number');
