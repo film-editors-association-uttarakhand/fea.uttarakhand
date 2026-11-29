@@ -627,77 +627,265 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 11. Verification Page Logic (verify.html)
+// 11. Verification Page Logic (verify.html) — Live Timer, 2027 Validity Extension & PNG ID Download
     const verifyForm = document.getElementById('verify-form');
     const verifyInput = document.getElementById('verify-input');
     const verifyResult = document.getElementById('verify-result');
 
     const LOCAL_VERIFIED_KEY = 'fea_2026_verified_members_local';
+    const VERIFY_DEADLINE_MS = new Date('2026-12-05T23:59:59+05:30').getTime();
 
-    async function logVerificationToFirebase(member) {
+    // Live Countdown Timer on verify.html
+    const cdDays = document.getElementById('cd-days');
+    const cdHours = document.getElementById('cd-hours');
+    const cdMins = document.getElementById('cd-mins');
+    const cdSecs = document.getElementById('cd-secs');
+    const timerBox = document.getElementById('verify-timer-box');
+
+    function updateVerifyCountdown() {
+        if (!cdDays || !cdHours || !cdMins || !cdSecs) return;
+        const diff = VERIFY_DEADLINE_MS - Date.now();
+        if (diff <= 0) {
+            if (timerBox) {
+                timerBox.style.background = 'rgba(239, 68, 68, 0.1)';
+                timerBox.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+                timerBox.innerHTML = `<div style="font-size: 0.85rem; font-weight: 800; letter-spacing: 1.5px; color: #f87171; text-transform: uppercase;">✕ 2027 Verification Window Closed (5 DEC 2026)</div>`;
+            }
+            return;
+        }
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        cdDays.innerText = String(d).padStart(2, '0');
+        cdHours.innerText = String(h).padStart(2, '0');
+        cdMins.innerText = String(m).padStart(2, '0');
+        cdSecs.innerText = String(s).padStart(2, '0');
+    }
+
+    if (cdDays) {
+        updateVerifyCountdown();
+        setInterval(updateVerifyCountdown, 1000);
+    }
+
+    async function getFirebaseDbForVerify() {
+        const { initializeApp, getApps, getApp } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
+        const { getDatabase, ref, set, get } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
+        const firebaseConfig = {
+            apiKey: "AIzaSyC7iCcElQL-XNuaGh6DRWVhc3phR-BYpV4",
+            authDomain: "fea-voting2026.firebaseapp.com",
+            databaseURL: "https://fea-voting2026-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "fea-voting2026",
+            storageBucket: "fea-voting2026.firebasestorage.app",
+            messagingSenderId: "509840519426",
+            appId: "1:509840519426:web:1295c7f5f61f7afa61121b"
+        };
+        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+        return { db: getDatabase(app), ref, set, get };
+    }
+
+    async function checkMember2027Record(memberId) {
+        let localRec = null;
+        try {
+            const localMap = JSON.parse(localStorage.getItem(LOCAL_VERIFIED_KEY) || '{}');
+            localRec = localMap[memberId] || null;
+        } catch (e) {}
+
+        try {
+            const { db, ref, get } = await getFirebaseDbForVerify();
+            const snap = await get(ref(db, `fea_2026_verified_members/${memberId}`));
+            if (snap.exists()) return snap.val();
+        } catch (err) {
+            console.error("Firebase verification lookup error:", err);
+        }
+        return localRec;
+    }
+
+    async function verifyAndExtendTo2027(member) {
+        if (Date.now() > VERIFY_DEADLINE_MS) {
+            alert("The 2027 verification window closed on 5 DEC 2026.");
+            return null;
+        }
         const record = {
             id: member.id,
             name: member.name,
             role: member.role,
             directorate: member.directorate,
+            verifiedFor2027: true,
+            validUntil: "31 DEC 2027",
             verifiedAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
             timestamp: Date.now()
         };
 
-        // Always save locally as fallback so admin tab reflects it immediately
         try {
             const localMap = JSON.parse(localStorage.getItem(LOCAL_VERIFIED_KEY) || '{}');
             localMap[member.id] = record;
             localStorage.setItem(LOCAL_VERIFIED_KEY, JSON.stringify(localMap));
         } catch (e) {}
 
-        // Sync globally to Firebase Realtime Database
         try {
-            const { initializeApp, getApps, getApp } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
-            const { getDatabase, ref, set } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
-            const firebaseConfig = {
-                apiKey: "AIzaSyC7iCcElQL-XNuaGh6DRWVhc3phR-BYpV4",
-                authDomain: "fea-voting2026.firebaseapp.com",
-                databaseURL: "https://fea-voting2026-default-rtdb.asia-southeast1.firebasedatabase.app",
-                projectId: "fea-voting2026",
-                storageBucket: "fea-voting2026.firebasestorage.app",
-                messagingSenderId: "509840519426",
-                appId: "1:509840519426:web:1295c7f5f61f7afa61121b"
-            };
-            const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-            const db = getDatabase(app);
+            const { db, ref, set } = await getFirebaseDbForVerify();
             await set(ref(db, `fea_2026_verified_members/${member.id}`), record);
         } catch (err) {
-            console.error("Failed to log member verification to Firebase:", err);
+            console.error("Failed to save 2027 verification to Firebase:", err);
         }
+        return record;
     }
 
-    function runVerification(rawId) {
+    // Generate & Download Official PNG ID Card
+    function downloadMemberIdCard(member, isVerified2027) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 960;
+        canvas.height = 560;
+        const ctx = canvas.getContext('2d');
+
+        // Background gradient
+        const bg = ctx.createLinearGradient(0, 0, 960, 560);
+        bg.addColorStop(0, '#04120d');
+        bg.addColorStop(1, '#091f17');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 960, 560);
+
+        // Border & Top Accent Bar
+        ctx.strokeStyle = isVerified2027 ? '#10b981' : '#f59e0b';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(20, 20, 920, 520);
+        ctx.fillStyle = isVerified2027 ? '#10b981' : '#f59e0b';
+        ctx.fillRect(20, 20, 920, 12);
+
+        // Header
+        ctx.fillStyle = '#34d399';
+        ctx.font = 'bold 20px Inter, sans-serif';
+        ctx.fillText("FILM EDITOR'S ASSOCIATION, UTTARAKHAND", 56, 86);
+
+        ctx.fillStyle = '#9ca3af';
+        ctx.font = '14px Inter, sans-serif';
+        ctx.fillText('OFFICIAL DIGITAL MEMBERSHIP CREDENTIAL  •  ESTD. 2021', 56, 112);
+
+        // Member ID Pill
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
+        ctx.fillRect(56, 145, 230, 42);
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(56, 145, 230, 42);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 22px Inter, sans-serif';
+        ctx.fillText(member.id, 78, 174);
+
+        // Name & Role
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 44px Georgia, serif';
+        ctx.fillText(member.name, 56, 252);
+
+        ctx.fillStyle = '#34d399';
+        ctx.font = 'bold 20px Inter, sans-serif';
+        ctx.fillText(member.role.toUpperCase(), 56, 290);
+
+        // Divider
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(56, 326);
+        ctx.lineTo(904, 326);
+        ctx.stroke();
+
+        // Details Grid
+        const drawField = (label, val, x, y, valColor = '#ffffff') => {
+            ctx.fillStyle = '#9ca3af';
+            ctx.font = '13px Inter, sans-serif';
+            ctx.fillText(label, x, y);
+            ctx.fillStyle = valColor;
+            ctx.font = 'bold 22px Inter, sans-serif';
+            ctx.fillText(val, x, y + 32);
+        };
+
+        drawField('DIRECTORATE', member.directorate, 56, 370);
+        drawField('EXPERIENCE', member.exp, 420, 370);
+        drawField('VALID UNTIL', isVerified2027 ? '31 DEC 2027' : 'NOT VERIFIED FOR 2027', 56, 455, isVerified2027 ? '#4ade80' : '#f87171');
+        drawField('STATUS', isVerified2027 ? '✓ VERIFIED ACTIVE' : 'PENDING VERIFICATION', 420, 455, isVerified2027 ? '#4ade80' : '#fbbf24');
+
+        // Trigger download
+        const link = document.createElement('a');
+        link.download = `${member.id}-FEA-ID-Card.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+    }
+
+    async function runVerification(rawId) {
         const cleanId = rawId.trim().toUpperCase();
         const found = memberRegistry.find(m => m.id === cleanId);
-        if (found) {
-            logVerificationToFirebase(found);
-            verifyResult.innerHTML = `
-                <div class="verified-card">
-                    <span class="verified-status">✓ Official FEA Member Verified</span>
-                    <h3 style="font-size: 1.8rem; color: #fff; margin-bottom: 4px;">${found.name}</h3>
-                    <p style="color: var(--gold-light); font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;">${found.role}</p>
-                    <div class="verified-grid">
-                        <div class="verified-field"><span>Member ID</span><strong>${found.id}</strong></div>
-                        <div class="verified-field"><span>Directorate</span><strong>${found.directorate}</strong></div>
-                        <div class="verified-field"><span>Experience</span><strong>${found.exp}</strong></div>
-                        <div class="verified-field"><span>Status</span><strong style="color: #4ade80;">Active (2026)</strong></div>
-                    </div>
-                </div>
-            `;
-        } else {
+
+        if (!found) {
             verifyResult.innerHTML = `
                 <div class="verified-card invalid">
                     <h3 style="color: #f87171; font-size: 1.2rem; margin-bottom: 6px;">ID Not Found</h3>
                     <p style="color: var(--text-muted); font-size: 0.9rem;">No active FEA Uttarakhand record matches <strong>${cleanId}</strong>. Please check the ID and try again.</p>
                 </div>
             `;
+            return;
         }
+
+        verifyResult.innerHTML = `<p style="color: var(--text-muted); text-align: center;">Checking 2027 verification status...</p>`;
+        const existingRec = await checkMember2027Record(found.id);
+        const isVerified2027 = Boolean(existingRec && existingRec.verifiedFor2027 !== false);
+        const deadlinePassed = Date.now() > VERIFY_DEADLINE_MS;
+
+        let statusBadgeHtml = '';
+        let validityText = '';
+        let validityColor = '#4ade80';
+        let actionBtnsHtml = '';
+
+        if (isVerified2027) {
+            statusBadgeHtml = `<span class="verified-status">✓ Verified & Active Through 2027</span>`;
+            validityText = '31 DEC 2027';
+            validityColor = '#4ade80';
+            actionBtnsHtml = `
+                <button type="button" id="btn-download-id" class="glass-btn" style="margin-top: 18px; width: 100%;">⬇ Download Official ID Card (PNG)</button>
+            `;
+        } else if (deadlinePassed) {
+            statusBadgeHtml = `<span class="verified-status" style="color: #f87171; border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.12);">✕ Not Verified for 2027</span>`;
+            validityText = 'Expired (Missed 5 DEC 2026 Deadline)';
+            validityColor = '#f87171';
+            actionBtnsHtml = `
+                <p style="margin-top: 16px; font-size: 0.82rem; color: #f87171;">This ID was not verified before 5 DEC 2026 and is not valid for 2027. Contact fea.uttarakhand@gmail.com for manual review.</p>
+            `;
+        } else {
+            statusBadgeHtml = `<span class="verified-status" style="color: #fbbf24; border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12);">⚠ Pending 2027 Verification</span>`;
+            validityText = 'Not Verified for 2027 Yet';
+            validityColor = '#fbbf24';
+            actionBtnsHtml = `
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;">
+                    <button type="button" id="btn-extend-2027" class="glass-btn" style="flex: 1 1 220px;">✓ Verify & Extend Validity to Dec 2027</button>
+                    <button type="button" id="btn-download-id" class="share-ballot-btn" style="flex: 1 1 180px;">⬇ Download ID Card</button>
+                </div>
+            `;
+        }
+
+        verifyResult.innerHTML = `
+            <div class="verified-card">
+                ${statusBadgeHtml}
+                <h3 style="font-size: 1.8rem; color: #fff; margin-bottom: 4px;">${found.name}</h3>
+                <p style="color: var(--gold-light); font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;">${found.role}</p>
+                <div class="verified-grid">
+                    <div class="verified-field"><span>Member ID</span><strong>${found.id}</strong></div>
+                    <div class="verified-field"><span>Directorate</span><strong>${found.directorate}</strong></div>
+                    <div class="verified-field"><span>Experience</span><strong>${found.exp}</strong></div>
+                    <div class="verified-field"><span>Validity</span><strong style="color: ${validityColor};">${validityText}</strong></div>
+                </div>
+                ${actionBtnsHtml}
+            </div>
+        `;
+
+        document.getElementById('btn-extend-2027')?.addEventListener('click', async (e) => {
+            e.target.disabled = true;
+            e.target.innerText = 'Verifying...';
+            await verifyAndExtendTo2027(found);
+            runVerification(found.id);
+        });
+
+        document.getElementById('btn-download-id')?.addEventListener('click', () => {
+            downloadMemberIdCard(found, isVerified2027);
+        });
     }
 
     if (verifyForm && verifyInput && verifyResult) {
@@ -712,7 +900,6 @@ document.addEventListener('DOMContentLoaded', () => {
             runVerification(urlId);
         }
     }
-
     // 12. Interactive Stats Counter on Home
     const statNumbers = document.querySelectorAll('.stat-number');
     if (statNumbers.length > 0) {
