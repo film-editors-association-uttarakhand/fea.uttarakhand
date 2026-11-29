@@ -2847,3 +2847,132 @@ body.theme-admin {
     max-width: 820px;
     margin: 0 auto;
 }
+/* =========================================================
+   CINEMATIC DARK MODE — GLOBAL POLISH & 8-PALETTE SYSTEM
+   ========================================================= */
+
+/* Subtle 35mm Film-Grain Overlay */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.032;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.5px, transparent 0.5px);
+    background-size: 3px 3px;
+}
+
+/* Refined Glass Elevation & Crisp Hairline Borders */
+.about-box,
+.card,
+.member-award-card,
+.cert-card,
+.notice-card,
+.verify-box {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* TITLES (awards.html) — CHARCOAL & CHAMPAGNE BRONZE (HALL OF FAME) */
+body.theme-awards {
+    --bg-color: #0a0908;
+    --obsidian: #110f0d;
+    --obsidian-elevated: #1a1612;
+    --accent-gold: #e5b869;
+    --gold-light: #f8dfa8;
+    --gold-mid: #e5b869;
+    --gold-deep: #9c722d;
+    --gold-gradient: linear-gradient(135deg, #fbe7bc 0%, #e5b869 50%, #a6782e 100%);
+    --theme-rgb: 229, 184, 105;
+    --accent-glow: rgba(229, 184, 105, 0.18);
+    background-image:
+        radial-gradient(circle at 18% 15%, rgba(229, 184, 105, 0.12), transparent 40%),
+        radial-gradient(circle at 82% 80%, rgba(166, 120, 46, 0.09), transparent 42%),
+        radial-gradient(circle at 50% 0%, #1f1912 0%, #0a0908 72%);
+}
+
+body.theme-awards .member-award-card {
+    border-top: 2px solid rgba(229, 184, 105, 0.45);
+    background: linear-gradient(155deg, rgba(229, 184, 105, 0.06), rgba(14, 12, 10, 0.96));
+}
+
+body.theme-awards .tag {
+    background: rgba(229, 184, 105, 0.07);
+    border-color: rgba(229, 184, 105, 0.24);
+}
+
+/* CERTIFICATIONS (certifications.html) — GRAPHITE & PLATINUM SILVER (CREDENTIAL VAULT) */
+body.theme-certifications {
+    --bg-color: #07090d;
+    --obsidian: #0c1017;
+    --obsidian-elevated: #131924;
+    --accent-gold: #cbd5e1;
+    --gold-light: #f1f5f9;
+    --gold-mid: #94a3b8;
+    --gold-deep: #475569;
+    --gold-gradient: linear-gradient(135deg, #ffffff 0%, #cbd5e1 52%, #64748b 100%);
+    --theme-rgb: 203, 213, 225;
+    --accent-glow: rgba(203, 213, 225, 0.16);
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(148, 163, 184, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(212, 175, 55, 0.06), transparent 42%),
+        radial-gradient(circle at 50% 0%, #141b26 0%, #07090d 72%);
+}
+
+/* Elite Master Cards keep prestigious Gold + subtle holographic sheen */
+body.theme-certifications .cert-card.elite {
+    border-top: 2px solid #f6e27a;
+    border-color: rgba(212, 175, 55, 0.35);
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.11) 0%, rgba(12, 15, 22, 0.96) 65%);
+}
+
+body.theme-certifications .cert-card.elite .cert-meta {
+    color: #f6e27a;
+    border-color: rgba(212, 175, 55, 0.45);
+    background: rgba(212, 175, 55, 0.12);
+}
+
+/* NOTICES (notices.html) — OFFICIAL DIGITAL GAZETTE LEFT-ACCENT */
+body.theme-notices .notice-card.headline-card {
+    border-left: 3px solid rgba(56, 189, 248, 0.55);
+}
+
+body.theme-notices .notice-card.headline-card:hover {
+    border-left-color: #bae6fd;
+}
+
+/* VERIFY ID (verify.html) — DIGITAL MEMBER PASS CONSOLE */
+body.theme-verify .verified-card {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(5, 17, 13, 0.96));
+    border: 1px solid rgba(52, 211, 153, 0.55);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), 0 0 30px rgba(16, 185, 129, 0.14);
+}
+
+/* ADMIN PORTAL (admin.html) — EXECUTIVE COMMAND CENTER */
+body.theme-admin {
+    --bg-color: #0b0704;
+    --obsidian: #140c06;
+    --obsidian-elevated: #1e1309;
+    --accent-gold: #f59e0b;
+    --gold-light: #fde68a;
+    --gold-mid: #f59e0b;
+    --gold-deep: #b45309;
+    --gold-gradient: linear-gradient(135deg, #fde68a 0%, #f59e0b 50%, #b45309 100%);
+    --theme-rgb: 245, 158, 11;
+    --accent-glow: rgba(245, 158, 11, 0.18);
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.13), transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(217, 119, 6, 0.08), transparent 42%),
+        radial-gradient(circle at 50% 0%, #241508 0%, #0b0704 72%);
+}
+
+.admin-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 820px;
+    margin: 0 auto;
+}
