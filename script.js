@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 2. Dedicated Member ID Registry (Core: CC, Editorial: ED, Graphic Design: GD)
     const memberRegistry = [
-        // Core Committee (FEA-CC001 to FEA-CC012)
+        // Core Committee
         { id: "FEA-CC2951", name: "Narendra Negi", role: "President", directorate: "Core Committee", exp: "15+ Years" },
         { id: "FEA-CC6234", name: "Ronish", role: "Vice President", directorate: "Core Committee", exp: "10+ Years" },
         { id: "FEA-CC9233", name: "Sarvesh Kushwaha", role: "Secretary & Executive Director", directorate: "Core Committee / Editorial", exp: "5+ Years" },
@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { id: "FEA-CC4931", name: "Vivek Singh", role: "Event Logistics Head", directorate: "Core Committee", exp: "4 Years" },
         { id: "FEA-CC1041", name: "Neha Karki", role: "PR & Communications Head", directorate: "Core Committee", exp: "3 Years" },
 
-        // Editorial Directorate (FEA-ED001 to FEA-ED019)
+        // Editorial Directorate
         { id: "FEA-ED2322", name: "Sarvesh Kushwaha", role: "Executive Director & Secretary", directorate: "Editorial Directorate", exp: "5+ Years" },
         { id: "FEA-ED2814", name: "Deepak", role: "Post-Production Supervisor", directorate: "Editorial Directorate", exp: "4+ Years" },
         { id: "FEA-ED5706", name: "Ankit Khanduri", role: "Lead Narrative Assembly Editor", directorate: "Editorial Directorate", exp: "4 Years" },
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { id: "FEA-ED2469", name: "Nandini Nautiyal", role: "Supervising Editor", directorate: "Editorial Directorate", exp: "4+ Years" },
         { id: "FEA-ED9815", name: "Neha Sharma", role: "Assistant Editor", directorate: "Editorial Directorate", exp: "2+ Years" },
 
-        // Graphic Design Directorate (FEA-GD001 to FEA-GD015)
+        // Graphic Design Directorate
         { id: "FEA-GD5786", name: "Sneha Rana", role: "Creative Director", directorate: "Creative Directorate", exp: "5+ Years" },
         { id: "FEA-GD5712", name: "Prashant", role: "Motion Graphic Designer", directorate: "Creative Directorate", exp: "5+ Years" },
         { id: "FEA-GD8494", name: "Sachin", role: "Production Artist", directorate: "Creative Directorate", exp: "5+ Years" },
@@ -127,8 +127,9 @@ document.addEventListener('DOMContentLoaded', () => {
             skills: ["Cloud Architecture", "Server Pipelines", "IT Security"], 
             awards: "🏆 Tech Innovator 2025, 🏆 Digital Excellence 2024, 🏆 Cloud Systems Pioneer 2023, 🏆 Infrastructure Architect 2022, 🏆 Best IT Solutions in Media 2020, 🏆 Server Pipeline Expert 2018", 
             experience: "8+ years", 
-            bio: "Pankaj is the mastermind behind the FEA’s robust digital infrastructure, transforming how post-production resources are distributed across the state. As the Chief Technical Officer, he oversees the association's massive cloud storage archives, securing petabytes of raw footage, digital assets, and high-end plugins for member access. He single-handedly designed the secure server pipelines that allow remote editors to collaborate in real-time with Dehradun-based studios without latency issues. Pankaj also spearheads cybersecurity for the association, ensuring that unreleased films and member portfolios remain strictly confidential and protected from piracy."},
-        "Sarvesh Kushwaha": { role: "Executive Director & Secretary " ,skills: ["Film Editing", "VFX Supervision", "Cinematics"," Supervising Leader"], awards: "🏆 Best Video Editor 2025, 🏆 Master of VFX 2025, 🏆 Best Video Editor 2024 , 🏆Community Builder 2026, 🏆Supervising Leader 2026", experience: "5+ years", bio: "Sarvesh stands as the senior-most video editor of the Film Editor's Association, bringing unparalleled expertise and creative vision to the post-production industry of Uttarakhand. With an extensive and celebrated background in editing high-end feature films, his command over the editing suite has set the benchmark for regional cinematic storytelling. Beyond raw editing, Sarvesh is a master of VFX supervision and complex cinematics, seamlessly blending visual effects with live-action footage to create breathtaking visual narratives. As the Executive Director of the Video Editing wing, he oversees the technical curriculum, mentors the next generation of editors, and ensures that every major project meets global industry standards. His profound understanding of pacing, rhythm, and structural storytelling makes him a cornerstone of the FEA." },
+            bio: "Pankaj is the mastermind behind the FEA’s robust digital infrastructure, transforming how post-production resources are distributed across the state. As the Chief Technical Officer, he oversees the association's massive cloud storage archives, securing petabytes of raw footage, digital assets, and high-end plugins for member access. He single-handedly designed the secure server pipelines that allow remote editors to collaborate in real-time with Dehradun-based studios without latency issues. Pankaj also spearheads cybersecurity for the association, ensuring that unreleased films and member portfolios remain strictly confidential and protected from piracy."
+        },
+        "Sarvesh Kushwaha": { role: "Executive Director & Secretary", skills: ["Film Editing", "VFX Supervision", "Cinematics", "Supervising Leader"], awards: "🏆 Best Video Editor 2025, 🏆 Master of VFX 2025, 🏆 Best Video Editor 2024, 🏆 Community Builder 2026, 🏆 Supervising Leader 2026", experience: "5+ years", bio: "Sarvesh stands as the senior-most video editor of the Film Editor's Association, bringing unparalleled expertise and creative vision to the post-production industry of Uttarakhand. With an extensive and celebrated background in editing high-end feature films, his command over the editing suite has set the benchmark for regional cinematic storytelling. Beyond raw editing, Sarvesh is a master of VFX supervision and complex cinematics, seamlessly blending visual effects with live-action footage to create breathtaking visual narratives. As the Executive Director of the Video Editing wing, he oversees the technical curriculum, mentors the next generation of editors, and ensures that every major project meets global industry standards. His profound understanding of pacing, rhythm, and structural storytelling makes him a cornerstone of the FEA." },
         "Deepak": { role: "Post-Production Supervisor", skills: ["Workflow Design", "Troubleshooting", "Data Management"], awards: "🏆 Best Supervisor 2025, 🏆 Workflow Master 2024", experience: "4+ years", bio: "Deepak is the ultimate technical troubleshooter, ensuring flawless workflows between the editing, VFX, and audio mixing departments. His deep understanding of data management, proxy generation, and server-side rendering prevents massive bottlenecks in complex, multi-timeline studio projects. He built the FEA's standardized folder structures and server protocols that are now used by major production houses across Dehradun. When a project faces a catastrophic technical failure or corrupted media, Deepak is the one called in to salvage the timeline. His ability to optimize hardware for massive 8K raw files has saved studios hundreds of hours in rendering." },
         "Payal Rawat": { role: "Post-Producer", skills: ["Scheduling", "Budgeting", "Producing"], awards: "🏆 Schedule Master 2025, 🏆 Outstanding Producer 2024", experience: "4+ years", bio: "Payal is the master of timelines, client deliverables, and post-production budgets. Acting as the crucial, high-stress link between the directors, the clients, and the editing suite, she shields the creative artists from external pressures so they can focus entirely on their craft. She is known for her airtight scheduling, ensuring that massive feature projects hit their distribution deadlines without forcing the editing team into extreme burnout. Her ability to break down a script and accurately project the required post-production hours and budget is unmatched in the state." },
         "Varun": { role: "Project Coordinator", skills: ["Timeline Versioning", "Logistics", "Client Logs"], awards: "🏆 Timeline Manager 2025, 🏆 Workflow Coordination 2024", experience: "4+ years", bio: "Operating at the chaotic intersection of production and post-production, Varun ensures that every massive studio timeline remains perfectly organized. Working directly under the Post-Producer, he handles daily timeline versioning, complex handoffs between the editing and VFX departments, and meticulous client review logs. His strict adherence to naming conventions and folder structures prevents critical media offline errors during crunch times. Varun acts as the crucial communication node, translating the director's abstract feedback into actionable technical tasks for the editing suite. His proactive approach keeps projects on schedule and within budget." },
@@ -156,7 +157,8 @@ document.addEventListener('DOMContentLoaded', () => {
             skills: ["Budget Allocation", "Event Funding", "Auditing"],
             awards: "🏆 Financial Integrity Award 2026, 🏆 Best Budget Strategist 2025, 🏆 Resource Optimizer 2024, 🏆 Emerging Auditor 2023",
             experience: "4 years",
-            bio: "Manish ensures the financial gears of the association turn smoothly by meticulously tracking workshop sponsorships, membership dues, and operational budgets. Based in Kanpur, UP, and bringing a sharp analytical mind to the Dehradun headquarters, he assists the Treasurer in maintaining absolute transparency for the FEA. His financial models for freelance project pricing have been adopted by hundreds of independent creators across the state to ensure they never undercharge for their services."},
+            bio: "Manish ensures the financial gears of the association turn smoothly by meticulously tracking workshop sponsorships, membership dues, and operational budgets. Based in Kanpur, UP, and bringing a sharp analytical mind to the Dehradun headquarters, he assists the Treasurer in maintaining absolute transparency for the FEA. His financial models for freelance project pricing have been adopted by hundreds of independent creators across the state to ensure they never undercharge for their services."
+        },
         "Priya Rawat": {
             role: "Chief Legal Advisor",
             skills: ["Freelance Contracts", "Copyright Law", "Dispute Resolution"],
@@ -387,6 +389,21 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+    // Auto-open official member dossier when scanned via ID card QR code (?member=FEA-XXXX)
+        const qrMemberId = new URLSearchParams(window.location.search).get('member');
+        if (qrMemberId) {
+            const matchedRecord = memberRegistry.find(m => m.id === qrMemberId.trim().toUpperCase());
+            if (matchedRecord) {
+                const targetCard = Array.from(profileTriggers).find(
+                    c => c.getAttribute('data-member') === matchedRecord.name
+                );
+                if (targetCard) {
+                    targetCard.click();
+                    const idEl = document.getElementById('profile-modal-id');
+                    if (idEl) idEl.innerText = `${matchedRecord.id} • ✓ VERIFIED 2027`;
+                }
+            }
+        }
 
     // 6. Join Modal Logic
     const joinTriggers = document.querySelectorAll('.join-trigger');
@@ -627,535 +644,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 11. Verification Page Logic (verify.html) — Member Login Gate + Original Verify Portal
-    const VERIFY_SESSION_KEY = 'fea_2026_member_verify_session';
-    const LOCAL_VERIFIED_KEY = 'fea_2026_verified_members_local';
-    const VERIFY_DEADLINE_MS = new Date('2026-12-05T23:59:59+05:30').getTime();
-
-    const verifyLoginGate = document.getElementById('verify-login-gate');
-    const verifyPortalContent = document.getElementById('verify-portal-content');
-    const verifyLoginForm = document.getElementById('verify-login-form');
-    const verifyLoginIdInput = document.getElementById('verify-login-id');
-    const verifyLoginPassInput = document.getElementById('verify-login-pass');
-    const toggleVerifyPassBtn = document.getElementById('toggle-verify-pass');
-    const verifyLoginError = document.getElementById('verify-login-error');
-    const verifySessionLabel = document.getElementById('verify-session-label');
-    const verifyLogoutBtn = document.getElementById('verify-logout-btn');
-
-    const verifyForm = document.getElementById('verify-form');
-    const verifyInput = document.getElementById('verify-input');
-    const verifyResult = document.getElementById('verify-result');
-
-    // Live Countdown Timer on verify.html
-    const cdDays = document.getElementById('cd-days');
-    const cdHours = document.getElementById('cd-hours');
-    const cdMins = document.getElementById('cd-mins');
-    const cdSecs = document.getElementById('cd-secs');
-    const timerBox = document.getElementById('verify-timer-box');
-
-    function updateVerifyCountdown() {
-        if (!cdDays || !cdHours || !cdMins || !cdSecs) return;
-        const diff = VERIFY_DEADLINE_MS - Date.now();
-        if (diff <= 0) {
-            if (timerBox) {
-                timerBox.style.background = 'rgba(239, 68, 68, 0.1)';
-                timerBox.style.borderColor = 'rgba(239, 68, 68, 0.45)';
-                timerBox.innerHTML = `<div style="font-size: 0.85rem; font-weight: 800; letter-spacing: 1.5px; color: #f87171; text-transform: uppercase;">✕ 2027 Verification Window Closed (5 DEC 2026)</div>`;
-            }
-            return;
-        }
-        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const m = Math.floor((diff / (1000 * 60)) % 60);
-        const s = Math.floor((diff / 1000) % 60);
-        cdDays.innerText = String(d).padStart(2, '0');
-        cdHours.innerText = String(h).padStart(2, '0');
-        cdMins.innerText = String(m).padStart(2, '0');
-        cdSecs.innerText = String(s).padStart(2, '0');
-    }
-
-    if (cdDays) {
-        updateVerifyCountdown();
-        setInterval(updateVerifyCountdown, 1000);
-    }
-
-    async function getFirebaseDbForVerify() {
-        const { initializeApp, getApps, getApp } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
-        const { getDatabase, ref, set, get } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
-        const firebaseConfig = {
-            apiKey: "AIzaSyC7iCcElQL-XNuaGh6DRWVhc3phR-BYpV4",
-            authDomain: "fea-voting2026.firebaseapp.com",
-            databaseURL: "https://fea-voting2026-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "fea-voting2026",
-            storageBucket: "fea-voting2026.firebasestorage.app",
-            messagingSenderId: "509840519426",
-            appId: "1:509840519426:web:1295c7f5f61f7afa61121b"
-        };
-        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-        return { db: getDatabase(app), ref, set, get };
-    }
-
-    async function checkMember2027Record(memberId) {
-        let localRec = null;
-        try {
-            const localMap = JSON.parse(localStorage.getItem(LOCAL_VERIFIED_KEY) || '{}');
-            localRec = localMap[memberId] || null;
-        } catch (e) {}
-
-        try {
-            const fbPromise = (async () => {
-                const { db, ref, get } = await getFirebaseDbForVerify();
-                const snap = await get(ref(db, `fea_2026_verified_members/${memberId}`));
-                return snap.exists() ? snap.val() : null;
-            })();
-            const timeoutPromise = new Promise(resolve => setTimeout(() => resolve(null), 3500));
-            const fbRec = await Promise.race([fbPromise, timeoutPromise]);
-            if (fbRec) return fbRec;
-        } catch (err) {
-            console.warn("Firebase verification lookup fallback to local:", err);
-        }
-        return localRec;
-    }
-
-    async function verifyAndExtendTo2027(member) {
-        if (Date.now() > VERIFY_DEADLINE_MS) {
-            alert("The 2027 verification window closed on 5 DEC 2026.");
-            return null;
-        }
-        const record = {
-            id: member.id,
-            name: member.name,
-            role: member.role,
-            directorate: member.directorate,
-            verifiedFor2027: true,
-            validUntil: "31 DEC 2027",
-            verifiedAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
-            timestamp: Date.now()
-        };
-
-        try {
-            const localMap = JSON.parse(localStorage.getItem(LOCAL_VERIFIED_KEY) || '{}');
-            localMap[member.id] = record;
-            localStorage.setItem(LOCAL_VERIFIED_KEY, JSON.stringify(localMap));
-        } catch (e) {}
-
-        try {
-            const { db, ref, set } = await getFirebaseDbForVerify();
-            await Promise.race([
-                set(ref(db, `fea_2026_verified_members/${member.id}`), record),
-                new Promise(resolve => setTimeout(resolve, 3500))
-            ]);
-        } catch (err) {
-            console.warn("Firebase save fallback (saved locally):", err);
-        }
-        return record;
-    }
-
-    function loadImgSafe(src) {
-        return new Promise((resolve) => {
-            const img = new Image();
-            img.crossOrigin = 'anonymous';
-            img.onload = () => resolve(img);
-            img.onerror = () => resolve(null);
-            img.src = src;
-        });
-    }
-
-    function drawRoundedRect(ctx, x, y, w, h, r) {
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.lineTo(x + w - r, y);
-        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-        ctx.lineTo(x + w, y + h - r);
-        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-        ctx.lineTo(x + r, y + h);
-        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-        ctx.lineTo(x, y + r);
-        ctx.quadraticCurveTo(x, y, x + r, y);
-        ctx.closePath();
-    }
-
-    function renderCardToCanvas(member, isVerified2027, logoImg, qrImg) {
-        const canvas = document.createElement('canvas');
-        canvas.width = 1000;
-        canvas.height = 580;
-        const ctx = canvas.getContext('2d');
-
-        // Card Background
-        drawRoundedRect(ctx, 8, 8, 984, 564, 22);
-        const bg = ctx.createLinearGradient(0, 0, 1000, 580);
-        bg.addColorStop(0, '#06150f');
-        bg.addColorStop(1, '#040d09');
-        ctx.fillStyle = bg;
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)';
-        ctx.stroke();
-
-        // Corner Crop Marks (TL & BR)
-        ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(24, 42); ctx.lineTo(24, 24); ctx.lineTo(42, 24);
-        ctx.moveTo(958, 556); ctx.lineTo(976, 556); ctx.lineTo(976, 538);
-        ctx.stroke();
-
-        // Logo
-        if (logoImg) {
-            ctx.save();
-            ctx.beginPath();
-            ctx.arc(80, 78, 31, 0, Math.PI * 2);
-            ctx.clip();
-            ctx.drawImage(logoImg, 49, 47, 62, 62);
-            ctx.restore();
-            ctx.beginPath();
-            ctx.arc(80, 78, 31, 0, Math.PI * 2);
-            ctx.strokeStyle = 'rgba(52, 211, 153, 0.5)';
-            ctx.lineWidth = 2;
-            ctx.stroke();
-        }
-
-        // Header Text
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '700 26px "Cinzel", Georgia, serif';
-        ctx.fillText('FEA UTTARAKHAND', 128, 74);
-
-        ctx.fillStyle = '#6ee7b7';
-        ctx.font = '500 13px "Inter", sans-serif';
-        ctx.fillText("FILM EDITOR'S ASSOCIATION  •  ESTD. 2021", 128, 100);
-
-        // Top-Right Badge
-        const badgeText = isVerified2027 ? 'VERIFIED 2027' : 'PENDING 2027';
-        const badgeColor = isVerified2027 ? '#34d399' : '#fbbf24';
-        drawRoundedRect(ctx, 772, 56, 182, 42, 6);
-        ctx.fillStyle = isVerified2027 ? 'rgba(16, 185, 129, 0.14)' : 'rgba(245, 158, 11, 0.14)';
-        ctx.fill();
-        ctx.strokeStyle = badgeColor;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-        ctx.fillStyle = badgeColor;
-        ctx.font = '700 14px "Inter", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(badgeText, 863, 82);
-        ctx.textAlign = 'left';
-
-        // Divider 1
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(48, 134);
-        ctx.lineTo(954, 134);
-        ctx.stroke();
-
-        // Glowing Avatar
-        ctx.save();
-        ctx.shadowColor = 'rgba(16, 185, 129, 0.5)';
-        ctx.shadowBlur = 32;
-        const avGrad = ctx.createLinearGradient(50, 222, 148, 320);
-        avGrad.addColorStop(0, '#6ee7b7');
-        avGrad.addColorStop(1, '#10b981');
-        ctx.fillStyle = avGrad;
-        ctx.beginPath();
-        ctx.arc(99, 272, 49, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-
-        ctx.fillStyle = '#03150e';
-        ctx.font = '800 34px "Cinzel", Georgia, serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(getInitials(member.name), 99, 284);
-        ctx.textAlign = 'left';
-
-        // Member ID, Name & Role
-        ctx.fillStyle = '#6ee7b7';
-        ctx.font = '700 17px "Inter", sans-serif';
-        ctx.fillText(member.id, 174, 236);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '700 38px "Cinzel", Georgia, serif';
-        ctx.fillText(member.name.toUpperCase(), 174, 284);
-
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '500 16px "Inter", sans-serif';
-        ctx.fillText(member.role.toUpperCase(), 174, 318);
-
-        // QR Code Box
-        drawRoundedRect(ctx, 770, 166, 184, 212, 14);
-        ctx.fillStyle = '#ffffff';
-        ctx.fill();
-        ctx.strokeStyle = '#6ee7b7';
-        ctx.lineWidth = 3;
-        ctx.stroke();
-
-        if (qrImg) {
-            ctx.drawImage(qrImg, 784, 178, 156, 156);
-        }
-        ctx.fillStyle = '#04120d';
-        ctx.font = '800 12px "Inter", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('SCAN TO VERIFY', 862, 360);
-        ctx.textAlign = 'left';
-
-        // Divider 2
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(48, 410);
-        ctx.lineTo(954, 410);
-        ctx.stroke();
-
-        // Bottom 4 Columns
-        const drawCol = (label, line1, line2, x, valColor = '#ffffff') => {
-            ctx.fillStyle = '#64748b';
-            ctx.font = '600 13px "Inter", sans-serif';
-            ctx.fillText(label, x, 450);
-            ctx.fillStyle = valColor;
-            ctx.font = '700 22px "Inter", sans-serif';
-            ctx.fillText(line1, x, 488);
-            if (line2) ctx.fillText(line2, x, 520);
-        };
-
-        const dirWords = member.directorate.split(' ');
-        const dirLine1 = dirWords.length > 2 ? dirWords.slice(0, 2).join(' ') : dirWords[0];
-        const dirLine2 = dirWords.length > 2 ? dirWords.slice(2).join(' ') : dirWords.slice(1).join(' ');
-
-        drawCol('DIRECTORATE', dirLine1, dirLine2, 48);
-        drawCol('EXPERIENCE', member.exp, '', 280);
-        drawCol('JURISDICTION', 'Uttarakhand, India', '', 512);
-        drawCol(
-            'VALIDITY',
-            isVerified2027 ? 'Up to 2027' : 'Pending 2027',
-            isVerified2027 ? '(Verified)' : '(Unverified)',
-            746,
-            isVerified2027 ? '#34d399' : '#fbbf24'
-        );
-
-        return canvas;
-    }
-
-    async function downloadMemberIdCard(member, isVerified2027) {
-        if (document.fonts && document.fonts.ready) {
-            await document.fonts.ready;
-        }
-
-        const verifyUrl = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(member.id)}`;
-        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(verifyUrl)}`;
-        const [logoImg, qrImg] = await Promise.all([loadImgSafe('1000021500-modified.png'), loadImgSafe(qrUrl)]);
-
-        let dataUrl = null;
-        try {
-            const canvas = renderCardToCanvas(member, isVerified2027, logoImg, qrImg);
-            dataUrl = canvas.toDataURL('image/png');
-        } catch (err) {
-            // Fallback if local file:// or external QR triggers CORS taint
-            const fallbackCanvas = renderCardToCanvas(member, isVerified2027, null, null);
-            dataUrl = fallbackCanvas.toDataURL('image/png');
-        }
-
-        const link = document.createElement('a');
-        link.download = `${member.id}-FEA-ID-Card.png`;
-        link.href = dataUrl;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-    }
-
-    async function runVerification(rawId) {
-        if (!verifyResult) return;
-        const cleanId = rawId.trim().toUpperCase();
-        const found = memberRegistry.find(m => m.id === cleanId);
-
-        if (!found) {
-            verifyResult.innerHTML = `
-                <div class="verified-card invalid">
-                    <h3 style="color: #f87171; font-size: 1.2rem; margin-bottom: 6px;">ID Not Found</h3>
-                    <p style="color: var(--text-muted); font-size: 0.9rem;">No active FEA Uttarakhand record matches <strong>${cleanId}</strong>. Please check the ID and try again.</p>
-                </div>
-            `;
-            return;
-        }
-
-        verifyResult.innerHTML = `<p style="color: var(--text-muted); text-align: center;">Checking 2027 verification status...</p>`;
-        const existingRec = await checkMember2027Record(found.id);
-        const isVerified2027 = Boolean(existingRec && existingRec.verifiedFor2027 !== false);
-        const deadlinePassed = Date.now() > VERIFY_DEADLINE_MS;
-
-        const verifyUrl = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(found.id)}`;
-        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=4&data=${encodeURIComponent(verifyUrl)}`;
-
-        let badgeClass = 'pending';
-        let badgeText = 'PENDING 2027';
-        let validityHtml = `<strong style="color: #fbbf24;">Pending 2027<br>(Unverified)</strong>`;
-        let actionBtnsHtml = '';
-
-        if (isVerified2027) {
-            badgeClass = 'verified';
-            badgeText = 'VERIFIED 2027';
-            validityHtml = `<strong style="color: #34d399;">Up to 2027<br>(Verified)</strong>`;
-            actionBtnsHtml = `
-                <div style="max-width: 820px; margin: 18px auto 0;">
-                    <button type="button" id="btn-download-id" class="glass-btn" style="width: 100%;">⬇ Download Official ID Card (PNG)</button>
-                </div>
-            `;
-        } else if (deadlinePassed) {
-            badgeClass = 'expired';
-            badgeText = 'NOT VERIFIED';
-            validityHtml = `<strong style="color: #f87171;">Expired<br>(Missed 5 Dec 2026)</strong>`;
-            actionBtnsHtml = `
-                <p style="max-width: 820px; margin: 14px auto 0; font-size: 0.82rem; color: #f87171; text-align: center;">
-                    This ID was not verified before 5 DEC 2026 and is not valid for 2027.
-                </p>
-            `;
-        } else {
-            actionBtnsHtml = `
-                <div style="max-width: 820px; margin: 18px auto 0; display: flex; flex-wrap: wrap; gap: 12px;">
-                    <button type="button" id="btn-extend-2027" class="glass-btn" style="flex: 1 1 260px;">✓ Verify &amp; Extend Validity to Dec 2027</button>
-                    <button type="button" id="btn-download-id" class="share-ballot-btn" style="flex: 1 1 200px;">⬇ Download ID Card (PNG)</button>
-                </div>
-            `;
-        }
-
-        verifyResult.innerHTML = `
-            <div class="fea-id-card">
-                <span class="corner-mark tl"></span>
-                <span class="corner-mark br"></span>
-
-                <div class="fea-id-header">
-                    <div class="fea-id-brand">
-                        <img src="1000021500-modified.png" alt="FEA Logo" class="fea-id-logo">
-                        <div>
-                            <h4>FEA UTTARAKHAND</h4>
-                            <span>FILM EDITOR'S ASSOCIATION • ESTD. 2021</span>
-                        </div>
-                    </div>
-                    <div class="fea-id-badge ${badgeClass}">${badgeText}</div>
-                </div>
-
-                <div class="fea-id-body">
-                    <div class="fea-id-identity">
-                        <div class="fea-id-avatar">${getInitials(found.name)}</div>
-                        <div>
-                            <div class="fea-id-code">${found.id}</div>
-                            <h3 class="fea-id-name">${found.name}</h3>
-                            <p class="fea-id-role">${found.role}</p>
-                        </div>
-                    </div>
-                    <div class="fea-id-qr-box">
-                        <img src="${qrSrc}" alt="Scan to Verify ${found.id}">
-                        <span>SCAN TO VERIFY</span>
-                    </div>
-                </div>
-
-                <div class="fea-id-footer">
-                    <div class="fea-id-meta">
-                        <span>DIRECTORATE</span>
-                        <strong>${found.directorate}</strong>
-                    </div>
-                    <div class="fea-id-meta">
-                        <span>EXPERIENCE</span>
-                        <strong>${found.exp}</strong>
-                    </div>
-                    <div class="fea-id-meta">
-                        <span>JURISDICTION</span>
-                        <strong>Uttarakhand, India</strong>
-                    </div>
-                    <div class="fea-id-meta">
-                        <span>VALIDITY</span>
-                        ${validityHtml}
-                    </div>
-                </div>
-            </div>
-            ${actionBtnsHtml}
-        `;
-
-        document.getElementById('btn-extend-2027')?.addEventListener('click', async (e) => {
-            e.target.disabled = true;
-            e.target.innerText = 'Verifying...';
-            await verifyAndExtendTo2027(found);
-            runVerification(found.id);
-        });
-
-        document.getElementById('btn-download-id')?.addEventListener('click', () => {
-            downloadMemberIdCard(found, isVerified2027);
-        });
-    }
-
-    function getMemberPasscode(memberId) {
-        return `FEA@${memberId.slice(-4)}`;
-    }
-
-    function renderVerifyAuthState() {
-        if (!verifyLoginGate || !verifyPortalContent) return;
-        const savedId = localStorage.getItem(VERIFY_SESSION_KEY);
-        const member = savedId ? memberRegistry.find(m => m.id === savedId) : null;
-
-        if (member) {
-            verifyLoginGate.style.display = 'none';
-            verifyPortalContent.style.display = 'block';
-            if (verifySessionLabel) verifySessionLabel.innerText = `${member.name} (${member.id})`;
-
-            const urlId = new URLSearchParams(window.location.search).get('id');
-            if (urlId && verifyInput && !verifyInput.value) {
-                verifyInput.value = urlId.trim().toUpperCase();
-                runVerification(urlId);
-            }
-        } else {
-            verifyLoginGate.style.display = 'block';
-            verifyPortalContent.style.display = 'none';
-            if (verifyInput) verifyInput.value = '';
-            if (verifyResult) verifyResult.innerHTML = '';
-
-            const urlId = new URLSearchParams(window.location.search).get('id');
-            if (urlId && verifyLoginIdInput && !verifyLoginIdInput.value) {
-                verifyLoginIdInput.value = urlId.trim().toUpperCase();
-            }
-        }
-    }
-
-    if (toggleVerifyPassBtn && verifyLoginPassInput) {
-        toggleVerifyPassBtn.addEventListener('click', () => {
-            const isHidden = verifyLoginPassInput.type === 'password';
-            verifyLoginPassInput.type = isHidden ? 'text' : 'password';
-            toggleVerifyPassBtn.innerText = isHidden ? 'Hide' : 'Show';
-        });
-    }
-
-    if (verifyForm && verifyInput && verifyResult) {
-        verifyForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            runVerification(verifyInput.value);
-        });
-    }
-
-    if (verifyLoginForm && verifyLoginIdInput && verifyLoginPassInput) {
-        verifyLoginForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const enteredId = verifyLoginIdInput.value.trim().toUpperCase();
-            const enteredPass = verifyLoginPassInput.value.trim().toUpperCase();
-            const found = memberRegistry.find(m => m.id === enteredId);
-
-            if (found && enteredPass === getMemberPasscode(found.id)) {
-                localStorage.setItem(VERIFY_SESSION_KEY, found.id);
-                if (verifyLoginError) verifyLoginError.style.display = 'none';
-                verifyLoginForm.reset();
-                verifyLoginPassInput.type = 'password';
-                if (toggleVerifyPassBtn) toggleVerifyPassBtn.innerText = 'Show';
-                renderVerifyAuthState();
-            } else if (verifyLoginError) {
-                verifyLoginError.innerText = 'Invalid Member ID or Passcode. Please check your credentials and try again.';
-                verifyLoginError.style.display = 'block';
-            }
-        });
-
-        verifyLogoutBtn?.addEventListener('click', () => {
-            localStorage.removeItem(VERIFY_SESSION_KEY);
-            renderVerifyAuthState();
-        });
-
-        renderVerifyAuthState();
-    }
-
-    // 12. Interactive Stats Counter on Home
+    // 11. Interactive Stats Counter on Home
     const statNumbers = document.querySelectorAll('.stat-number');
     if (statNumbers.length > 0) {
         const statsObserver = new IntersectionObserver((entries, observer) => {
@@ -1182,7 +671,7 @@ document.addEventListener('DOMContentLoaded', () => {
         statNumbers.forEach(num => statsObserver.observe(num));
     }
 
-    // 13. Back-to-Top Floating Button (All Pages)
+    // 12. Back-to-Top Floating Button (All Pages)
     const topBtn = document.createElement('button');
     topBtn.className = 'back-to-top';
     topBtn.setAttribute('aria-label', 'Back to top');
@@ -1197,21 +686,20 @@ document.addEventListener('DOMContentLoaded', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // 14. Auto-Apply Page-Specific Cinematic Dark Mode Theme
+    // 13. Auto-Apply Page-Specific Cinematic Dark Mode Theme
     const currentPage = window.location.pathname.split('/').pop().toLowerCase();
     const pageThemeMap = {
         'notices.html': 'theme-notices',
         'awards.html': 'theme-awards',
         'voting.html': 'theme-voting',
         'certifications.html': 'theme-certifications',
-        'verify.html': 'theme-verify',
         'admin.html': 'theme-admin'
     };
     if (pageThemeMap[currentPage]) {
         document.body.classList.add(pageThemeMap[currentPage]);
     }
 
-    // 15. Ensure "Admin" Tab Is Accessible From Every Page
+    // 14. Ensure "Admin" Tab Is Accessible From Every Page
     const navLinksList = document.querySelector('.nav-links');
     if (navLinksList && !navLinksList.querySelector('a[href="admin.html"]')) {
         const adminLi = document.createElement('li');
