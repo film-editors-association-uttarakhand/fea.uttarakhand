@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FEA Uttarakhand — Redirecting...</title>
+    <link rel="stylesheet" href="style.css?v=11">
+    <script>
+        (function () {
+            const path = window.location.pathname.toLowerCase();
+            const params = new URLSearchParams(window.location.search);
+            const memberId = params.get("id");
+
+            if (path.includes("verify") && memberId) {
+                window.location.replace("index.html?member=" + encodeURIComponent(memberId.trim().toUpperCase()));
+            }
+        })();
+    </script>
+</head>
+<body style="display:flex; align-items:center; justify-content:center; min-height:100vh; text-align:center; padding:20px;">
+    <div>
+        <h1 style="font-size:2.4rem; margin-bottom:10px;">Page Not Found</h1>
+        <p style="color:var(--text-muted); margin-bottom:24px;">The page you requested does not exist on FEA Uttarakhand.</p>
+        <a href="index.html" class="glass-btn" style="text-decoration:none;">Return to Home</a>
+    </div>
+</body>
+</html>
