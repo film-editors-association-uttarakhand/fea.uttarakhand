@@ -28,7 +28,6 @@
             <li><a href="awards.html"${activeClass('awards.html')}>Titles</a></li>
             <li><a href="voting.html"${activeClass('voting.html')}>Voting 2026</a></li>
             <li><a href="certifications.html"${activeClass('certifications.html')}>Certifications</a></li>
-            <li><a href="verify.html"${activeClass('verify.html')}>Verify ID</a></li>
             <li><a href="admin.html"${activeClass('admin.html')}>Admin</a></li>
             <li><a href="#" class="join-trigger">Join FEA</a></li>
         </ul>
