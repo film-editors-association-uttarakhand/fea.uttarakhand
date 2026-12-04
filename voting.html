@@ -9,12 +9,12 @@
     <meta property="og:description" content="Cast your vote in the FEA Uttarakhand Titles 2026 across all 35 Editorial and Creative Directorate categories.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css?v=15">
+    <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body class="theme-voting">
 <div id="site-header"></div>
 
-<!-- Hidden Master FEA Logo for 4:3 Winner Poster Canvas Rendering -->
+<!-- Hidden Master FEA Logo for 9:16 Winner Letter Rendering -->
 <img id="fea-winner-master-logo" src="1000021500-modified.png" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='1000021500-modified.jpg';}" alt="" style="display:none;">
 
 <div class="page-header">
@@ -23,7 +23,7 @@
     <div class="divider"></div>
 </div>
 
-<!-- AUTOMATED WINNER REVEAL BANNER (UNLOCKS AT 03 DEC 2026, 11:59 PM IST) -->
+<!-- AUTOMATED WINNER REVEAL BANNER -->
 <section id="winner-reveal-banner" class="winner-reveal-section" style="display: none;">
     <div class="winner-reveal-box">
         <span class="corner-mark tl"></span>
@@ -32,7 +32,7 @@
             <div>
                 <span class="urgent-pill" style="background: var(--gold-gradient); color: #050507;">👑 OFFICIAL 2026 RESULTS</span>
                 <h2>FEA Uttarakhand Title Winners 2026</h2>
-                <p style="color: var(--text-muted); font-size: 0.9rem;">Ballots closed on 03 DEC 2026 (11:59 PM IST). Winners can download their official 4:3 Winner Card showing their post, vote margin, and top competitor.</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Ballots closed on 03 DEC 2026 (11:59 PM IST). Official winners will be conferred at the 5th Annual Awards Gala on 10 DEC 2026.</p>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
                 <button type="button" id="toggle-winners-grid-btn" class="glass-btn">View All 35 Winners ▾</button>
@@ -48,7 +48,7 @@
     <div class="voting-controls">
         <div class="voting-stats-bar">
             <div class="stat-pill">Total Votes Cast: <strong id="total-votes-count">0</strong></div>
-            <div class="stat-pill">Categories: <strong id="total-categories-count">0</strong></div>
+            <div class="stat-pill">Categories: <strong id="total-categories-count">35</strong></div>
         </div>
 
         <div id="voting-countdown-bar" class="voting-countdown-bar">
@@ -62,9 +62,9 @@
         </div>
 
         <div class="filter-tabs">
-            <button class="filter-btn active" data-directorate="all">All Categories</button>
-            <button class="filter-btn" data-directorate="Editorial Directorate">Video Editing</button>
-            <button class="filter-btn" data-directorate="Creative Directorate">Graphic Design</button>
+            <button type="button" class="filter-btn active" data-directorate="all">All Categories</button>
+            <button type="button" class="filter-btn" data-directorate="Editorial Directorate">Video Editing</button>
+            <button type="button" class="filter-btn" data-directorate="Creative Directorate">Graphic Design</button>
         </div>
 
         <input type="text" id="category-search" class="vote-search" placeholder="Search category or nominee name...">
@@ -77,10 +77,10 @@
 <!-- VIEW 2: DEDICATED CATEGORY VOTING INTERFACE -->
 <section id="category-voting-view" class="category-voting-view">
     <div class="ballot-top-bar">
-        <button id="back-to-banners" class="back-btn">← Back to All Categories</button>
+        <button type="button" id="back-to-banners" class="back-btn">← Back to All Categories</button>
         <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <button id="download-active-winner-btn" class="glass-btn" style="display: none; min-width: auto; padding: 10px 18px;">⬇ Download 4:3 Winner Poster</button>
-            <button id="share-ballot-btn" class="share-ballot-btn">🔗 Copy Ballot Link</button>
+            <button type="button" id="download-active-winner-btn" class="glass-btn" style="display: none; min-width: auto; padding: 10px 18px;">⬇ Download 9:16 Winner Letter</button>
+            <button type="button" id="share-ballot-btn" class="share-ballot-btn">🔗 Copy Ballot Link</button>
         </div>
     </div>
 
@@ -103,8 +103,8 @@
 <div id="vote-toast" class="vote-toast"></div>
 <div id="site-footer"></div>
 
-<script src="components.js?v=4"></script>
-<script src="script.js?v=29"></script>
-<script src="voting.js?v=4"></script>
+<script src="components.js?v=10"></script>
+<script src="script.js?v=35"></script>
+<script src="voting.js?v=10"></script>
 </body>
 </html>
