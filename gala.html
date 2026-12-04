@@ -5,13 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gala VIP Pass & Invitation Letter | FEA Uttarakhand</title>
     <link rel="icon" type="image/png" href="1000021500-modified.png">
-    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="stylesheet" href="style.css?v=22">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body class="theme-gala">
 <div id="site-header"></div>
 
-<!-- Hidden Master FEA Logo (Supports both .png and .jpg in your folder) -->
 <img id="fea-master-logo" src="1000021500-modified.png" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='1000021500-modified.jpg';}" alt="" style="display:none;">
 
 <div class="page-header">
@@ -26,8 +25,8 @@
         <span class="corner-mark br"></span>
 
         <form id="gala-pass-form" class="verify-form">
-            <input type="text" id="gala-member-input" class="glass-input" placeholder="Enter Your Private FEA Member ID (e.g. FEA-XXXX)" required autocomplete="off">
-            <button type="submit" class="glass-btn">Issue Pass & Letter</button>
+            <input type="text" id="gala-member-input" class="glass-input" placeholder="Enter Your Private FEA Member ID (e.g. FEA-CC9233)" required autocomplete="off">
+            <button type="submit" id="gala-submit-btn" class="glass-btn">Issue Pass & Letter</button>
         </form>
 
         <div id="gala-pass-output" style="margin-top: 30px;"></div>
@@ -37,18 +36,82 @@
 <div id="site-modals"></div>
 <div id="site-footer"></div>
 
-<script src="components.js?v=3"></script>
-<script src="script.js?v=29"></script>
+<script src="components.js?v=10"></script>
+<script src="script.js?v=35"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const LOCAL_VERIFIED_KEY = "fea_2026_verified_members_local";
-    const registry = window.FEA_MEMBER_REGISTRY || [];
+
+    // Built-in fallback registry so Gala Pass NEVER fails even if script.js is cached
+    const FALLBACK_REGISTRY = [
+        { id: "FEA-CC2951", name: "Narendra Negi", role: "President", directorate: "Core Committee" },
+        { id: "FEA-CC6234", name: "Ronish", role: "Vice President", directorate: "Core Committee" },
+        { id: "FEA-CC9233", name: "Sarvesh Kushwaha", role: "Secretary & Executive Director", directorate: "Core Committee / Editorial" },
+        { id: "FEA-CC9385", name: "Hemchand Pandey", role: "Joint Secretary", directorate: "Core Committee" },
+        { id: "FEA-CC2681", name: "Sumit", role: "General Secretary", directorate: "Core Committee" },
+        { id: "FEA-CC4658", name: "Inder Singh", role: "Treasurer", directorate: "Core Committee" },
+        { id: "FEA-CC7891", name: "Pankaj Sharma", role: "CTO / IT Head", directorate: "Core Committee" },
+        { id: "FEA-CC9975", name: "Manish Tiwari", role: "Joint Treasurer", directorate: "Core Committee" },
+        { id: "FEA-CC9042", name: "Priya Rawat", role: "Chief Legal Advisor", directorate: "Core Committee" },
+        { id: "FEA-CC8226", name: "Rohit Chauhan", role: "Membership Director", directorate: "Core Committee" },
+        { id: "FEA-CC4931", name: "Vivek Singh", role: "Event Logistics Head", directorate: "Core Committee" },
+        { id: "FEA-CC1041", name: "Neha Karki", role: "PR & Communications Head", directorate: "Core Committee" },
+        { id: "FEA-ED2322", name: "Sarvesh Kushwaha", role: "Executive Director & Secretary", directorate: "Editorial Directorate" },
+        { id: "FEA-ED4109", name: "Raghavendra Negi", role: "Deputy Executive Director", directorate: "Editorial Directorate" },
+        { id: "FEA-ED2814", name: "Deepak", role: "Post-Production Supervisor", directorate: "Editorial Directorate" },
+        { id: "FEA-ED5294", name: "Tanmay Pant", role: "Chief Grading Architect", directorate: "Editorial Directorate" },
+        { id: "FEA-ED5706", name: "Ankit Khanduri", role: "Lead Narrative Assembly Editor", directorate: "Editorial Directorate" },
+        { id: "FEA-ED2606", name: "Anurag Shukla", role: "Trailer & Promo Editorial Supervisor", directorate: "Editorial Directorate" },
+        { id: "FEA-ED8367", name: "Meenakshi Bhatt", role: "Archival & Documentary Lead Editor", directorate: "Editorial Directorate" },
+        { id: "FEA-ED1188", name: "Abhishek Yadav", role: "Master Conform & Finishing Supervisor", directorate: "Editorial Directorate" },
+        { id: "FEA-ED9032", name: "Saurabh Panwar", role: "Multi-Cam Editorial Lead", directorate: "Editorial Directorate" },
+        { id: "FEA-ED6148", name: "Ritu Srivastava", role: "QC & Delivery Supervisor", directorate: "Editorial Directorate" },
+        { id: "FEA-ED4444", name: "Niharika", role: "Associate Editor", directorate: "Editorial Directorate" },
+        { id: "FEA-ED7508", name: "Payal Rawat", role: "Post-Producer", directorate: "Editorial Directorate" },
+        { id: "FEA-ED5120", name: "Varun", role: "Project Coordinator", directorate: "Editorial Directorate" },
+        { id: "FEA-ED6696", name: "Pranit Bisht", role: "Resource Person", directorate: "Editorial Directorate" },
+        { id: "FEA-ED6843", name: "Prerna", role: "Colorist / DI", directorate: "Editorial Directorate" },
+        { id: "FEA-ED7492", name: "Ritika Bisht", role: "Junior Colorist", directorate: "Editorial Directorate" },
+        { id: "FEA-ED7166", name: "Sarthak", role: "Cinematics Supervisor", directorate: "Editorial Directorate" },
+        { id: "FEA-ED9414", name: "Aryan", role: "GFX Supervisor", directorate: "Editorial Directorate" },
+        { id: "FEA-ED2250", name: "Mallika Arora", role: "SFX Supervisor", directorate: "Editorial Directorate" },
+        { id: "FEA-ED6577", name: "Sunita Dandriyal", role: "VFX Supervisor", directorate: "Editorial Directorate" },
+        { id: "FEA-ED6381", name: "Keshav Rawat", role: "Motion Tracking Specialist", directorate: "Editorial Directorate" },
+        { id: "FEA-ED2469", name: "Nandini Nautiyal", role: "Supervising Editor", directorate: "Editorial Directorate" },
+        { id: "FEA-ED9815", name: "Neha Sharma", role: "Assistant Editor", directorate: "Editorial Directorate" },
+        { id: "FEA-GD5786", name: "Shivani Joshi", role: "Creative Director", directorate: "Creative Directorate" },
+        { id: "FEA-GD3190", name: "Sneha Rana", role: "Deputy Creative Director", directorate: "Creative Directorate" },
+        { id: "FEA-GD5712", name: "Prashant", role: "Motion Graphic Designer", directorate: "Creative Directorate" },
+        { id: "FEA-GD8494", name: "Sachin", role: "Production Artist", directorate: "Creative Directorate" },
+        { id: "FEA-GD3308", name: "Devika Bora", role: "Post-Production Designer", directorate: "Creative Directorate" },
+        { id: "FEA-GD6062", name: "Arjun Bisht", role: "3D Motion Artist", directorate: "Creative Directorate" },
+        { id: "FEA-GD1405", name: "Priyanshi Joshi", role: "Concept Artist", directorate: "Creative Directorate" },
+        { id: "FEA-GD7043", name: "Udit Sharma", role: "Post-Concept Artist", directorate: "Creative Directorate" },
+        { id: "FEA-GD6956", name: "Divyansh", role: "Visualizer", directorate: "Creative Directorate" },
+        { id: "FEA-GD8554", name: "Sanyam", role: "Associate Graphic Designer", directorate: "Creative Directorate" },
+        { id: "FEA-GD7917", name: "Shailendra Singh", role: "Assistant Graphic Designer", directorate: "Creative Directorate" },
+        { id: "FEA-GD2485", name: "Rohan Mishra", role: "Lead Matte Painter", directorate: "Creative Directorate" },
+        { id: "FEA-GD7533", name: "Simran Bisht", role: "UI/UX Screen Designer", directorate: "Creative Directorate" },
+        { id: "FEA-GD9166", name: "Kunal Pandey", role: "Cinematic Calligrapher", directorate: "Creative Directorate" },
+        { id: "FEA-GD2907", name: "Kavita Rautela", role: "Storyboard Illustrator", directorate: "Creative Directorate" },
+        { id: "FEA-GD7970", name: "Amit Rajput", role: "Texture & LookDev Artist", directorate: "Creative Directorate" },
+        { id: "FEA-GD4825", name: "Harshit Kandpal", role: "Shader Artist", directorate: "Creative Directorate" },
+        { id: "FEA-GD6147", name: "Ananya Nautiyal", role: "Layout Designer", directorate: "Creative Directorate" },
+        { id: "FEA-GD8293", name: "Devendra Joshi", role: "Virtual Set Designer", directorate: "Creative Directorate" }
+    ];
+
+    const registry = (Array.isArray(window.FEA_MEMBER_REGISTRY) && window.FEA_MEMBER_REGISTRY.length > 0)
+        ? window.FEA_MEMBER_REGISTRY
+        : FALLBACK_REGISTRY;
+
     const form = document.getElementById("gala-pass-form");
     const input = document.getElementById("gala-member-input");
     const output = document.getElementById("gala-pass-output");
     const masterLogoEl = document.getElementById("fea-master-logo");
 
     let firebaseVerified = {};
+    let firebaseReady = false;
+    let lastSubmittedId = "";
 
     (async function syncVerified() {
         try {
@@ -67,34 +130,76 @@ document.addEventListener("DOMContentLoaded", () => {
             const db = getDatabase(app);
             onValue(ref(db, "fea_2026_verified_members"), (snap) => {
                 firebaseVerified = snap.val() || {};
+                firebaseReady = true;
+                // Re-render automatically if user already entered an ID before Firebase finished loading
+                if (lastSubmittedId) {
+                    generatePassAndLetter(lastSubmittedId);
+                }
             });
         } catch (err) {
             console.warn("Firebase Gala sync fallback to local:", err);
+            firebaseReady = true;
         }
     })();
 
+    let cachedCleanLogo = null;
+    function loadCleanLogo() {
+        return new Promise((resolve) => {
+            if (cachedCleanLogo && cachedCleanLogo.complete && cachedCleanLogo.naturalWidth > 0) {
+                resolve(cachedCleanLogo);
+                return;
+            }
+            const domCandidates = [
+                masterLogoEl,
+                document.querySelector(".header-logo-img")
+            ].filter(el => el && el.complete && el.naturalWidth > 0);
+
+            if (domCandidates.length > 0 && window.location.protocol !== "file:") {
+                cachedCleanLogo = domCandidates[0];
+                resolve(cachedCleanLogo);
+                return;
+            }
+
+            const srcCandidates = [
+                domCandidates[0]?.currentSrc,
+                "1000021500-modified.png",
+                "1000021500-modified.jpg"
+            ].filter(Boolean);
+
+            const next = async (i) => {
+                if (i >= srcCandidates.length) {
+                    resolve(null);
+                    return;
+                }
+                try {
+                    const r = await fetch(srcCandidates[i]);
+                    if (!r.ok) throw new Error();
+                    const blob = await r.blob();
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        const img = new Image();
+                        img.onload = () => { cachedCleanLogo = img; resolve(img); };
+                        img.onerror = () => next(i + 1);
+                        img.src = reader.result;
+                    };
+                    reader.readAsDataURL(blob);
+                } catch (e) {
+                    next(i + 1);
+                }
+            };
+            next(0);
+        });
+    }
+
     function getActiveLogoSrc() {
         if (masterLogoEl && masterLogoEl.complete && masterLogoEl.naturalWidth > 0) return masterLogoEl.src;
-        const headerLogo = document.querySelector(".header-logo-img");
-        if (headerLogo && headerLogo.complete && headerLogo.naturalWidth > 0) return headerLogo.src;
         return "1000021500-modified.png";
     }
 
-    function getActiveLogoElement() {
-        if (masterLogoEl && masterLogoEl.complete && masterLogoEl.naturalWidth > 0) return masterLogoEl;
-        const headerLogo = document.querySelector(".header-logo-img");
-        if (headerLogo && headerLogo.complete && headerLogo.naturalWidth > 0) return headerLogo;
-        const domImg = document.querySelector(".gala-pass-logo");
-        if (domImg && domImg.complete && domImg.naturalWidth > 0) return domImg;
-        return null;
-    }
-
     function esc(s) {
-        return String(s || "")
-            .replace(/&/g, "\u0026amp;")
-            .replace(/</g, "\u0026lt;")
-            .replace(/>/g, "\u0026gt;")
-            .replace(/"/g, "\u0026quot;");
+        const d = document.createElement("div");
+        d.textContent = String(s || "");
+        return d.innerHTML;
     }
 
     function checkVerified(memberId) {
@@ -102,7 +207,7 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             const localMap = JSON.parse(localStorage.getItem(LOCAL_VERIFIED_KEY) || "{}");
             return Boolean(localMap[memberId] && localMap[memberId].verifiedFor2027 !== false);
-        } catch {
+        } catch (e) {
             return false;
         }
     }
@@ -175,7 +280,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 ctx.lineWidth = 2.5;
                 ctx.stroke();
                 return;
-            } catch {}
+            } catch (e) {}
         }
         ctx.save();
         ctx.beginPath();
@@ -193,7 +298,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ctx.restore();
     }
 
-    function renderPhysicalGalaPassCanvas(member, logoImg, qrImg) {
+    function renderPhysicalGalaPassCanvas(member, logoImg) {
         const canvas = document.createElement("canvas");
         canvas.width = 1140;
         canvas.height = 600;
@@ -228,7 +333,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 ctx.globalAlpha = 0.06;
                 ctx.drawImage(logoImg, 470, 210, 290, 290);
                 ctx.restore();
-            } catch {}
+            } catch (e) {}
         }
         ctx.restore();
 
@@ -331,17 +436,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        let qrDrawn = false;
-        if (qrImg) {
-            try {
-                ctx.drawImage(qrImg, 880, 238, 164, 164);
-                qrDrawn = true;
-            } catch {}
-        }
-        if (!qrDrawn) {
-            drawFallbackQrMatrix(ctx, 882, 240, 160, member.id);
-        }
-
+        drawFallbackQrMatrix(ctx, 882, 240, 160, member.id);
         drawLogoCircle(ctx, 962, 320, 20, logoImg, "#0d3b4c");
 
         ctx.fillStyle = "#0b2530";
@@ -374,45 +469,49 @@ document.addEventListener("DOMContentLoaded", () => {
             ctx.clip();
             ctx.drawImage(logoImg, 0, 0, 300, 300);
             return c.toDataURL("image/png");
-        } catch {
+        } catch (e) {
             return null;
         }
     }
 
-    function triggerDownloadUrl(dataUrl, filename) {
+    function downloadBlobFile(blob, filename) {
+        const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
-        a.href = dataUrl;
+        a.href = url;
         a.download = filename;
-        a.style.display = "none";
         document.body.appendChild(a);
         a.click();
-        setTimeout(() => a.remove(), 1200);
+        setTimeout(() => {
+            a.remove();
+            URL.revokeObjectURL(url);
+        }, 2000);
     }
 
-    function downloadPassAsJpg(member, preloadedQrImg) {
-        const logoImg = getActiveLogoElement();
-        let jpgUrl;
+    async function downloadPassAsJpg(member) {
+        const logoImg = await loadCleanLogo();
+        let canvas;
         try {
-            jpgUrl = renderPhysicalGalaPassCanvas(member, logoImg, preloadedQrImg).toDataURL("image/jpeg", 0.96);
-        } catch {
-            try {
-                jpgUrl = renderPhysicalGalaPassCanvas(member, logoImg, null).toDataURL("image/jpeg", 0.96);
-            } catch {
-                jpgUrl = renderPhysicalGalaPassCanvas(member, null, null).toDataURL("image/jpeg", 0.96);
-            }
+            canvas = renderPhysicalGalaPassCanvas(member, logoImg);
+            canvas.toDataURL("image/jpeg", 0.96);
+        } catch (e) {
+            canvas = renderPhysicalGalaPassCanvas(member, null);
         }
-        triggerDownloadUrl(jpgUrl, `${member.id}-FEA-Gala-2026-VIP-Pass.jpg`);
+        canvas.toBlob((blob) => {
+            if (blob) {
+                downloadBlobFile(blob, `${member.id}-FEA-Gala-2026-VIP-Pass.jpg`);
+            }
+        }, "image/jpeg", 0.96);
     }
 
-    function downloadLetterAsPdf(member) {
+    async function downloadLetterAsPdf(member) {
         const JsPdfLib = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
         if (!JsPdfLib) {
-            alert("PDF generator is loading — please try again in a moment.");
+            alert("PDF generator is still loading — please check internet connection or refresh once.");
             return;
         }
 
         const doc = new JsPdfLib({ orientation: "portrait", unit: "mm", format: "a4" });
-        const logoImg = getActiveLogoElement();
+        const logoImg = await loadCleanLogo();
         const logoDataUrl = getCircularLogoDataUrl(logoImg);
 
         doc.setFillColor(255, 255, 255);
@@ -426,14 +525,13 @@ document.addEventListener("DOMContentLoaded", () => {
         doc.setLineWidth(0.3);
         doc.rect(14.5, 14.5, 181, 268);
 
-        // Top-Left Official FEA Logo (or Crisp Vector Emblem if file:// blocks image read)
         if (logoDataUrl) {
             try {
                 doc.addImage(logoDataUrl, "PNG", 21, 21, 25, 25);
                 doc.setDrawColor(197, 155, 39);
                 doc.setLineWidth(0.6);
                 doc.circle(33.5, 33.5, 12.6, "S");
-            } catch {}
+            } catch (e) {}
         } else {
             doc.setFillColor(13, 59, 76);
             doc.circle(33.5, 33.5, 12.5, "F");
@@ -531,28 +629,31 @@ document.addEventListener("DOMContentLoaded", () => {
         doc.setFontSize(11.5);
         doc.text("Warmest regards,", 22, 238);
 
+        // Signatures — No line above Narendra Negi & Ronish
         doc.setTextColor(15, 23, 42);
         doc.setFont("helvetica", "bold");
         doc.setFontSize(10);
-        doc.text("NARENDRA NEGI", 22, 262);
-        doc.text("RONISH", 124, 262);
+        doc.text("NARENDRA NEGI", 22, 260);
+        doc.text("RONISH", 124, 260);
 
         doc.setTextColor(13, 59, 76);
         doc.setFont("helvetica", "normal");
         doc.setFontSize(9);
-        doc.text("President & Founder, FEA Uttarakhand", 22, 267.5);
-        doc.text("Vice President, FEA Uttarakhand", 124, 267.5);
+        doc.text("President & Founder, FEA Uttarakhand", 22, 265.5);
+        doc.text("Vice President, FEA Uttarakhand", 124, 265.5);
 
         doc.setTextColor(120, 130, 140);
         doc.setFont("helvetica", "normal");
         doc.setFontSize(7.5);
         doc.text("Official Invitation  •  Film Editor's Association (FEA), Uttarakhand", 105, 280, { align: "center" });
 
-        doc.save(`${member.id}-FEA-Gala-2026-Invitation-Letter.pdf`);
+        const pdfBlob = doc.output("blob");
+        downloadBlobFile(pdfBlob, `${member.id}-FEA-Gala-2026-Invitation-Letter.pdf`);
     }
 
     function generatePassAndLetter(rawId) {
         const cleanId = rawId.trim().toUpperCase();
+        lastSubmittedId = cleanId;
         const member = registry.find(m => m.id === cleanId);
 
         if (!member) {
@@ -567,6 +668,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const verified = checkVerified(member.id);
         if (!verified) {
+            if (!firebaseReady) {
+                output.innerHTML = `
+                    <div class="verified-card" style="text-align:center; padding: 22px;">
+                        <p style="color: var(--gold-light); font-size: 0.92rem;">⏳ Syncing 2026–27 Registry status for <strong>${esc(member.id)}</strong>...</p>
+                    </div>
+                `;
+                return;
+            }
             output.innerHTML = `
                 <div class="verified-card invalid">
                     <h3 style="color: #f87171; font-size: 1.2rem; margin-bottom: 6px;">Unverified Member ID</h3>
@@ -580,12 +689,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const passCode = `FEA-G26-${member.id.slice(-4)}`;
         const passUrl = new URL(`index.html?member=${encodeURIComponent(member.id)}`, window.location.href).href;
         const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&ecc=H&margin=4&data=${encodeURIComponent(passUrl)}`;
-
-        let preloadedQr = null;
-        const qrLoader = new Image();
-        qrLoader.crossOrigin = "anonymous";
-        qrLoader.onload = () => { preloadedQr = qrLoader; };
-        qrLoader.src = qrSrc;
 
         output.innerHTML = `
             <div style="background:#ffffff;border:2px solid #0d3b4c;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.65);text-align:left;color:#0b2530;">
@@ -675,25 +778,27 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
         `;
 
-        document.getElementById("btn-download-gala-pass")?.addEventListener("click", (e) => {
+        document.getElementById("btn-download-gala-pass")?.addEventListener("click", async (e) => {
             const btn = e.currentTarget;
             btn.innerText = "✓ Downloading JPG...";
-            downloadPassAsJpg(member, preloadedQr);
+            await downloadPassAsJpg(member);
             setTimeout(() => { btn.innerText = "⬇ Download Event Pass (JPG)"; }, 1800);
         });
 
-        document.getElementById("btn-download-invite-letter")?.addEventListener("click", (e) => {
+        document.getElementById("btn-download-invite-letter")?.addEventListener("click", async (e) => {
             const btn = e.currentTarget;
             btn.innerText = "✓ Downloading PDF...";
-            downloadLetterAsPdf(member);
+            await downloadLetterAsPdf(member);
             setTimeout(() => { btn.innerText = "📄 Download Invitation Letter (PDF)"; }, 1800);
         });
     }
 
-    form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        generatePassAndLetter(input.value);
-    });
+    if (form) {
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            generatePassAndLetter(input.value);
+        });
+    }
 });
 </script>
 </body>
