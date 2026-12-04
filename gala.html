@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gala VIP Pass & Invitation Letter | FEA Uttarakhand</title>
+    <link rel="icon" type="image/png" href="1000021500-modified.png">
+    <link rel="stylesheet" href="style.css?v=14">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="theme-gala">
+<div id="site-header"></div>
+
+<!-- Hidden Master FEA Logo (Supports both .png and .jpg in your folder) -->
+<img id="fea-master-logo" src="1000021500-modified.png" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='1000021500-modified.jpg';}" alt="" style="display:none;">
+
+<div class="page-header">
+    <h1>5th Annual Awards Gala — VIP Pass & Invitation</h1>
+    <p style="color: var(--text-muted); margin-top: 10px;">10 DEC 2026 • 4:30 PM IST • Dehradun, Uttarakhand • Enter your verified FEA Member ID to issue your official Event Pass (JPG) and Formal Invitation Letter (PDF).</p>
+    <div class="divider"></div>
+</div>
+
+<section class="verify-section" style="padding-top: 0; max-width: 980px;">
+    <div class="verify-box" style="max-width: 940px; margin: 0 auto;">
+        <span class="corner-mark tl"></span>
+        <span class="corner-mark br"></span>
+
+        <form id="gala-pass-form" class="verify-form">
+            <input type="text" id="gala-member-input" class="glass-input" placeholder="Enter Your Private FEA Member ID (e.g. FEA-XXXX)" required autocomplete="off">
+            <button type="submit" class="glass-btn">Issue Pass & Letter</button>
+        </form>
+
+        <div id="gala-pass-output" style="margin-top: 30px;"></div>
+    </div>
+</section>
+
+<div id="site-modals"></div>
+<div id="site-footer"></div>
+
+<script src="components.js?v=3"></script>
+<script src="script.js?v=29"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const LOCAL_VERIFIED_KEY = "fea_2026_verified_members_local";
+    const registry = window.FEA_MEMBER_REGISTRY || [];
+    const form = document.getElementById("gala-pass-form");
+    const input = document.getElementById("gala-member-input");
+    const output = document.getElementById("gala-pass-output");
+    const masterLogoEl = document.getElementById("fea-master-logo");
+
+    let firebaseVerified = {};
+
+    (async function syncVerified() {
+        try {
+            const { initializeApp, getApps, getApp } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
+            const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
+            const firebaseConfig = {
+                apiKey: "AIzaSyC7iCcElQL-XNuaGh6DRWVhc3phR-BYpV4",
+                authDomain: "fea-voting2026.firebaseapp.com",
+                databaseURL: "https://fea-voting2026-default-rtdb.asia-southeast1.firebasedatabase.app",
+                projectId: "fea-voting2026",
+                storageBucket: "fea-voting2026.firebasestorage.app",
+                messagingSenderId: "509840519426",
+                appId: "1:509840519426:web:1295c7f5f61f7afa61121b"
+            };
+            const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+            const db = getDatabase(app);
+            onValue(ref(db, "fea_2026_verified_members"), (snap) => {
+                firebaseVerified = snap.val() || {};
+            });
+        } catch (err) {
+            console.warn("Firebase Gala sync fallback to local:", err);
+        }
+    })();
+
+    function getActiveLogoSrc() {
+        if (masterLogoEl && masterLogoEl.complete && masterLogoEl.naturalWidth > 0) return masterLogoEl.src;
+        const headerLogo = document.querySelector(".header-logo-img");
+        if (headerLogo && headerLogo.complete && headerLogo.naturalWidth > 0) return headerLogo.src;
+        return "1000021500-modified.png";
+    }
+
+    function getActiveLogoElement() {
+        if (masterLogoEl && masterLogoEl.complete && masterLogoEl.naturalWidth > 0) return masterLogoEl;
+        const headerLogo = document.querySelector(".header-logo-img");
+        if (headerLogo && headerLogo.complete && headerLogo.naturalWidth > 0) return headerLogo;
+        const domImg = document.querySelector(".gala-pass-logo");
+        if (domImg && domImg.complete && domImg.naturalWidth > 0) return domImg;
+        return null;
+    }
+
+    function esc(s) {
+        return String(s || "")
+            .replace(/&/g, "\u0026amp;")
+            .replace(/</g, "\u0026lt;")
+            .replace(/>/g, "\u0026gt;")
+            .replace(/"/g, "\u0026quot;");
+    }
+
+    function checkVerified(memberId) {
+        if (firebaseVerified[memberId] && firebaseVerified[memberId].verifiedFor2027 !== false) return true;
+        try {
+            const localMap = JSON.parse(localStorage.getItem(LOCAL_VERIFIED_KEY) || "{}");
+            return Boolean(localMap[memberId] && localMap[memberId].verifiedFor2027 !== false);
+        } catch {
+            return false;
+        }
+    }
+
+    function getTierLabel(member) {
+        if (member.id.startsWith("FEA-CC")) return "EXECUTIVE ALL-ACCESS";
+        const r = member.role.toLowerCase();
+        if (r.includes("director") || r.includes("supervisor") || r.includes("lead")) return "DIRECTORATE VIP";
+        return "OFFICIAL DELEGATE";
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+    }
+
+    function drawFallbackQrMatrix(ctx, x, y, size, seedStr) {
+        const cells = 21;
+        const cellSize = size / cells;
+        let hash = 2166136261;
+        for (let i = 0; i < seedStr.length; i++) {
+            hash ^= seedStr.charCodeAt(i);
+            hash = Math.imul(hash, 16777619);
+        }
+        const drawFinder = (fx, fy) => {
+            ctx.fillStyle = "#0b2530";
+            ctx.fillRect(x + fx * cellSize, y + fy * cellSize, 7 * cellSize, 7 * cellSize);
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(x + (fx + 1) * cellSize, y + (fy + 1) * cellSize, 5 * cellSize, 5 * cellSize);
+            ctx.fillStyle = "#0b2530";
+            ctx.fillRect(x + (fx + 2) * cellSize, y + (fy + 2) * cellSize, 3 * cellSize, 3 * cellSize);
+        };
+        ctx.fillStyle = "#0b2530";
+        for (let r = 0; r < cells; r++) {
+            for (let c = 0; c < cells; c++) {
+                if ((r < 8 && c < 8) || (r < 8 && c > cells - 9) || (r > cells - 9 && c < 8)) continue;
+                hash ^= (r * 31 + c * 17);
+                hash = Math.imul(hash, 16777619);
+                if ((hash >>> 0) % 2 === 0) {
+                    ctx.fillRect(x + c * cellSize, y + r * cellSize, cellSize - 0.3, cellSize - 0.3);
+                }
+            }
+        }
+        drawFinder(0, 0);
+        drawFinder(cells - 7, 0);
+        drawFinder(0, cells - 7);
+    }
+
+    function drawLogoCircle(ctx, cx, cy, r, logoImg, borderHex) {
+        if (logoImg) {
+            try {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                ctx.clip();
+                ctx.drawImage(logoImg, cx - r, cy - r, r * 2, r * 2);
+                ctx.restore();
+                ctx.beginPath();
+                ctx.arc(cx, cy, r + 1, 0, Math.PI * 2);
+                ctx.strokeStyle = borderHex;
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+                return;
+            } catch {}
+        }
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = "#0d3b4c";
+        ctx.fill();
+        ctx.strokeStyle = borderHex;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.fillStyle = "#e2c065";
+        ctx.font = `bold ${Math.round(r * 0.52)}px Georgia, serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("FEA", cx, cy);
+        ctx.restore();
+    }
+
+    function renderPhysicalGalaPassCanvas(member, logoImg, qrImg) {
+        const canvas = document.createElement("canvas");
+        canvas.width = 1140;
+        canvas.height = 600;
+        const ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = "#f4f6f8";
+        ctx.fillRect(0, 0, 1140, 600);
+
+        roundRect(ctx, 14, 14, 1112, 572, 18);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#0d3b4c";
+        ctx.stroke();
+
+        ctx.save();
+        roundRect(ctx, 14, 14, 1112, 572, 18);
+        ctx.clip();
+
+        ctx.fillStyle = "#0d3b4c";
+        ctx.fillRect(14, 14, 1112, 146);
+
+        ctx.fillStyle = "#c59b27";
+        ctx.fillRect(14, 160, 1112, 6);
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillRect(800, 166, 326, 420);
+
+        if (logoImg) {
+            try {
+                ctx.save();
+                ctx.globalAlpha = 0.06;
+                ctx.drawImage(logoImg, 470, 210, 290, 290);
+                ctx.restore();
+            } catch {}
+        }
+        ctx.restore();
+
+        roundRect(ctx, 520, 26, 100, 14, 7);
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fill();
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.setLineDash([7, 7]);
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(800, 174);
+        ctx.lineTo(800, 576);
+        ctx.stroke();
+        ctx.restore();
+
+        drawLogoCircle(ctx, 94, 92, 46, logoImg, "#e2c065");
+
+        ctx.fillStyle = "#e2c065";
+        ctx.font = '700 13px Arial, sans-serif';
+        ctx.fillText("FILM EDITOR'S ASSOCIATION  •  UTTARAKHAND (ESTD. 2021)", 158, 76);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = 'bold 28px Georgia, serif';
+        ctx.fillText("5TH ANNUAL CREATIVE AWARDS GALA", 158, 112);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = '600 13px Arial, sans-serif';
+        ctx.fillText("OFFICIAL EVENT CREDENTIAL  •  DEHRADUN, UTTARAKHAND", 158, 138);
+
+        const tier = getTierLabel(member);
+        roundRect(ctx, 835, 66, 255, 46, 6);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.fillStyle = "#0d3b4c";
+        ctx.font = 'bold 14px Arial, sans-serif';
+        ctx.textAlign = "center";
+        ctx.fillText(tier, 962, 94);
+        ctx.textAlign = "left";
+
+        ctx.fillStyle = "#64748b";
+        ctx.font = 'bold 12px Arial, sans-serif';
+        ctx.fillText("ADMIT ONE — VERIFIED DELEGATE", 52, 206);
+
+        ctx.fillStyle = "#0b2530";
+        ctx.font = 'bold 40px Georgia, serif';
+        ctx.fillText(member.name.toUpperCase(), 52, 254);
+
+        ctx.fillStyle = "#0d3b4c";
+        ctx.font = 'bold 17px Arial, sans-serif';
+        ctx.fillText(`${member.role.toUpperCase()}   •   ID: ${member.id}`, 52, 286);
+
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(52, 314);
+        ctx.lineTo(764, 314);
+        ctx.stroke();
+
+        const drawPassField = (label, value, x, y) => {
+            ctx.fillStyle = "#64748b";
+            ctx.font = 'bold 11px Arial, sans-serif';
+            ctx.fillText(label, x, y);
+            ctx.fillStyle = "#0f172a";
+            ctx.font = 'bold 18px Arial, sans-serif';
+            ctx.fillText(value, x, y + 26);
+        };
+
+        drawPassField("DATE", "10 DECEMBER 2026", 52, 350);
+        drawPassField("REPORTING TIME", "04:30 PM IST", 295, 350);
+        drawPassField("VENUE", "Dehradun, Uttarakhand", 515, 350);
+
+        drawPassField("DESIGNATION / POST", member.role, 52, 434);
+        drawPassField("DRESS CODE", "Formal / Traditional / Black & Gold", 515, 434);
+
+        roundRect(ctx, 52, 508, 712, 44, 6);
+        ctx.fillStyle = "#eef6f8";
+        ctx.fill();
+        ctx.strokeStyle = "#b8d8e0";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.fillStyle = "#0d3b4c";
+        ctx.font = 'bold 12px Arial, sans-serif';
+        ctx.fillText("✓ VERIFIED 2026–27 REGISTRY MEMBER   |   NON-TRANSFERABLE   |   CARRY VALID PHOTO ID", 72, 535);
+
+        ctx.fillStyle = "#0d3b4c";
+        ctx.font = 'bold 13px Arial, sans-serif';
+        ctx.textAlign = "center";
+        ctx.fillText("GATE ENTRY PASS", 962, 206);
+
+        roundRect(ctx, 864, 224, 196, 222, 12);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.strokeStyle = "#0d3b4c";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        let qrDrawn = false;
+        if (qrImg) {
+            try {
+                ctx.drawImage(qrImg, 880, 238, 164, 164);
+                qrDrawn = true;
+            } catch {}
+        }
+        if (!qrDrawn) {
+            drawFallbackQrMatrix(ctx, 882, 240, 160, member.id);
+        }
+
+        drawLogoCircle(ctx, 962, 320, 20, logoImg, "#0d3b4c");
+
+        ctx.fillStyle = "#0b2530";
+        ctx.font = 'bold 11px Arial, sans-serif';
+        ctx.fillText("SCAN AT RECEPTION", 962, 428);
+
+        const serial = `FEA-G26-${member.id.slice(-4)}`;
+        ctx.fillStyle = "#0b2530";
+        ctx.font = 'bold 19px Georgia, serif';
+        ctx.fillText(serial, 962, 484);
+
+        ctx.fillStyle = "#64748b";
+        ctx.font = '600 11px Arial, sans-serif';
+        ctx.fillText("ADMIT ONE DELEGATE", 962, 512);
+        ctx.fillText("Secretariat, FEA Uttarakhand", 962, 534);
+        ctx.textAlign = "left";
+
+        return canvas;
+    }
+
+    function getCircularLogoDataUrl(logoImg) {
+        if (!logoImg) return null;
+        try {
+            const c = document.createElement("canvas");
+            c.width = 300;
+            c.height = 300;
+            const ctx = c.getContext("2d");
+            ctx.beginPath();
+            ctx.arc(150, 150, 146, 0, Math.PI * 2);
+            ctx.clip();
+            ctx.drawImage(logoImg, 0, 0, 300, 300);
+            return c.toDataURL("image/png");
+        } catch {
+            return null;
+        }
+    }
+
+    function triggerDownloadUrl(dataUrl, filename) {
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = filename;
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => a.remove(), 1200);
+    }
+
+    function downloadPassAsJpg(member, preloadedQrImg) {
+        const logoImg = getActiveLogoElement();
+        let jpgUrl;
+        try {
+            jpgUrl = renderPhysicalGalaPassCanvas(member, logoImg, preloadedQrImg).toDataURL("image/jpeg", 0.96);
+        } catch {
+            try {
+                jpgUrl = renderPhysicalGalaPassCanvas(member, logoImg, null).toDataURL("image/jpeg", 0.96);
+            } catch {
+                jpgUrl = renderPhysicalGalaPassCanvas(member, null, null).toDataURL("image/jpeg", 0.96);
+            }
+        }
+        triggerDownloadUrl(jpgUrl, `${member.id}-FEA-Gala-2026-VIP-Pass.jpg`);
+    }
+
+    function downloadLetterAsPdf(member) {
+        const JsPdfLib = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+        if (!JsPdfLib) {
+            alert("PDF generator is loading — please try again in a moment.");
+            return;
+        }
+
+        const doc = new JsPdfLib({ orientation: "portrait", unit: "mm", format: "a4" });
+        const logoImg = getActiveLogoElement();
+        const logoDataUrl = getCircularLogoDataUrl(logoImg);
+
+        doc.setFillColor(255, 255, 255);
+        doc.rect(0, 0, 210, 297, "F");
+
+        doc.setDrawColor(13, 59, 76);
+        doc.setLineWidth(0.7);
+        doc.rect(12, 12, 186, 273);
+
+        doc.setDrawColor(197, 155, 39);
+        doc.setLineWidth(0.3);
+        doc.rect(14.5, 14.5, 181, 268);
+
+        // Top-Left Official FEA Logo (or Crisp Vector Emblem if file:// blocks image read)
+        if (logoDataUrl) {
+            try {
+                doc.addImage(logoDataUrl, "PNG", 21, 21, 25, 25);
+                doc.setDrawColor(197, 155, 39);
+                doc.setLineWidth(0.6);
+                doc.circle(33.5, 33.5, 12.6, "S");
+            } catch {}
+        } else {
+            doc.setFillColor(13, 59, 76);
+            doc.circle(33.5, 33.5, 12.5, "F");
+            doc.setDrawColor(197, 155, 39);
+            doc.setLineWidth(0.8);
+            doc.circle(33.5, 33.5, 12.5, "S");
+            doc.setTextColor(226, 192, 101);
+            doc.setFont("times", "bold");
+            doc.setFontSize(12);
+            doc.text("FEA", 33.5, 35, { align: "center" });
+        }
+
+        doc.setTextColor(13, 59, 76);
+        doc.setFont("times", "bold");
+        doc.setFontSize(17);
+        doc.text("FILM EDITOR'S ASSOCIATION, UTTARAKHAND", 52, 30);
+
+        doc.setTextColor(154, 118, 28);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(8.5);
+        doc.text("ESTD. 2021   |   SAHASTRADHARA ROAD, DEHRADUN, UTTARAKHAND – 248013", 52, 36);
+
+        doc.setTextColor(90, 100, 110);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.5);
+        doc.text("Office of the President & Vice President   |   Email: fea.uttarakhand@gmail.com", 52, 42);
+
+        doc.setDrawColor(13, 59, 76);
+        doc.setLineWidth(0.5);
+        doc.line(22, 51, 188, 51);
+
+        doc.setTextColor(40, 48, 56);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.5);
+        doc.text(`Ref. No.: FEA-UK/GALA-2026/${member.id}`, 22, 60);
+        doc.text("Date: 03 December 2026", 188, 60, { align: "right" });
+
+        doc.setTextColor(90, 100, 110);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.5);
+        doc.text("To,", 22, 74);
+
+        doc.setTextColor(15, 23, 42);
+        doc.setFont("times", "bold");
+        doc.setFontSize(13.5);
+        doc.text(member.name.toUpperCase(), 22, 81);
+
+        doc.setTextColor(13, 59, 76);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(10);
+        doc.text(`${member.role}  |  Member ID: ${member.id}`, 22, 87);
+
+        doc.setFillColor(244, 248, 250);
+        doc.setDrawColor(13, 59, 76);
+        doc.setLineWidth(0.35);
+        doc.rect(22, 95, 166, 12, "FD");
+
+        doc.setTextColor(13, 59, 76);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.5);
+        doc.text("SUBJECT: CORDIAL INVITATION TO THE 5TH ANNUAL FEA CREATIVE AWARDS GALA 2026", 26, 102.5);
+
+        doc.setTextColor(25, 32, 40);
+        doc.setFont("times", "normal");
+        doc.setFontSize(11.5);
+        doc.text(`Dear ${member.name},`, 22, 119);
+
+        const para1 = "With immense pride and warm regards, we cordially invite you to grace the 5th Annual FEA Uttarakhand Creative Awards Gala & Showreel Showcase as an honored guest and verified member of our creative family.";
+        doc.text(doc.splitTextToSize(para1, 166), 22, 128.5);
+
+        const para2 = "Over the past year, your dedication, artistry, and commitment in your role have enriched Uttarakhand's post-production and visual storytelling landscape. This special evening in Dehradun is dedicated to celebrating creators like you—featuring a 4K showcase of regional cinema, red-carpet fellowship, and the formal conferment of the 2026 FEA Titles.";
+        doc.text(doc.splitTextToSize(para2, 166), 22, 146);
+
+        doc.setFillColor(250, 251, 252);
+        doc.setDrawColor(180, 195, 205);
+        doc.setLineWidth(0.35);
+        doc.rect(22, 173, 166, 36, "FD");
+
+        doc.setTextColor(13, 59, 76);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.5);
+        doc.text("EVENT DETAILS & RECEPTION SCHEDULE", 27, 181);
+
+        doc.setTextColor(30, 38, 46);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9.5);
+        doc.text("•  Date & Time:   Thursday, 10 December 2026  |  04:30 PM IST Onwards", 27, 188.5);
+        doc.text("•  Venue:   Dehradun, Uttarakhand (4K Showreel Premiere & Awards Ceremony)", 27, 195);
+        doc.text("•  Entry Note:   Kindly present your Event Pass (JPG) along with valid Photo ID", 27, 201.5);
+
+        const para3 = "Your presence will add great grace and inspiration to the evening. We eagerly look forward to welcoming you in person and celebrating our shared journey together.";
+        doc.text(doc.splitTextToSize(para3, 166), 22, 221);
+
+        doc.setFont("times", "normal");
+        doc.setFontSize(11.5);
+        doc.text("Warmest regards,", 22, 238);
+
+        doc.setDrawColor(13, 59, 76);
+        doc.setLineWidth(0.45);
+        doc.line(22, 256, 86, 256);
+        doc.line(124, 256, 188, 256);
+
+        doc.setTextColor(15, 23, 42);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(10);
+        doc.text("NARENDRA NEGI", 22, 262);
+        doc.text("RONISH", 124, 262);
+
+        doc.setTextColor(13, 59, 76);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9);
+        doc.text("President & Founder, FEA Uttarakhand", 22, 267.5);
+        doc.text("Vice President, FEA Uttarakhand", 124, 267.5);
+
+        doc.setTextColor(120, 130, 140);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7.5);
+        doc.text("Official Invitation  •  Film Editor's Association (FEA), Uttarakhand", 105, 280, { align: "center" });
+
+        doc.save(`${member.id}-FEA-Gala-2026-Invitation-Letter.pdf`);
+    }
+
+    function generatePassAndLetter(rawId) {
+        const cleanId = rawId.trim().toUpperCase();
+        const member = registry.find(m => m.id === cleanId);
+
+        if (!member) {
+            output.innerHTML = `
+                <div class="verified-card invalid">
+                    <h3 style="color: #f87171; font-size: 1.2rem; margin-bottom: 6px;">Invalid Member ID</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">No FEA Uttarakhand registry record matches <strong>${esc(cleanId)}</strong>.</p>
+                </div>
+            `;
+            return;
+        }
+
+        const verified = checkVerified(member.id);
+        if (!verified) {
+            output.innerHTML = `
+                <div class="verified-card invalid">
+                    <h3 style="color: #f87171; font-size: 1.2rem; margin-bottom: 6px;">Unverified Member ID</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Gala VIP Passes & Official Invitation Letters are strictly restricted to members verified in the 2026–27 Annual Registry. Contact <a href="mailto:fea.uttarakhand@gmail.com" style="color:var(--gold-light);">fea.uttarakhand@gmail.com</a> for Secretariat assistance.</p>
+                </div>
+            `;
+            return;
+        }
+
+        const logoSrc = getActiveLogoSrc();
+        const passCode = `FEA-G26-${member.id.slice(-4)}`;
+        const passUrl = new URL(`index.html?member=${encodeURIComponent(member.id)}`, window.location.href).href;
+        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&ecc=H&margin=4&data=${encodeURIComponent(passUrl)}`;
+
+        let preloadedQr = null;
+        const qrLoader = new Image();
+        qrLoader.crossOrigin = "anonymous";
+        qrLoader.onload = () => { preloadedQr = qrLoader; };
+        qrLoader.src = qrSrc;
+
+        output.innerHTML = `
+            <div style="background:#ffffff;border:2px solid #0d3b4c;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.65);text-align:left;color:#0b2530;">
+                <div style="background:#0d3b4c;padding:22px 26px;border-bottom:4px solid #c59b27;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+                    <div style="display:flex;align-items:center;gap:14px;">
+                        <img class="gala-pass-logo" src="${logoSrc}" alt="FEA Logo" style="width:58px;height:58px;border-radius:50%;border:2px solid #e2c065;object-fit:cover;">
+                        <div>
+                            <div style="font-size:0.68rem;letter-spacing:2px;color:#e2c065;font-weight:700;">FILM EDITOR'S ASSOCIATION • UTTARAKHAND</div>
+                            <div style="font-family:'Cinzel',Georgia,serif;font-size:1.3rem;font-weight:900;color:#ffffff;">5TH ANNUAL CREATIVE AWARDS GALA</div>
+                        </div>
+                    </div>
+                    <span style="background:#ffffff;color:#0d3b4c;padding:7px 14px;border-radius:4px;font-size:0.72rem;font-weight:800;letter-spacing:1.5px;">${getTierLabel(member)}</span>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));">
+                    <div style="padding:24px 26px;border-right:1.5px dashed #cbd5e1;">
+                        <div style="font-size:0.68rem;font-weight:700;letter-spacing:1.8px;color:#64748b;">ADMIT ONE — VERIFIED DELEGATE</div>
+                        <h2 style="font-family:'Cinzel',Georgia,serif;font-size:1.85rem;color:#0b2530;margin:4px 0;">${esc(member.name)}</h2>
+                        <div style="font-size:0.84rem;font-weight:700;color:#0d3b4c;margin-bottom:18px;">${esc(member.role)} • ID: ${esc(member.id)}</div>
+
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:14px;border-top:1px solid #e2e8f0;font-size:0.85rem;">
+                            <div><span style="display:block;font-size:0.65rem;color:#64748b;font-weight:700;">EVENT DATE</span><strong>10 DEC 2026</strong></div>
+                            <div><span style="display:block;font-size:0.65rem;color:#64748b;font-weight:700;">REPORTING TIME</span><strong>04:30 PM IST</strong></div>
+                            <div><span style="display:block;font-size:0.65rem;color:#64748b;font-weight:700;">VENUE</span><strong>Dehradun, UK</strong></div>
+                            <div><span style="display:block;font-size:0.65rem;color:#64748b;font-weight:700;">DESIGNATION</span><strong>${esc(member.role)}</strong></div>
+                        </div>
+                    </div>
+
+                    <div style="padding:22px;background:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+                        <div style="font-size:0.68rem;font-weight:800;letter-spacing:1.8px;color:#0d3b4c;margin-bottom:10px;">GATE ENTRY PASS</div>
+                        <div style="position:relative;background:#fff;padding:8px;border:2px solid #0d3b4c;border-radius:10px;">
+                            <img src="${qrSrc}" alt="QR" style="width:124px;height:124px;display:block;">
+                            <img src="${logoSrc}" alt="FEA" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:1.5px solid #0d3b4c;object-fit:cover;">
+                        </div>
+                        <strong style="font-family:'Cinzel',Georgia,serif;font-size:1rem;color:#0b2530;margin-top:10px;">${passCode}</strong>
+                        <span style="font-size:0.68rem;color:#64748b;">Carry Valid Photo ID</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:20px;">
+                <button type="button" id="btn-download-gala-pass" class="glass-btn" style="flex:1 1 280px;">⬇ Download Event Pass (JPG)</button>
+                <button type="button" id="btn-download-invite-letter" class="share-ballot-btn" style="flex:1 1 280px;padding:13px 24px;">📄 Download Invitation Letter (PDF)</button>
+            </div>
+
+            <div style="margin-top:28px;background:#ffffff;color:#1e293b;border:2px solid #0d3b4c;border-radius:8px;padding:34px 36px;text-align:left;box-shadow:0 20px 50px rgba(0,0,0,0.65);">
+                <div style="display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:2px solid #0d3b4c;">
+                    <img src="${logoSrc}" alt="FEA Logo" style="width:62px;height:62px;border-radius:50%;border:2px solid #c59b27;object-fit:cover;">
+                    <div>
+                        <h4 style="font-family:'Cinzel',Georgia,serif;font-size:1.2rem;color:#0d3b4c;margin:0;">FILM EDITOR'S ASSOCIATION, UTTARAKHAND</h4>
+                        <div style="font-size:0.72rem;font-weight:700;color:#9a761c;letter-spacing:1.2px;margin-top:3px;">ESTD. 2021 • SAHASTRADHARA ROAD, DEHRADUN (UK)</div>
+                        <div style="font-size:0.74rem;color:#64748b;margin-top:2px;">Office of the President & Vice President • fea.uttarakhand@gmail.com</div>
+                    </div>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;font-size:0.8rem;font-weight:700;color:#334155;margin-top:16px;">
+                    <span>Ref. No.: FEA-UK/GALA-2026/${esc(member.id)}</span>
+                    <span>Date: 03 December 2026</span>
+                </div>
+
+                <div style="margin-top:18px;">
+                    <div style="font-size:0.78rem;color:#64748b;font-weight:700;">To,</div>
+                    <div style="font-family:'Cinzel',Georgia,serif;font-size:1.25rem;font-weight:700;color:#0f172a;margin:2px 0;">${esc(member.name)}</div>
+                    <div style="font-size:0.86rem;color:#0d3b4c;font-weight:600;">${esc(member.role)} • Member ID: ${esc(member.id)}</div>
+                </div>
+
+                <div style="margin:18px 0;padding:10px 14px;background:#f4f8fa;border:1px solid #0d3b4c;font-size:0.82rem;font-weight:700;color:#0d3b4c;">
+                    SUBJECT: CORDIAL INVITATION TO THE 5TH ANNUAL FEA CREATIVE AWARDS GALA 2026
+                </div>
+
+                <div style="font-size:0.94rem;line-height:1.75;color:#1e293b;display:flex;flex-direction:column;gap:12px;">
+                    <p>Dear <strong>${esc(member.name)}</strong>,</p>
+                    <p>With immense pride and warm regards, we cordially invite you to grace the <strong>5th Annual FEA Uttarakhand Creative Awards Gala & Showreel Showcase</strong> on <strong>Thursday, 10 December 2026 (04:30 PM IST onwards)</strong> in Dehradun as an honored guest and verified member of our creative family.</p>
+                    <p>Over the past year, your dedication, artistry, and commitment in your role have enriched Uttarakhand's post-production and visual storytelling landscape. This special evening celebrates creators like you—featuring a 4K showcase of regional cinema, red-carpet fellowship, and the formal conferment of the 2026 FEA Titles. Your presence will add great grace and inspiration to the evening.</p>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px;margin-top:46px;padding-top:10px;">
+                    <div>
+                        <div style="border-bottom:1.5px solid #0d3b4c;height:28px;margin-bottom:6px;"></div>
+                        <strong style="display:block;font-size:0.88rem;color:#0f172a;">NARENDRA NEGI</strong>
+                        <span style="font-size:0.78rem;color:#0d3b4c;">President & Founder, FEA Uttarakhand</span>
+                    </div>
+                    <div>
+                        <div style="border-bottom:1.5px solid #0d3b4c;height:28px;margin-bottom:6px;"></div>
+                        <strong style="display:block;font-size:0.88rem;color:#0f172a;">RONISH</strong>
+                        <span style="font-size:0.78rem;color:#0d3b4c;">Vice President, FEA Uttarakhand</span>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        document.getElementById("btn-download-gala-pass")?.addEventListener("click", (e) => {
+            const btn = e.currentTarget;
+            btn.innerText = "✓ Downloading JPG...";
+            downloadPassAsJpg(member, preloadedQr);
+            setTimeout(() => { btn.innerText = "⬇ Download Event Pass (JPG)"; }, 1800);
+        });
+
+        document.getElementById("btn-download-invite-letter")?.addEventListener("click", (e) => {
+            const btn = e.currentTarget;
+            btn.innerText = "✓ Downloading PDF...";
+            downloadLetterAsPdf(member);
+            setTimeout(() => { btn.innerText = "📄 Download Invitation Letter (PDF)"; }, 1800);
+        });
+    }
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        generatePassAndLetter(input.value);
+    });
+});
+</script>
+</body>
+</html>

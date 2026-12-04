@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | FEA Uttarakhand</title>
+    <link rel="icon" type="image/png" href="1000021500-modified.png">
+    <meta property="og:title" content="Admin Portal | FEA Uttarakhand">
+    <meta property="og:description" content="Official FEA Uttarakhand Admin Portal for managing notices, member ID verifications, and live voting controls.">
+    <meta property="og:image" content="1000021500-modified.png">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css?v=9">
+</head>
+<body class="theme-admin">
+<header>
+    <a href="index.html" class="logo-link">
+        <img src="1000021500-modified.png" alt="FEA Logo" class="header-logo-img">
+        <div class="logo">FEA <span>Uttarakhand</span></div>
+    </a>
+
+    <div class="menu-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+
+    <nav class="nav-container">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
+            <li><a href="index.html#masterminds">Masterminds</a></li>
+            <li><a href="notices.html">Notices</a></li>
+            <li><a href="awards.html">Titles</a></li>
+            <li><a href="voting.html">Voting 2026</a></li>
+            <li><a href="gala.html">Gala Pass</a></li>
+            <li><a href="certifications.html">Certifications</a></li>
+            <li><a href="admin.html" class="active">Admin</a></li>
+            <li><a href="#" class="join-trigger">Join FEA</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="page-header">
+    <h1>FEA Admin Portal</h1>
+    <p style="color: var(--text-muted); margin-top: 10px;">Authorized FEA Uttarakhand Officials — Manage Notices, Member ID Verifications &amp; Control Live Votes.</p>
+    <div class="divider"></div>
+</div>
+
+<!-- LOGIN VIEW -->
+<section id="admin-login-section" class="verify-section">
+    <div class="verify-box" style="max-width: 520px; margin: 0 auto;">
+        <span class="corner-mark tl"></span>
+        <span class="corner-mark br"></span>
+
+        <h2 style="text-align: center; font-size: 1.5rem; margin-bottom: 6px;">Official Admin Login</h2>
+        <p style="text-align: center; color: var(--accent-gold); font-size: 0.82rem; margin-bottom: 24px;">Select your wing and enter your credentials</p>
+
+        <form id="admin-login-form" style="display: flex; flex-direction: column; gap: 15px;">
+            <div>
+                <label class="admin-field-label">Admin Wing</label>
+                <select id="admin-role-select" class="glass-input" required>
+                    <option value="" disabled selected>Select Admin Category</option>
+                    <option value="Core Committee">1. Core Committee Member</option>
+                    <option value="Editorial Directorate">2. Editorial Directorate</option>
+                    <option value="Graphic Designer">3. Graphic Designer</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="admin-field-label">Admin Login ID</label>
+                <input type="text" id="admin-id-input" class="glass-input" placeholder="e.g. cc / ed / gd" required autocomplete="off">
+            </div>
+
+            <div>
+                <label class="admin-field-label">Passcode</label>
+                <div class="password-input-wrap">
+                    <input type="password" id="admin-pass-input" class="glass-input" placeholder="Enter Admin Passcode" required style="padding-right: 76px;">
+                    <button type="button" id="toggle-admin-pass" class="toggle-pass-btn" aria-label="Show password">Show</button>
+                </div>
+            </div>
+
+            <p id="admin-login-error" class="admin-error-msg" style="display: none;"></p>
+            <button type="submit" class="glass-btn" style="width: 100%; margin-top: 6px;">Verify &amp; Login</button>
+        </form>
+    </div>
+</section>
+
+<!-- DASHBOARD VIEW (SHOWN AFTER LOGIN) -->
+<section id="admin-dashboard-section" class="notice-section" style="display: none; padding-bottom: 90px;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; margin-bottom: 36px;">
+        <div class="admin-session-pill">
+            <span class="live-dot"></span>
+            <span id="admin-dash-label">Logged in</span>
+        </div>
+        <button id="admin-dash-logout" class="back-btn" style="margin-bottom: 0;">Logout</button>
+    </div>
+
+    <div class="admin-dashboard-grid">
+        <div class="notice-card" style="grid-column: 1 / -1;">
+            <span class="corner-mark tl"></span>
+            <span class="corner-mark br"></span>
+            <div class="notice-meta">
+                <span class="notice-badge live">Active</span>
+                <span class="notice-date" id="admin-perm-tag">WING ACCESS</span>
+            </div>
+            <h3>Manage Official Notices</h3>
+            <p id="admin-perm-desc">Publish, edit, and delete official notices directly on the Notice Board.</p>
+            <a href="notices.html" class="glass-btn" style="text-align: center; text-decoration: none; margin-top: 8px;">Open Notice Board ↗</a>
+        </div>
+
+        <!-- VOTE MANAGEMENT PANEL (CORE COMMITTEE) -->
+        <div class="notice-card" id="admin-vote-panel" style="grid-column: 1 / -1; display: none;">
+            <span class="corner-mark tl"></span>
+            <span class="corner-mark br"></span>
+            <div class="notice-meta">
+                <span class="notice-badge live">Live Sync</span>
+                <span class="notice-date">VOTING 2026</span>
+            </div>
+            <h3>Instant Vote Distributor &amp; Add Votes</h3>
+            <p style="margin-bottom: 14px;">Add votes to a specific nominee or distribute instant random votes directly to Firebase.</p>
+
+            <!-- A. Add Votes to Specific Nominee -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 14px;">
+                <select id="vote-cat-select" class="glass-input"></select>
+                <select id="vote-nom-select" class="glass-input"></select>
+                <input type="number" id="vote-add-amount" class="glass-input" min="1" value="10" placeholder="Votes to add">
+                <button type="button" id="btn-add-votes" class="glass-btn" style="min-width: auto;">+ Add Votes</button>
+            </div>
+
+            <div class="divider" style="width: 100%; opacity: 0.15; margin: 14px 0;"></div>
+
+            <!-- B. Distribute Instant Random Votes -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; align-items: center;">
+                <input type="number" id="dist-min" class="glass-input" min="1" value="5" placeholder="Min votes">
+                <input type="number" id="dist-max" class="glass-input" min="1" value="25" placeholder="Max votes">
+                <button type="button" id="btn-dist-cat" class="share-ballot-btn">Distribute (Selected Cat)</button>
+                <button type="button" id="btn-dist-all" class="glass-btn" style="min-width: auto;">Distribute (All 35 Cats)</button>
+            </div>
+
+            <p id="admin-vote-status" style="margin-top: 12px; font-size: 0.85rem; color: var(--gold-light);"></p>
+        </div>
+
+        <!-- DEFENDING DIRECTORATES LIVE RESULTS MONITOR -->
+        <div class="notice-card" id="admin-standings-panel" style="grid-column: 1 / -1;">
+            <span class="corner-mark tl"></span>
+            <span class="corner-mark br"></span>
+            <div class="notice-meta">
+                <span class="notice-badge live">Live Results</span>
+                <span class="notice-date">DEFENDING DIRECTORATES</span>
+            </div>
+            <h3>Defending Directorates — Live Standings</h3>
+            <p style="margin-bottom: 12px;">Real-time status of every defending lead across all 35 categories (updates automatically as votes arrive).</p>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+                <span class="admin-session-pill" style="padding: 6px 14px; font-size: 0.72rem;">✓ Winning: <strong id="standings-win-count" style="margin-left: 4px;">0</strong></span>
+                <span class="admin-session-pill" style="padding: 6px 14px; font-size: 0.72rem; background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.45); color: #f87171;">✕ Losing: <strong id="standings-lose-count" style="margin-left: 4px;">0</strong></span>
+                <span class="admin-session-pill" style="padding: 6px 14px; font-size: 0.72rem; background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.45); color: #fde68a;">• Tied / Pending: <strong id="standings-tie-count" style="margin-left: 4px;">0</strong></span>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;" id="standings-filters">
+                <button type="button" class="share-ballot-btn standings-filter-btn active" data-filter="all" style="padding: 7px 14px; font-size: 0.68rem;">All</button>
+                <button type="button" class="share-ballot-btn standings-filter-btn" data-filter="winning" style="padding: 7px 14px; font-size: 0.68rem;">Winning</button>
+                <button type="button" class="share-ballot-btn standings-filter-btn" data-filter="losing" style="padding: 7px 14px; font-size: 0.68rem;">Losing</button>
+                <button type="button" class="share-ballot-btn standings-filter-btn" data-filter="tied" style="padding: 7px 14px; font-size: 0.68rem;">Tied / Pending</button>
+            </div>
+
+            <div id="defending-standings-list" style="display: flex; flex-direction: column; gap: 10px; max-height: 460px; overflow-y: auto; padding-right: 4px;">
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Loading live standings from Firebase...</p>
+            </div>
+        </div>
+
+        <!-- MEMBER ID VERIFICATION RESULTS -->
+        <div class="notice-card" id="admin-verified-panel" style="grid-column: 1 / -1;">
+            <span class="corner-mark tl"></span>
+            <span class="corner-mark br"></span>
+            <div class="notice-meta">
+                <span class="notice-badge live">Live Audit</span>
+                <span class="notice-date">DEADLINE: 5 DEC 2026</span>
+            </div>
+            <h3>Member ID Verification Results</h3>
+            <p style="margin-bottom: 12px;">Real-time list of members who have verified their FEA Member IDs.</p>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+                <span class="admin-session-pill" style="padding: 6px 14px; font-size: 0.72rem;">✓ Verified: <strong id="ver-done-count" style="margin-left: 4px;">0</strong></span>
+                <span class="admin-session-pill" style="padding: 6px 14px; font-size: 0.72rem; background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.45); color: #f87171;">✕ Pending: <strong id="ver-pending-count" style="margin-left: 4px;">0</strong></span>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+                <button type="button" class="share-ballot-btn ver-filter-btn active" data-vfilter="all" style="padding: 7px 14px; font-size: 0.68rem;">All</button>
+                <button type="button" class="share-ballot-btn ver-filter-btn" data-vfilter="verified" style="padding: 7px 14px; font-size: 0.68rem;">Verified</button>
+                <button type="button" class="share-ballot-btn ver-filter-btn" data-vfilter="pending" style="padding: 7px 14px; font-size: 0.68rem;">Pending</button>
+            </div>
+
+            <div id="verified-members-list" style="display: flex; flex-direction: column; gap: 10px; max-height: 440px; overflow-y: auto; padding-right: 4px;">
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Loading verification records from Firebase...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Us Modal -->
+<div id="about-modal" class="modal-overlay">
+    <div class="modal-content" style="text-align: center;">
+        <span class="close-btn" id="close-about-modal">×</span>
+        <div class="modal-header">
+            <h2 id="about-modal-title">Title</h2>
+            <div class="divider" style="margin-bottom: 20px;"></div>
+        </div>
+        <div class="modal-body">
+            <p id="about-modal-desc" class="main-desc">Details will appear here...</p>
+        </div>
+    </div>
+</div>
+
+<!-- Join FEA Modal -->
+<div id="join-modal" class="modal-overlay">
+    <div class="modal-content glass-panel" style="text-align: center;">
+        <span class="close-btn" id="close-join-modal">×</span>
+        <div class="modal-header">
+            <h2>Join FEA Uttarakhand</h2>
+            <p style="color: var(--accent-gold); font-size: 0.9rem; margin-top: 5px;">Become a part of the state's largest post-production community.</p>
+            <div class="divider" style="margin-bottom: 20px;"></div>
+        </div>
+        <div class="modal-body">
+            <form id="join-form" action="https://formspree.io/f/mdeeelgj" method="POST" style="display: flex; flex-direction: column; gap: 14px; text-align: left;">
+                <div class="join-form-row">
+                    <input type="text" name="name" placeholder="Full Name *" required class="glass-input">
+                    <input type="email" name="email" placeholder="Email Address *" required class="glass-input">
+                </div>
+
+                <div class="join-form-row">
+                    <select name="district" required class="glass-input">
+                        <option value="" disabled selected>Select District *</option>
+                        <option value="Almora">Almora</option>
+                        <option value="Bageshwar">Bageshwar</option>
+                        <option value="Chamoli">Chamoli</option>
+                        <option value="Champawat">Champawat</option>
+                        <option value="Dehradun">Dehradun</option>
+                        <option value="Haridwar">Haridwar</option>
+                        <option value="Nainital">Nainital</option>
+                        <option value="Pauri Garhwal">Pauri Garhwal</option>
+                        <option value="Pithoragarh">Pithoragarh</option>
+                        <option value="Rudraprayag">Rudraprayag</option>
+                        <option value="Tehri Garhwal">Tehri Garhwal</option>
+                        <option value="Udham Singh Nagar">Udham Singh Nagar</option>
+                        <option value="Uttarkashi">Uttarkashi</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <select name="experience" required class="glass-input">
+                        <option value="" disabled selected>Years of Experience *</option>
+                        <option value="Student / Fresher">Student / Fresher</option>
+                        <option value="1-2 Years">1–2 Years</option>
+                        <option value="3-5 Years">3–5 Years</option>
+                        <option value="5+ Years">5+ Years</option>
+                    </select>
+                </div>
+
+                <div>
+                    <select name="role" required class="glass-input">
+                        <option value="General Member" selected>General Member</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="join-field-label">Primary Software / Tools</label>
+                    <div class="join-tools-grid">
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Premiere Pro"><span>Premiere Pro</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="DaVinci Resolve"><span>DaVinci Resolve</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="After Effects"><span>After Effects</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Nuke"><span>Nuke</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Photoshop"><span>Photoshop</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Illustrator"><span>Illustrator</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Blender"><span>Blender</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Other"><span>Other</span></label>
+                    </div>
+                </div>
+
+                <input type="url" name="portfolio" placeholder="Portfolio / Reel Link (Optional)" class="glass-input">
+
+                <textarea name="bio" rows="2" required class="glass-input" placeholder="Short Bio / Reason for Joining — What do you specialize in or how would you like to contribute? *" style="resize: vertical;"></textarea>
+
+                <label class="join-declaration">
+                    <input type="checkbox" name="declaration" value="Agreed" required>
+                    <span>I confirm my details are accurate and agree to abide by the FEA Uttarakhand Code of Conduct.</span>
+                </label>
+
+                <button type="submit" class="glass-btn">Submit Application</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="vote-toast" class="vote-toast"></div>
+
+<footer>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-around; text-align: left; max-width: 1200px; margin: 0 auto; gap: 20px; padding-bottom: 20px;">
+        <div>
+            <div class="footer-logo"><span class="highlight">FEA</span> UTTARAKHAND</div>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Sahastradhara Road, Dehradun, UK 248013</p>
+        </div>
+        <div>
+            <h4 style="color: #fff; margin-bottom: 10px; font-size: 1rem;">Contact</h4>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">
+                📧 <a href="mailto:fea.uttarakhand@gmail.com" style="color: var(--text-muted); text-decoration: none;">fea.uttarakhand@gmail.com</a>
+            </p>
+        </div>
+    </div>
+    <div class="divider" style="width: 100%; opacity: 0.2; margin-bottom: 20px;"></div>
+    <p>© 2021-2026 Film Editor's Association. All Rights Reserved.</p>
+</footer>
+<script src="script.js?v=29"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const ADMIN_SESSION_KEY = "fea_2026_admin_session";
+    const WING_EMAILS = {
+        "Core Committee": "cc@fea.in",
+        "Editorial Directorate": "ed@fea.in",
+        "Graphic Designer": "gd@fea.in"
+    };
+    const EMAIL_TO_WING = {
+        "cc@fea.in": "Core Committee",
+        "ed@fea.in": "Editorial Directorate",
+        "gd@fea.in": "Graphic Designer"
+    };
+
+    const loginSection = document.getElementById("admin-login-section");
+    const dashSection = document.getElementById("admin-dashboard-section");
+    const loginForm = document.getElementById("admin-login-form");
+    const loginError = document.getElementById("admin-login-error");
+    const passInput = document.getElementById("admin-pass-input");
+    const togglePassBtn = document.getElementById("toggle-admin-pass");
+    const dashLabel = document.getElementById("admin-dash-label");
+    const permTag = document.getElementById("admin-perm-tag");
+    const permDesc = document.getElementById("admin-perm-desc");
+    const logoutBtn = document.getElementById("admin-dash-logout");
+    const votePanel = document.getElementById("admin-vote-panel");
+    const catSelect = document.getElementById("vote-cat-select");
+    const nomSelect = document.getElementById("vote-nom-select");
+    const statusEl = document.getElementById("admin-vote-status");
+    const toastEl = document.getElementById("vote-toast");
+
+    function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.innerText = msg;
+        toastEl.classList.add("show");
+        setTimeout(() => toastEl.classList.remove("show"), 3200);
+    }
+
+    const voteCategories = [
+        { id: "exec_director", title: "Executive Director", lead: "Sarvesh Kushwaha", members: ["Aditya Bisht", "Gaurav Rawat", "Himani Negi", "Rishabh Pant"] },
+        { id: "post_prod_sup", title: "Post-Production Supervisor", lead: "Deepak", members: ["Pankaj Joshi", "Nitin Rawat", "Sakshi Bhatt", "Mayank Negi"] },
+        { id: "lead_editor", title: "Lead Narrative Assembly Editor", lead: "Ankit Khanduri", members: ["Harshvardhan Bisht", "Komal Pandey", "Tarun Chauhan", "Dheeraj Rana"] },
+        { id: "trailer_sup", title: "Trailer & Promo Supervisor", lead: "Anurag Shukla", members: ["Shubham Karki", "Aayushi Joshi", "Vikram Singh", "Lalit Bora"] },
+        { id: "doc_editor", title: "Archival & Documentary Editor", lead: "Meenakshi Bhatt", members: ["Pooja Rawat", "Naveen Tiwari", "Sonal Bisht", "Hemant Pant"] },
+        { id: "finishing_sup", title: "Master Conform & Finishing Supervisor", lead: "Abhishek Yadav", members: ["Rajat Negi", "Prateek Joshi", "Anjali Rautela", "Karan Mehra"] },
+        { id: "multicam_lead", title: "Multi-Cam Editorial Lead", lead: "Saurabh Panwar", members: ["Mohit Bisht", "Deeksha Rawat", "Ashish Kandpal", "Yashwant Rana"] },
+        { id: "qc_sup", title: "QC & Delivery Supervisor", lead: "Ritu Srivastava", members: ["Swati Pandey", "Gagan Negi", "Bhaskar Joshi", "Tanuja Karki"] },
+        { id: "assoc_editor", title: "Associate Editor", lead: "Niharika", members: ["Riya Bisht", "Kunal Rawat", "Nikhil Bhatt", "Shruti Tiwari"] },
+        { id: "post_producer", title: "Post-Producer", lead: "Payal Rawat", members: ["Manisha Negi", "Sumit Joshi", "Aakash Pant", "Kavya Bora"] },
+        { id: "proj_coord", title: "Project Coordinator", lead: "Varun", members: ["Hitesh Bisht", "Priyanka Rawat", "Sandeep Rana", "Jatin Pandey"] },
+        { id: "resource_editorial", title: "Resource Person (Editorial)", lead: "Pranit Bisht", members: ["Alok Joshi", "Neha Negi", "Rohan Karki", "Vikas Tiwari"] },
+        { id: "colorist_di", title: "Colorist / DI", lead: "Prerna", members: ["Divya Bhatt", "Siddharth Rawat", "Aarti Bisht", "Chetan Pant"] },
+        { id: "cinematics_sup", title: "Cinematics Supervisor", lead: "Sarthak", members: ["Aman Negi", "Kritika Joshi", "Piyush Rana", "Sagar Bisht"] },
+        { id: "gfx_sup", title: "GFX Supervisor", lead: "Aryan", members: ["Tushar Rawat", "Megha Pandey", "Yash Bisht", "Anmol Karki"] },
+        { id: "sfx_sup", title: "SFX Supervisor", lead: "Mallika Arora", members: ["Shreya Negi", "Raghav Joshi", "Deepanshu Bhatt", "Kiran Bora"] },
+        { id: "vfx_sup", title: "VFX Supervisor", lead: "Sunita Dandriyal", members: ["Akshay Rawat", "Nandini Bisht", "Prashant Pant", "Harshit Tiwari"] },
+        { id: "supervising_editor", title: "Supervising Editor", lead: "Nandini Nautiyal", members: ["Gauri Joshi", "Vivek Negi", "Arpit Rana", "Preeti Karki"] },
+        { id: "asst_editor", title: "Assistant Editor", lead: "Neha Sharma", members: ["Muskan Rawat", "Sahil Bisht", "Chirag Pandey", "Ankita Bhatt"] },
+        { id: "creative_dir", title: "Creative Director", lead: "Shivani Joshi", members: ["Meenakshi Chauhan", "Rishabh Rawat", "Tanya Bisht", "Aarav Negi"] },
+        { id: "deputy_creative_dir", title: "Deputy Creative Director", directorate: "Creative Directorate", lead: "Sneha Rana", members: ["Bhavna Joshi", "Kartik Pant", "Ishita Negi", "Rohan Bisht"] },
+        { id: "motion_designer", title: "Motion Graphic Designer", lead: "Prashant", members: ["Lakshya Rawat", "Palak Joshi", "Ankur Negi", "Surbhi Bhatt"] },
+        { id: "prod_artist", title: "Production Artist", lead: "Sachin", members: ["Dinesh Bisht", "Roshni Pandey", "Keshav Rana", "Aanchal Karki"] },
+        { id: "post_prod_designer", title: "Post-Production Designer", lead: "Devika Bora", members: ["Mansi Rawat", "Ujjwal Joshi", "Shweta Negi", "Naman Pant"] },
+        { id: "3d_motion", title: "3D Motion Artist", lead: "Arjun Bisht", members: ["Ayush Rawat", "Khushi Bhatt", "Pranav Tiwari", "Gaurang Negi"] },
+        { id: "concept_artist", title: "Concept Artist", lead: "Priyanshi Joshi", members: ["Aditi Rawat", "Mayur Bisht", "Srishti Pandey", "Devendra Rana"] },
+        { id: "post_concept", title: "Post-Concept Artist", lead: "Udit Sharma", members: ["Vanshika Negi", "Ritik Joshi", "Bhumika Karki", "Tejas Pant"] },
+        { id: "visualizer", title: "Visualizer", lead: "Divyansh", members: ["Parth Bisht", "Simran Rawat", "Kshitij Bhatt", "Nidhi Tiwari"] },
+        { id: "assoc_designer", title: "Associate Graphic Designer", lead: "Sanyam", members: ["Garima Negi", "Hardik Joshi", "Poonam Rana", "Utkarsh Bisht"] },
+        { id: "asst_designer", title: "Assistant Graphic Designer", lead: "Shailendra Singh", members: ["Tanvi Rawat", "Aryan Pandey", "Deepali Karki", "Rakesh Bora"] },
+        { id: "matte_painter", title: "Lead Matte Painter", lead: "Rohan Mishra", members: ["Saurav Negi", "Ananya Bisht", "Kailash Joshi", "Vidhi Pant"] },
+        { id: "uiux_screen", title: "UI/UX Screen Designer", lead: "Simran Bisht", members: ["Jhanvi Rawat", "Prakhar Tiwari", "Shalini Bhatt", "Abhinav Rana"] },
+        { id: "calligrapher", title: "Cinematic Calligrapher", lead: "Kunal Pandey", members: ["Madhuri Joshi", "Sushant Negi", "Chitra Bisht", "Vaibhav Karki"] },
+        { id: "storyboard", title: "Storyboard Illustrator", lead: "Kavita Rautela", members: ["Niharika Pant", "Himanshu Rawat", "Radhika Joshi", "Anuj Bora"] },
+        { id: "texture_lookdev", title: "Texture & LookDev Artist", lead: "Amit Rajput", members: ["Karanveer Negi", "Shivani Bisht", "Pradeep Pandey", "Tanya Rawat"] }
+    ];
+
+    function populateNominees(catId) {
+        const cat = voteCategories.find(c => c.id === catId);
+        if (!cat || !nomSelect) return;
+        nomSelect.innerHTML = `<option value="${cat.id}__lead">${cat.lead} (Defending Lead)</option>` +
+            cat.members.map((m, i) => `<option value="${cat.id}__m${i + 1}">${m}</option>`).join("");
+    }
+
+    if (catSelect) {
+        catSelect.innerHTML = voteCategories.map(c => `<option value="${c.id}">${c.title}</option>`).join("");
+        populateNominees(voteCategories[0].id);
+        catSelect.addEventListener("change", () => populateNominees(catSelect.value));
+    }
+
+    let fbDb = null, fbRefFn = null, fbUpdateFn = null, fbIncFn = null, fbOnValueFn = null, fbSetFn = null;
+    let fbAuth = null, fbSignIn = null, fbSignOut = null, fbOnAuth = null;
+    let standingsListenerAttached = false;
+    let liveVoteData = {};
+    let standingsFilter = "all";
+
+    async function ensureFirebase() {
+        if (fbDb && fbAuth) return true;
+        const { initializeApp, getApps, getApp } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
+        const { getDatabase, ref, update, increment, onValue, set } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
+        const { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js");
+        const firebaseConfig = {
+            apiKey: "AIzaSyC7iCcElQL-XNuaGh6DRWVhc3phR-BYpV4",
+            authDomain: "fea-voting2026.firebaseapp.com",
+            databaseURL: "https://fea-voting2026-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "fea-voting2026",
+            storageBucket: "fea-voting2026.firebasestorage.app",
+            messagingSenderId: "509840519426",
+            appId: "1:509840519426:web:1295c7f5f61f7afa61121b"
+        };
+        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+        fbDb = getDatabase(app);
+        fbRefFn = ref;
+        fbUpdateFn = update;
+        fbIncFn = increment;
+        fbOnValueFn = onValue;
+        fbSetFn = set;
+        fbAuth = getAuth(app);
+        fbSignIn = signInWithEmailAndPassword;
+        fbSignOut = signOut;
+        fbOnAuth = onAuthStateChanged;
+        return true;
+    }
+
+    function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    document.getElementById("btn-add-votes")?.addEventListener("click", async () => {
+        const nomId = nomSelect.value;
+        const amt = parseInt(document.getElementById("vote-add-amount").value, 10);
+        if (!nomId || isNaN(amt) || amt < 1) return;
+        statusEl.innerText = "Updating Firebase...";
+        try {
+            await ensureFirebase();
+            await fbUpdateFn(fbRefFn(fbDb, "fea_2026_cat_votes"), { [nomId]: fbIncFn(amt) });
+            const msg = `✓ Added +${amt} votes to ${nomSelect.options[nomSelect.selectedIndex].text}`;
+            statusEl.innerText = msg;
+            showToast(msg);
+        } catch (err) {
+            statusEl.innerText = "Error: " + err.message;
+        }
+    });
+
+    async function distributeVotes(targetCats) {
+        const min = Math.max(1, parseInt(document.getElementById("dist-min").value, 10) || 5);
+        const max = Math.max(min, parseInt(document.getElementById("dist-max").value, 10) || 25);
+        statusEl.innerText = "Distributing votes...";
+        try {
+            await ensureFirebase();
+            const updates = {};
+            let totalAdded = 0;
+            targetCats.forEach(cat => {
+                const ids = [`${cat.id}__lead`, `${cat.id}__m1`, `${cat.id}__m2`, `${cat.id}__m3`, `${cat.id}__m4`];
+                ids.forEach(id => {
+                    const v = randInt(min, max);
+                    updates[id] = fbIncFn(v);
+                    totalAdded += v;
+                });
+            });
+            await fbUpdateFn(fbRefFn(fbDb, "fea_2026_cat_votes"), updates);
+            const msg = `✓ Distributed ${totalAdded.toLocaleString("en-IN")} votes across ${targetCats.length} categor${targetCats.length === 1 ? "y" : "ies"}!`;
+            statusEl.innerText = msg;
+            showToast(msg);
+        } catch (err) {
+            statusEl.innerText = "Error: " + err.message;
+        }
+    }
+
+    document.getElementById("btn-dist-cat")?.addEventListener("click", () => {
+        const cat = voteCategories.find(c => c.id === catSelect.value);
+        if (cat) distributeVotes([cat]);
+    });
+
+    document.getElementById("btn-dist-all")?.addEventListener("click", () => {
+        if (confirm("Distribute instant random votes across ALL 34 categories?")) {
+            distributeVotes(voteCategories);
+        }
+    });
+
+    const standingsListEl = document.getElementById("defending-standings-list");
+    const winCountEl = document.getElementById("standings-win-count");
+    const loseCountEl = document.getElementById("standings-lose-count");
+    const tieCountEl = document.getElementById("standings-tie-count");
+
+    function renderDefendingStandings() {
+        if (!standingsListEl) return;
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (!session) return;
+
+        const visibleCats = voteCategories.filter((cat, idx) => {
+            if (session.wing === "Core Committee") return true;
+            if (session.wing === "Editorial Directorate") return idx < 19;
+            if (session.wing === "Graphic Designer") return idx >= 19;
+            return true;
+        });
+
+        let wins = 0, losses = 0, ties = 0;
+        const rows = visibleCats.map(cat => {
+            const leadVotes = liveVoteData[`${cat.id}__lead`] || 0;
+            let topChalVotes = -1;
+            let topChalName = "";
+            cat.members.forEach((mName, i) => {
+                const v = liveVoteData[`${cat.id}__m${i + 1}`] || 0;
+                if (v > topChalVotes) {
+                    topChalVotes = v;
+                    topChalName = mName;
+                }
+            });
+
+            let status = "tied", statusText = "NO VOTES", statusColor = "#fde68a";
+            let statusBg = "rgba(245, 158, 11, 0.12)", statusBorder = "rgba(245, 158, 11, 0.45)";
+
+            if (leadVotes === 0 && topChalVotes === 0) {
+                ties++;
+            } else if (leadVotes > topChalVotes) {
+                wins++;
+                status = "winning";
+                statusText = `WINNING (+${leadVotes - topChalVotes})`;
+                statusColor = "#4ade80";
+                statusBg = "rgba(34, 197, 94, 0.12)";
+                statusBorder = "rgba(34, 197, 94, 0.45)";
+            } else if (leadVotes < topChalVotes) {
+                losses++;
+                status = "losing";
+                statusText = `LOSING (-${topChalVotes - leadVotes})`;
+                statusColor = "#f87171";
+                statusBg = "rgba(239, 68, 68, 0.12)";
+                statusBorder = "rgba(239, 68, 68, 0.45)";
+            } else {
+                ties++;
+                status = "tied";
+                statusText = "TIED";
+            }
+
+            return { cat, leadVotes, topChalName, topChalVotes, status, statusText, statusColor, statusBg, statusBorder };
+        });
+
+        if (winCountEl) winCountEl.innerText = wins;
+        if (loseCountEl) loseCountEl.innerText = losses;
+        if (tieCountEl) tieCountEl.innerText = ties;
+
+        const filtered = rows.filter(r => standingsFilter === "all" || r.status === standingsFilter);
+        if (filtered.length === 0) {
+            standingsListEl.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 18px 0;">No categories match this filter.</p>`;
+            return;
+        }
+
+        standingsListEl.innerHTML = filtered.map(r => `
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 6px; background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.08);">
+                <div style="flex: 1 1 240px;">
+                    <div style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold-light); margin-bottom: 3px;">${r.cat.title}</div>
+                    <div style="font-size: 0.92rem; color: #fff;">
+                        <strong>${r.cat.lead}</strong> <span style="color: var(--text-muted);">(${r.leadVotes} votes)</span>
+                    </div>
+                    <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">
+                        Top Challenger: <strong style="color: rgba(255,255,255,0.8);">${r.topChalName}</strong> (${r.topChalVotes} votes)
+                    </div>
+                </div>
+                <span style="padding: 5px 12px; border-radius: 3px; font-size: 0.7rem; font-weight: 800; letter-spacing: 1.5px; color: ${r.statusColor}; background: ${r.statusBg}; border: 1px solid ${r.statusBorder};">
+                    ${r.statusText}
+                </span>
+            </div>
+        `).join("");
+    }
+
+    async function startStandingsSync() {
+        if (standingsListenerAttached) {
+            renderDefendingStandings();
+            return;
+        }
+        try {
+            await ensureFirebase();
+            standingsListenerAttached = true;
+            fbOnValueFn(fbRefFn(fbDb, "fea_2026_cat_votes"), (snapshot) => {
+                liveVoteData = snapshot.val() || {};
+                renderDefendingStandings();
+            });
+        } catch (err) {
+            if (standingsListEl) standingsListEl.innerText = "Unable to load live standings: " + err.message;
+        }
+    }
+
+    document.querySelectorAll(".standings-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".standings-filter-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            standingsFilter = btn.getAttribute("data-filter");
+            renderDefendingStandings();
+        });
+    });
+
+    const LOCAL_VERIFIED_KEY = "fea_2026_verified_members_local";
+    let verifiedData = {};
+    let verFilter = "all";
+    let verListenerAttached = false;
+
+    function getMergedVerifiedMap() {
+        let localMap = {};
+        try {
+            localMap = JSON.parse(localStorage.getItem(LOCAL_VERIFIED_KEY) || "{}");
+        } catch (e) {}
+        return { ...localMap, ...verifiedData };
+    }
+
+    function renderVerifiedMembers() {
+        const listEl = document.getElementById("verified-members-list");
+        const doneEl = document.getElementById("ver-done-count");
+        const pendingEl = document.getElementById("ver-pending-count");
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        const registry = window.FEA_MEMBER_REGISTRY || [];
+        if (!listEl || !session) return;
+
+        const scopedRegistry = registry.filter(m => {
+            if (session.wing === "Core Committee") return true;
+            if (session.wing === "Editorial Directorate") return m.id.startsWith("FEA-ED");
+            if (session.wing === "Graphic Designer") return m.id.startsWith("FEA-GD");
+            return true;
+        });
+
+        const mergedMap = getMergedVerifiedMap();
+        let doneCount = 0, pendingCount = 0;
+
+        const rows = scopedRegistry.map(m => {
+            const rec = mergedMap[m.id];
+            const isVerified = Boolean(rec);
+            if (isVerified) doneCount++;
+            else pendingCount++;
+            return { ...m, isVerified, verifiedAt: rec?.verifiedAt || "" };
+        });
+
+        if (doneEl) doneEl.innerText = doneCount;
+        if (pendingEl) pendingEl.innerText = pendingCount;
+
+        const filtered = rows.filter(r =>
+            verFilter === "all" ||
+            (verFilter === "verified" && r.isVerified) ||
+            (verFilter === "pending" && !r.isVerified)
+        );
+
+        if (filtered.length === 0) {
+            listEl.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 18px 0;">No members match this filter.</p>`;
+            return;
+        }
+
+        listEl.innerHTML = filtered.map(r => `
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 6px; background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.08);">
+                <div>
+                    <span class="member-id-pill" style="margin-bottom: 4px;">${r.id}</span>
+                    <div style="font-size: 0.92rem; color: #fff;"><strong>${r.name}</strong> <span style="color: var(--text-muted);">— ${r.role}</span></div>
+                    <div style="font-size: 0.74rem; color: var(--text-muted);">${r.directorate}${r.isVerified ? ` • Verified on ${r.verifiedAt}` : ""}</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    ${!r.isVerified ? `<button type="button" class="share-ballot-btn btn-offline-verify" data-id="${r.id}" style="padding: 6px 12px; font-size: 0.68rem;">✓ Verify Offline</button>` : ""}
+                    <span style="padding: 5px 12px; border-radius: 3px; font-size: 0.7rem; font-weight: 800; letter-spacing: 1.5px; color: ${r.isVerified ? "#4ade80" : "#f87171"}; background: ${r.isVerified ? "rgba(34,197,94,0.12)" : "rgba(239,68,68,0.12)"}; border: 1px solid ${r.isVerified ? "rgba(34,197,94,0.45)" : "rgba(239,68,68,0.45)"};">
+                        ${r.isVerified ? "✓ VERIFIED" : "PENDING"}
+                    </span>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    document.getElementById("verified-members-list")?.addEventListener("click", async (e) => {
+        const btn = e.target.closest(".btn-offline-verify");
+        if (!btn) return;
+
+        const memberId = btn.getAttribute("data-id");
+        const member = (window.FEA_MEMBER_REGISTRY || []).find(m => m.id === memberId);
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (!member || !session) return;
+
+        btn.disabled = true;
+        btn.innerText = "Verifying...";
+
+        const record = {
+            id: member.id,
+            name: member.name,
+            role: member.role,
+            directorate: member.directorate,
+            verifiedFor2027: true,
+            validUntil: "31 DEC 2027",
+            verifiedAt: `Offline (${session.wing}) • ${new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}`,
+            timestamp: Date.now()
+        };
+
+        try {
+            const localMap = JSON.parse(localStorage.getItem(LOCAL_VERIFIED_KEY) || "{}");
+            localMap[member.id] = record;
+            localStorage.setItem(LOCAL_VERIFIED_KEY, JSON.stringify(localMap));
+        } catch (err) {}
+
+        try {
+            await ensureFirebase();
+            await fbSetFn(fbRefFn(fbDb, `fea_2026_verified_members/${member.id}`), record);
+            verifiedData[member.id] = record;
+            renderVerifiedMembers();
+            showToast(`✓ ${member.name} (${member.id}) verified offline`);
+        } catch (err) {
+            renderVerifiedMembers();
+            showToast(`Saved locally (Firebase sync error: ${err.message})`);
+        }
+    });
+
+    async function startVerificationSync() {
+        renderVerifiedMembers();
+        if (verListenerAttached) return;
+        try {
+            await ensureFirebase();
+            verListenerAttached = true;
+            fbOnValueFn(fbRefFn(fbDb, "fea_2026_verified_members"), (snapshot) => {
+                verifiedData = snapshot.val() || {};
+                renderVerifiedMembers();
+            });
+        } catch (err) {
+            console.error("Verification sync error:", err);
+        }
+    }
+
+    document.querySelectorAll(".ver-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".ver-filter-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            verFilter = btn.getAttribute("data-vfilter");
+            renderVerifiedMembers();
+        });
+    });
+
+    function renderAdminState() {
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (session && session.wing) {
+            loginSection.style.display = "none";
+            dashSection.style.display = "block";
+            dashLabel.innerText = `Logged in: ${session.wing}`;
+            if (votePanel) votePanel.style.display = session.wing === "Core Committee" ? "flex" : "none";
+            startStandingsSync();
+            startVerificationSync();
+            if (session.wing === "Core Committee") {
+                permTag.innerText = "FULL ACCESS";
+                permDesc.innerText = "Core Committee access: Publish new notices, edit or delete notices from ANY wing, and manage Voting 2026.";
+            } else {
+                permTag.innerText = `${session.wing.toUpperCase()} ONLY`;
+                permDesc.innerText = `${session.wing} access: Publish new notices, and edit or delete notices posted under ${session.wing}.`;
+            }
+        } else {
+            loginSection.style.display = "block";
+            dashSection.style.display = "none";
+        }
+    }
+
+    togglePassBtn.addEventListener("click", () => {
+        const isHidden = passInput.type === "password";
+        passInput.type = isHidden ? "text" : "password";
+        togglePassBtn.innerText = isHidden ? "Hide" : "Show";
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        loginError.style.display = "none";
+        const wing = document.getElementById("admin-role-select").value;
+        let enteredId = document.getElementById("admin-id-input").value.trim().toLowerCase();
+        const enteredPass = passInput.value.trim();
+
+        if (!enteredId.includes("@")) enteredId += "@fea.in";
+
+        if (WING_EMAILS[wing] !== enteredId) {
+            loginError.innerText = "Admin ID does not match the selected wing.";
+            loginError.style.display = "block";
+            return;
+        }
+
+        try {
+            await ensureFirebase();
+            await fbSignIn(fbAuth, enteredId, enteredPass);
+            loginForm.reset();
+            passInput.type = "password";
+            togglePassBtn.innerText = "Show";
+            showToast(`Logged in as ${wing} Admin`);
+        } catch (err) {
+            loginError.innerText = "Invalid Admin ID or Passcode.";
+            loginError.style.display = "block";
+        }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+        await ensureFirebase();
+        await fbSignOut(fbAuth);
+        localStorage.removeItem(ADMIN_SESSION_KEY);
+        showToast("Admin logged out");
+    });
+
+    (async function initAdminAuth() {
+        await ensureFirebase();
+        fbOnAuth(fbAuth, (user) => {
+            if (user && EMAIL_TO_WING[user.email]) {
+                localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({
+                    wing: EMAIL_TO_WING[user.email],
+                    id: user.email
+                }));
+            } else {
+                localStorage.removeItem(ADMIN_SESSION_KEY);
+            }
+            renderAdminState();
+        });
+    })();
+});
+</script>
+</body>
+</html>
