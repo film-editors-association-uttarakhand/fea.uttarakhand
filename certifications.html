@@ -11,6 +11,32 @@
     <meta property="og:type" content="website">
     <link rel="stylesheet" href="style.css?v=14">
     <style>
+        /* Wide-Screen Side Spacing Match (1520px + 2.5% Padding) */
+        .archive-hero,
+        .apex-ribbon-wrap,
+        .vault-workspace {
+            max-width: 1520px !important;
+            padding-left: 2.5% !important;
+            padding-right: 2.5% !important;
+        }
+
+        .vault-workspace {
+            grid-template-columns: 280px 1fr !important;
+            gap: 24px !important;
+        }
+
+        @media (max-width: 980px) {
+            .archive-hero,
+            .apex-ribbon-wrap,
+            .vault-workspace {
+                padding-left: 4% !important;
+                padding-right: 4% !important;
+            }
+            .vault-workspace {
+                grid-template-columns: 1fr !important;
+                gap: 20px !important;
+            }
+        }
         /* =========================================================
            DEEP FOREST GREEN & JADE-GOLD ARCHIVE VAULT THEME
            ========================================================= */
