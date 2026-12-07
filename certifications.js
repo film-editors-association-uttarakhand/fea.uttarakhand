@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextBtn = document.getElementById("next-page-btn");
     const pageIndicator = document.getElementById("page-indicator");
     const detailModal = document.getElementById("cert-detail-modal");
+    const closeModalBtn = document.getElementById("close-cert-detail-modal");
 
     if (!container) return;
 
@@ -20,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const wings = [
         { key: "core", prefix: "UK-CC", count: 200 },
         { key: "editorial", prefix: "UK-ED", count: 250 },
-        { key: "creative", prefix: "UK-CD", count: 200 }
+        { key: "creative", prefix: "UK-GD", count: 200 }
     ];
 
     const priorityLevels = [
@@ -34,7 +35,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const years = ["2026", "2025", "2024", "2023", "2022", "2021"];
     const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
-    // Domain-strict two-person leadership pairs (only using original leadership names)
     const duoPoolsByDomain = {
         crossEditorialCreative: [
             "Sarvesh Kushwaha & Shivani Joshi",
@@ -51,10 +51,12 @@ document.addEventListener("DOMContentLoaded", () => {
             "Narendra Negi & Sarvesh Kushwaha",
             "Ronish & Sarvesh Kushwaha",
             "Narendra Negi & Ronish"
+        ],
+        sarveshOnly: [
+            "Sarvesh Kushwaha (Secretary & Executive Director)"
         ]
     };
 
-    // Original single members list (no newly added posts)
     const singleMembersPool = {
         core: [
             "Sarvesh Kushwaha (Secretary & Executive Director)",
@@ -113,11 +115,12 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 key: "community15k",
                 label: "15,000+ Community & Network Expansion",
-                duoDomain: "coreOnly",
+                duoDomain: "sarveshOnly",
+                exclusiveLeader: "Sarvesh Kushwaha (Secretary & Executive Director)",
                 topics: [
                     "15,000+ Post-Production Artist Network Unification Honor"
                 ],
-                why: "Expanding FEA Uttarakhand from 600 members (2024) to 6,000 (Jan 2025), 10,000 (Dec 2025), and 15,000+ active artists (Sep 2026) alongside contributing a 70 TB post-production resource library",
+                why: "Solely spearheaded by Sarvesh Kushwaha — scaling FEA Uttarakhand from 600 members (2024) to 6,000 (Jan 2025), 10,000 (Dec 2025), and 15,000+ active artists (Sep 2026) alongside contributing a 70 TB post-production resource library",
                 purpose: "Empowering grassroots editors, designers, and VFX artists across Uttarakhand with unified representation and open technical resources"
             },
             {
@@ -147,13 +150,14 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 key: "outreach",
                 label: "Regional Chapters & Outreach",
-                duoDomain: "coreOnly",
+                duoDomain: "sarveshOnly",
+                exclusiveLeader: "Sarvesh Kushwaha (Secretary & Executive Director)",
                 topics: [
                     "13-District Garhwal & Kumaon Chapter Expansion Honor",
                     "Verified Secretariat Registry & ID Audit Compliance",
                     "Grassroots Artist Onboarding & Mentorship Recognition"
                 ],
-                why: "Expanding active membership hubs and verified registry audits across all 13 districts of Uttarakhand",
+                why: "Unifying regional membership hubs and verified registry audits across all 13 districts of Uttarakhand under Sarvesh Kushwaha's network expansion drive",
                 purpose: "Connecting regional creators with Dehradun studio pipelines and verified guild credentials"
             },
             {
@@ -333,7 +337,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function generateIssuedDate(year, seedIndex) {
-        // Keep 2026 dates strictly up to early December 2026
         const maxMonthIdx = year === "2026" ? 11 : 12;
         const monthIdx = ((seedIndex * 7) + 3) % maxMonthIdx;
         const maxDay = (year === "2026" && monthIdx === 10) ? 28 : 28;
@@ -347,9 +350,9 @@ document.addEventListener("DOMContentLoaded", () => {
         };
     }
 
-    // Build all 650 Certifications — keeping the 15,000+ Network Honor as ONE unique P1 credential
     const allCerts = [];
     let globalSeed = 101;
+    let apexMilestoneCert = null;
 
     wings.forEach((w) => {
         const subcats = wingSubCategories[w.key];
@@ -362,10 +365,9 @@ document.addEventListener("DOMContentLoaded", () => {
             const refNo = generateRandomRefNo(w.prefix, year, currentSeed);
             const dateInfo = generateIssuedDate(year, currentSeed);
 
-            // Unique single certificate for the 15,000+ Network Expansion milestone
             if (w.key === "core" && i === 1) {
                 const milestone15k = subcats.find((s) => s.key === "community15k");
-                allCerts.push({
+                apexMilestoneCert = {
                     refNo,
                     order: i,
                     wing: w.key,
@@ -374,13 +376,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     priorityRank: 1,
                     priorityLabel: "P1 • Apex Honor",
                     year: "2026",
-                    fullDate: "18 SEP 2026",
+                    fullDate: "05 DEC 2026",
                     sortStamp: 20260918,
                     title: milestone15k.topics[0],
                     ledBy: "Sarvesh Kushwaha (Secretary & Executive Director)",
                     why: milestone15k.why,
                     purpose: milestone15k.purpose
-                });
+                };
+                allCerts.push(apexMilestoneCert);
                 continue;
             }
 
@@ -395,7 +398,9 @@ document.addEventListener("DOMContentLoaded", () => {
             const domainDuos = duoPoolsByDomain[sub.duoDomain] || duoPoolsByDomain.coreOnly;
             let ledBy;
 
-            if (adjIndex <= 150) {
+            if (sub.exclusiveLeader) {
+                ledBy = sub.exclusiveLeader;
+            } else if (adjIndex <= 150) {
                 if (adjIndex % 2 === 0) {
                     ledBy = singles[(Math.floor(adjIndex / 2) - 1) % singles.length];
                 } else {
@@ -434,6 +439,47 @@ document.addEventListener("DOMContentLoaded", () => {
     let sortMode = "priority";
     let query = "";
     let currentPage = 1;
+
+    function openCertModal(cert) {
+        if (!cert || !detailModal) return;
+        const setText = (id, val) => {
+            const el = document.getElementById(id);
+            if (el) el.innerText = val;
+        };
+        const setHtml = (id, val) => {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = val;
+        };
+
+        setText("cert-modal-id", `Ref. No.: ${cert.refNo}`);
+        setText("cert-modal-year", `Date Conferred: ${cert.fullDate}`);
+        setText("cert-modal-division", cert.subLabel);
+        setText("cert-modal-subject", `SUBJECT: ${cert.title.toUpperCase()}`);
+        setHtml(
+            "cert-modal-intro",
+            `This official citation certifies that <strong>Film Editor's Association (FEA), Uttarakhand</strong> has been formally conferred with the <strong>${cert.title}</strong> on <strong>${cert.fullDate}</strong> in recognition of verified industry excellence.`
+        );
+        setText("cert-modal-ledby", cert.ledBy);
+        setText("cert-modal-why", cert.why);
+        setText("cert-modal-purpose", cert.purpose);
+        setText("cert-modal-level", `${cert.priorityLabel} (${cert.fullDate})`);
+
+        detailModal.style.display = "flex";
+        detailModal.classList.add("active");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeCertModal() {
+        if (!detailModal) return;
+        detailModal.classList.remove("active");
+        detailModal.style.display = "none";
+        document.body.style.overflow = "auto";
+    }
+
+    document.getElementById("apex-15k-banner")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (apexMilestoneCert) openCertModal(apexMilestoneCert);
+    });
 
     function populateSubcategorySelect() {
         if (!subcatSelect) return;
@@ -509,35 +555,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     container.addEventListener("click", (e) => {
         const card = e.target.closest(".reg-card");
-        if (!card || !detailModal) return;
+        if (!card) return;
         const cert = allCerts.find((c) => c.refNo === card.getAttribute("data-ref-no"));
-        if (!cert) return;
-
-        document.getElementById("cert-modal-id").innerText = `Ref. No.: ${cert.refNo}`;
-        document.getElementById("cert-modal-year").innerText = `Date Conferred: ${cert.fullDate}`;
-        document.getElementById("cert-modal-division").innerText = cert.subLabel;
-        document.getElementById("cert-modal-subject").innerText = `SUBJECT: ${cert.title.toUpperCase()}`;
-        document.getElementById("cert-modal-intro").innerHTML =
-            `This official citation certifies that <strong>Film Editor's Association (FEA), Uttarakhand</strong> has been formally conferred with the <strong>${cert.title}</strong> on <strong>${cert.fullDate}</strong> in recognition of verified industry excellence.`;
-        document.getElementById("cert-modal-ledby").innerText = cert.ledBy;
-        document.getElementById("cert-modal-why").innerText = cert.why;
-        document.getElementById("cert-modal-purpose").innerText = cert.purpose;
-        document.getElementById("cert-modal-level").innerText = `${cert.priorityLabel} (${cert.fullDate})`;
-
-        detailModal.classList.add("active");
-        document.body.style.overflow = "hidden";
+        if (cert) openCertModal(cert);
     });
 
-    document.getElementById("close-cert-detail-modal")?.addEventListener("click", () => {
-        detailModal.classList.remove("active");
-        document.body.style.overflow = "auto";
-    });
+    closeModalBtn?.addEventListener("click", closeCertModal);
 
     detailModal?.addEventListener("click", (e) => {
-        if (e.target === detailModal) {
-            detailModal.classList.remove("active");
-            document.body.style.overflow = "auto";
-        }
+        if (e.target === detailModal) closeCertModal();
     });
 
     document.querySelectorAll("#certs-filters .wing-pill").forEach((btn) => {
