@@ -856,6 +856,39 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
             `;
             gridEl.appendChild(card);
+            function applyMobileVaultStack() {
+            const workspace = document.querySelector(".vault-workspace");
+            const sidebar = document.querySelector(".vault-sidebar");
+            const isMobile = window.innerWidth <= 980;
+
+            if (workspace) {
+                workspace.style.display = "grid";
+                workspace.style.gridTemplateColumns = isMobile ? "1fr" : "280px 1fr";
+                workspace.style.gap = isMobile ? "20px" : "24px";
+            }
+
+            if (sidebar) {
+                sidebar.style.position = isMobile ? "static" : "sticky";
+                sidebar.style.top = isMobile ? "auto" : "96px";
+            }
+
+            if (gridEl) {
+                gridEl.style.display = "flex";
+                gridEl.style.flexDirection = "column";
+                gridEl.style.gap = "14px";
+                gridEl.style.width = "100%";
+
+                gridEl.querySelectorAll(".reg-card").forEach(c => {
+                    c.style.display = "grid";
+                    c.style.gridTemplateColumns = isMobile ? "1fr" : "165px 1fr 195px";
+                    c.style.width = "100%";
+                    c.style.minWidth = "0";
+                });
+            }
+        }
+
+        applyMobileVaultStack();
+        window.addEventListener("resize", applyMobileVaultStack);
         });
     }
 
