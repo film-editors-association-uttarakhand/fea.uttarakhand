@@ -2322,3 +2322,151 @@ body.theme-voting .category-banner-card:hover .banner-cta {
     border-color: #7e22ce !important;
     color: #ffffff !important;
 }
+/* =========================================================
+   MOBILE RESPONSIVE STACKING (CERTIFICATIONS MATCH ACROSS ALL PAGES)
+   ========================================================= */
+@media (max-width: 980px) {
+    .archive-hero {
+        margin-top: 96px !important;
+        padding: 0 4% 22px !important;
+        gap: 16px !important;
+    }
+
+    .archive-kpi-strip {
+        width: 100%;
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px !important;
+    }
+
+    .archive-kpi {
+        min-width: 0 !important;
+        padding: 10px 8px !important;
+    }
+
+    .apex-ribbon-wrap,
+    .vault-workspace,
+    body.theme-voting .winner-reveal-section {
+        padding-left: 4% !important;
+        padding-right: 4% !important;
+    }
+
+    .apex-ribbon,
+    body.theme-voting .winner-reveal-box,
+    .gala-stage-placeholder,
+    .admin-white-login-card,
+    body.theme-admin .notice-card {
+        padding: 18px 16px !important;
+        border-radius: 14px !important;
+    }
+
+    .apex-ribbon-actions,
+    .ribbon-controls-row,
+    .ribbon-schedule-pills {
+        width: 100%;
+    }
+
+    .apex-ribbon-btn,
+    .ribbon-admin-btn,
+    .ribbon-logout-btn {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+
+    /* Split-screen sidebar above stacked main cards */
+    .vault-workspace {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+
+    .vault-sidebar {
+        position: static !important;
+        top: auto !important;
+        padding: 18px 16px !important;
+        gap: 14px !important;
+    }
+
+    /* Horizontal strip cards stack cleanly top-to-bottom like certifications */
+    .reg-card,
+    body.theme-voting .category-banner-card,
+    body.theme-awards .member-award-card {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+        padding: 16px !important;
+    }
+
+    .reg-card:hover,
+    body.theme-voting .category-banner-card:hover,
+    body.theme-awards .member-award-card:hover {
+        transform: translateY(-2px) !important;
+    }
+
+    .reg-top,
+    body.theme-voting .banner-top-meta,
+    body.theme-awards .award-card-head {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        border-right: none !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        padding-right: 0 !important;
+        padding-bottom: 10px !important;
+        margin: 0 !important;
+    }
+
+    .reg-center-block,
+    body.theme-voting .banner-body {
+        gap: 6px !important;
+    }
+
+    .reg-bottom,
+    body.theme-voting .banner-footer {
+        align-items: flex-start !important;
+        text-align: left !important;
+        border-left: none !important;
+        border-top: 1px solid #e2e8f0 !important;
+        padding-left: 0 !important;
+        padding-top: 10px !important;
+        margin: 0 !important;
+    }
+
+    .reg-action-row {
+        width: 100%;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+    }
+
+    /* Voting inside active category & winner roll */
+    .active-category-hero {
+        padding: 22px 18px !important;
+    }
+
+    .active-category-hero h2 {
+        font-size: 1.55rem !important;
+    }
+
+    .nominee-card {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+        padding: 18px 16px !important;
+    }
+
+    .winners-roll-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 560px) {
+    .archive-hero h1 {
+        font-size: 1.75rem !important;
+    }
+
+    .archive-kpi strong {
+        font-size: 1.1rem !important;
+    }
+
+    .placeholder-steps-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
