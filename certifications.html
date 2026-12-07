@@ -940,5 +940,67 @@
 <script src="components.js?v=3"></script>
 <script src="script.js?v=35"></script>
 <script src="certifications.js?v=23"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const apexBanner = document.getElementById("apex-15k-banner");
+    const certModal = document.getElementById("cert-detail-modal");
+    const closeCertModal = document.getElementById("close-cert-detail-modal");
+
+    function openUnificationCitation() {
+        if (!certModal) return;
+
+        const setText = (id, val) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = val;
+        };
+
+        setText("cert-modal-id", "Ref. No.: FEA-UK/APEX-15K-2026");
+        setText("cert-modal-year", "Date Conferred: 05 DEC 2026");
+        setText("cert-modal-division", "15,000+ Community & Network Expansion");
+        setText("cert-modal-subject", "SUBJECT: 15,000+ POST-PRODUCTION ARTIST NETWORK UNIFICATION HONOR");
+        setText(
+            "cert-modal-intro",
+            "This official citation certifies that Film Editor's Association (FEA), Uttarakhand has been formally conferred with this apex recognition for uniting Uttarakhand's post-production and creative community."
+        );
+        setText("cert-modal-ledby", "Sarvesh Kushwaha (Executive Director & Secretary)");
+        setText(
+            "cert-modal-why",
+            "Scaling FEA Uttarakhand from 600 (2024) to 6,000 (Jan 2025), 10,000 (Dec 2025), and 15,000+ active artists (Sep 2026)."
+        );
+        setText(
+            "cert-modal-purpose",
+            "Building a unified state-wide creative ecosystem alongside a 70 TB shared production resource library and verified member registry."
+        );
+        setText("cert-modal-level", "P1 • Apex Institutional Milestone (05 DEC 2026)");
+
+        certModal.style.display = "flex";
+        certModal.classList.add("active");
+    }
+
+    function closeCitationModal() {
+        if (!certModal) return;
+        certModal.classList.remove("active");
+        certModal.style.display = "none";
+    }
+
+    if (apexBanner) {
+        apexBanner.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            openUnificationCitation();
+        });
+    }
+
+    if (closeCertModal) {
+        closeCertModal.addEventListener("click", closeCitationModal);
+    }
+
+    if (certModal) {
+        certModal.addEventListener("click", (e) => {
+            if (e.target === certModal) closeCitationModal();
+        });
+    }
+});
+</script>
 </body>
 </html>
