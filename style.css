@@ -2470,3 +2470,146 @@ body.theme-voting .category-banner-card:hover .banner-cta {
         grid-template-columns: 1fr !important;
     }
 }
+/* =========================================================
+   UNIFIED VAULT HEADER TABS & WHITE JOIN FEA MODAL CARD
+   ========================================================= */
+header {
+    background: rgba(7, 8, 13, 0.92) !important;
+    border-bottom: 1px solid rgba(var(--theme-rgb), 0.28) !important;
+}
+
+.nav-links {
+    gap: 18px !important;
+}
+
+.nav-links a {
+    color: rgba(248, 250, 252, 0.78) !important;
+    font-size: 0.7rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.7px !important;
+    padding: 8px 4px !important;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #ffffff !important;
+}
+
+.nav-links a:not(.join-trigger)::after {
+    height: 2.5px !important;
+    border-radius: 999px !important;
+}
+
+/* Vault-Themed JOIN FEA Nav Button */
+.nav-links a.join-trigger {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1.5px solid #e6c667 !important;
+    border-radius: 8px !important;
+    padding: 8px 16px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.6px !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.nav-links a.join-trigger:hover {
+    background: #fefcf5 !important;
+    color: #78550a !important;
+    border-color: var(--gold-mid) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48), 0 0 16px rgba(var(--theme-rgb), 0.25) !important;
+}
+
+/* Crisp White Card for Join FEA Modal */
+#join-modal .modal-content {
+    background: #ffffff !important;
+    border: 2px solid #e6c667 !important;
+    border-top: 5px solid #c59b27 !important;
+    border-radius: 16px !important;
+    color: #0f172a !important;
+    box-shadow: 0 28px 75px rgba(0, 0, 0, 0.85) !important;
+}
+
+#join-modal .close-btn {
+    color: #475569 !important;
+}
+
+#join-modal .close-btn:hover {
+    color: #0f172a !important;
+}
+
+#join-modal .modal-header h2 {
+    background: none !important;
+    -webkit-text-fill-color: #0f172a !important;
+    color: #0f172a !important;
+}
+
+#join-modal .modal-header p {
+    color: #8a6510 !important;
+    font-weight: 600 !important;
+}
+
+#join-modal .divider {
+    background: linear-gradient(90deg, #c59b27, #e6c667, #c59b27) !important;
+}
+
+#join-modal .join-field-label {
+    color: #0d3b4c !important;
+    font-weight: 700 !important;
+}
+
+#join-modal .glass-input {
+    background: #f8fafc !important;
+    border: 1.5px solid #cbd5e1 !important;
+    color: #0f172a !important;
+    border-radius: 8px !important;
+}
+
+#join-modal .glass-input::placeholder {
+    color: #94a3b8 !important;
+}
+
+#join-modal .glass-input:focus {
+    border-color: #0d3b4c !important;
+    background: #ffffff !important;
+    box-shadow: 0 0 0 3px rgba(13, 59, 76, 0.12) !important;
+}
+
+#join-modal .glass-input option {
+    background: #ffffff !important;
+    color: #0f172a !important;
+}
+
+#join-modal .join-tool-chip span {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #334155 !important;
+    border-radius: 6px !important;
+}
+
+#join-modal .join-tool-chip input:checked + span {
+    background: #eef6f8 !important;
+    border-color: #0d3b4c !important;
+    color: #0d3b4c !important;
+    font-weight: 700 !important;
+}
+
+#join-modal .join-declaration {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #475569 !important;
+    border-radius: 8px !important;
+}
+
+#join-modal .glass-btn {
+    background: #0d3b4c !important;
+    border: 1px solid #0d3b4c !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+}
+
+#join-modal .glass-btn:hover {
+    background: #092631 !important;
+    box-shadow: 0 10px 24px rgba(13, 59, 76, 0.3) !important;
+}
