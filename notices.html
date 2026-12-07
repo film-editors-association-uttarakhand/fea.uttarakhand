@@ -10,9 +10,7 @@
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
     <link rel="stylesheet" href="style.css?v=36">
-    
     <style>
-        /* Wide-Screen Side Spacing Override */
         .archive-hero,
         .apex-ribbon-wrap,
         .vault-workspace {
@@ -25,9 +23,7 @@
             grid-template-columns: 280px 1fr !important;
             gap: 24px !important;
         }
-        /* =========================================================
-           DEEP MIDNIGHT SAPPHIRE & ELECTRIC CYAN-GOLD NOTICE ARCHIVE
-           ========================================================= */
+
         body.theme-notices {
             --bg-color: #030814;
             --obsidian: #071226;
@@ -45,7 +41,6 @@
             color: #f8fafc;
         }
 
-        /* Editorial Header (Matching Certifications Hero) */
         .archive-hero {
             max-width: 1260px;
             margin: 115px auto 34px;
@@ -124,9 +119,6 @@
             color: #94a3b8;
         }
 
-        /* =========================================================
-           WHITE FEATURED SECRETARIAT DIRECTIVE BANNER
-           ========================================================= */
         .apex-ribbon-wrap {
             max-width: 1260px;
             margin: 0 auto 32px;
@@ -253,9 +245,6 @@
             color: #ffffff;
         }
 
-        /* =========================================================
-           SPLIT-SCREEN NOTICE VAULT WORKSPACE
-           ========================================================= */
         .vault-workspace {
             max-width: 1260px;
             margin: 0 auto 80px;
@@ -266,9 +255,6 @@
             align-items: start;
         }
 
-        /* =========================================================
-           WHITE LEFT STICKY SIDEBAR VAULT
-           ========================================================= */
         .vault-sidebar {
             position: sticky;
             top: 96px;
@@ -339,7 +325,6 @@
             color: #0f172a;
         }
 
-        /* Vertical Wing Navigation Tabs */
         .wing-pills {
             display: flex;
             flex-direction: column;
@@ -374,6 +359,19 @@
             box-shadow: 0 4px 12px rgba(3, 105, 161, 0.28);
         }
 
+        .notices-urgent-shortcuts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .notices-urgent-shortcuts .urgent-quick-btn {
+            width: auto;
+            padding: 7px 10px;
+            font-size: 0.68rem;
+        }
+
         .vault-counter-box {
             padding-top: 12px;
             border-top: 1px solid #e2e8f0;
@@ -391,9 +389,6 @@
             font-weight: 800;
         }
 
-        /* =========================================================
-           WHITE HORIZONTAL NOTICE LEDGER DOSSIER STRIPS
-           ========================================================= */
         .registry-grid {
             display: flex;
             flex-direction: column;
@@ -423,7 +418,6 @@
             box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), 0 0 18px rgba(56, 189, 248, 0.22);
         }
 
-        /* Color-Coded Left Border & Highlight Per Notice Type */
         .reg-card.type-circular  { border-left-color: #0284c7; }
         .reg-card.type-mandatory { border-left-color: #e11d48; background: linear-gradient(135deg, #ffffff 0%, #fff8fa 100%); }
         .reg-card.type-urgent    { border-left-color: #dc2626; background: linear-gradient(135deg, #ffffff 0%, #fef8f8 100%); }
@@ -431,7 +425,6 @@
         .reg-card.type-workshop  { border-left-color: #9333ea; }
         .reg-card.type-open      { border-left-color: #d97706; }
 
-        /* Left Column of Strip: Color-Coded Badge Pill + Full Date */
         .reg-top {
             display: flex;
             flex-direction: column;
@@ -467,7 +460,6 @@
             letter-spacing: 0.8px;
         }
 
-        /* Middle Column of Strip: Issuing Wing + Headline + Snippet */
         .reg-center-block {
             display: flex;
             flex-direction: column;
@@ -503,7 +495,6 @@
             margin: 0;
         }
 
-        /* Right Column of Strip: Issuer + Designation + Read Button + Admin Actions */
         .reg-bottom {
             display: flex;
             flex-direction: column;
@@ -583,9 +574,6 @@
             cursor: not-allowed;
         }
 
-        /* =========================================================
-           WHITE CARD NOTICE READER MODAL (#view-notice-modal)
-           ========================================================= */
         #view-notice-modal .modal-content {
             background: #ffffff !important;
             border: 2px solid #cbd5e1 !important;
@@ -614,32 +602,69 @@
         #view-notice-modal .notice-issuer-role { color: #8a6510 !important; }
         #view-notice-modal .notice-modal-footer { border-top-color: #e2e8f0 !important; }
 
+        .notice-link-presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .notice-link-presets .wing-pill {
+            width: auto;
+            padding: 5px 10px;
+            font-size: 0.68rem;
+        }
+
         @media (max-width: 980px) {
-            .vault-workspace { grid-template-columns: 1fr; }
-            .vault-sidebar { position: static; }
-            .reg-card { grid-template-columns: 1fr; gap: 12px; }
-            .reg-top {
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
-                border-right: none;
-                border-bottom: 1px solid #e2e8f0;
-                padding-right: 0;
-                padding-bottom: 8px;
+            body.theme-notices .vault-workspace {
+                display: grid !important;
+                grid-template-columns: 1fr !important;
+                gap: 20px !important;
+                padding: 0 4% !important;
             }
-            .reg-bottom {
-                align-items: flex-start;
-                text-align: left;
-                border-left: none;
-                border-top: 1px solid #e2e8f0;
-                padding-left: 0;
-                padding-top: 10px;
+            body.theme-notices .vault-sidebar {
+                position: static !important;
+                top: auto !important;
+                width: 100% !important;
             }
-            .reg-action-row {
-                width: 100%;
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
+            body.theme-notices .vault-workspace > main,
+            body.theme-notices #notices-grid {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 14px !important;
+                width: 100% !important;
+                min-width: 0 !important;
+            }
+            body.theme-notices .reg-card {
+                display: grid !important;
+                grid-template-columns: 1fr !important;
+                gap: 12px !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                padding: 16px !important;
+            }
+            body.theme-notices .reg-top {
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                border-right: none !important;
+                border-bottom: 1px solid #e2e8f0 !important;
+                padding-right: 0 !important;
+                padding-bottom: 8px !important;
+            }
+            body.theme-notices .reg-bottom {
+                align-items: flex-start !important;
+                text-align: left !important;
+                border-left: none !important;
+                border-top: 1px solid #e2e8f0 !important;
+                padding-left: 0 !important;
+                padding-top: 10px !important;
+            }
+            body.theme-notices .reg-action-row {
+                width: 100% !important;
+                flex-direction: row !important;
+                justify-content: space-between !important;
+                align-items: center !important;
             }
         }
     </style>
@@ -663,7 +688,6 @@
             <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
             <li><a href="index.html#masterminds">Masterminds</a></li>
             <li><a href="notices.html" class="active">Notices</a></li>
-            <li><a href="awards.html">Titles</a></li>
             <li><a href="voting.html">Voting 2026</a></li>
             <li><a href="certifications.html">Certifications</a></li>
             <li><a href="gala.html">Gala Pass</a></li>
@@ -673,10 +697,9 @@
     </nav>
 </header>
 
-<!-- Editorial Archive Header -->
 <div class="archive-hero">
     <div>
-        <div class="archive-kicker">✦ Official Latest Notices </div>
+        <div class="archive-kicker">✦ Official Latest Notices • 2021–Present</div>
         <h1>Official <span>Notice Board</span></h1>
         <p class="archive-hero-sub">Verified administrative orders, directorate directives, technical workshops, and live announcements issued by Film Editor's Association (FEA), Uttarakhand.</p>
     </div>
@@ -696,7 +719,6 @@
     </div>
 </div>
 
-<!-- Featured Latest Directive White Ribbon -->
 <div class="apex-ribbon-wrap">
     <div class="apex-ribbon">
         <div>
@@ -717,11 +739,15 @@
     </div>
 </div>
 
-<!-- Split-Screen Archive Workspace -->
 <div class="vault-workspace">
-    <!-- Left Sticky White Filter Vault -->
     <aside class="vault-sidebar">
         <div class="vault-side-title">Notice Filter Vault</div>
+
+        <div class="notices-urgent-shortcuts" id="notices-urgent-shortcuts">
+            <button type="button" class="wing-pill urgent-quick-btn active" data-quick-tag="all">All</button>
+            <button type="button" class="wing-pill urgent-quick-btn" data-quick-tag="Urgent">🚨 Urgent</button>
+            <button type="button" class="wing-pill urgent-quick-btn" data-quick-tag="Mandatory">📌 Mandatory</button>
+        </div>
 
         <div class="vault-field-group">
             <label for="notices-search">Search Circulars</label>
@@ -765,12 +791,9 @@
         </div>
     </aside>
 
-    <!-- Right Side Horizontal White Dossier Ledger -->
     <main>
         <p id="notices-empty-state" class="empty-search-msg" style="display: none;">No matching notices found in the FEA archive.</p>
-
         <div id="notices-grid" class="registry-grid"></div>
-
         <div class="pagination-bar" id="notices-pagination">
             <button class="page-btn" id="prev-notice-page-btn">← Previous</button>
             <span id="notice-page-indicator" style="font-size: 0.78rem; color: #cbd5e1; letter-spacing: 1.5px; text-transform: uppercase;">Page 1 of 2</span>
@@ -779,7 +802,6 @@
     </main>
 </div>
 
-<!-- View Full Notice Modal (White Card) -->
 <div id="view-notice-modal" class="modal-overlay">
     <div class="modal-content" style="max-width: 740px; text-align: left;">
         <span class="close-btn" id="close-view-notice">×</span>
@@ -801,7 +823,6 @@
     </div>
 </div>
 
-<!-- Admin Login Modal -->
 <div id="admin-login-modal" class="modal-overlay">
     <div class="modal-content" style="max-width: 500px; text-align: center;">
         <span class="close-btn" id="close-admin-login">×</span>
@@ -834,7 +855,6 @@
     </div>
 </div>
 
-<!-- Publish / Edit Notice Modal -->
 <div id="post-notice-modal" class="modal-overlay">
     <div class="modal-content" style="max-width: 620px; text-align: left;">
         <span class="close-btn" id="close-post-notice">×</span>
@@ -884,8 +904,15 @@
                 </div>
                 <div>
                     <label class="admin-field-label">Action Link Label (Optional)</label>
-                    <input type="text" id="notice-link-label" class="glass-input" placeholder="e.g. Open Portal ↗">
+                    <input type="text" id="notice-link-label" class="glass-input" placeholder="e.g. Get Gala Pass ↗">
                 </div>
+            </div>
+
+            <div class="notice-link-presets" id="notice-link-presets">
+                <button type="button" class="wing-pill" data-preset-url="gala.html" data-preset-label="Get Gala Pass ↗">Gala Pass</button>
+                <button type="button" class="wing-pill" data-preset-url="voting.html" data-preset-label="Enter Voting Portal ↗">Voting 2026</button>
+                <button type="button" class="wing-pill" data-preset-url="verify.html" data-preset-label="Verify Member ID ↗">Verify ID</button>
+                <button type="button" class="wing-pill" data-preset-url="certifications.html" data-preset-label="View Certifications ↗">Certifications</button>
             </div>
 
             <button type="submit" id="post-modal-submit-btn" class="glass-btn" style="width: 100%; margin-top: 8px;">Publish Notice Live</button>
@@ -893,7 +920,6 @@
     </div>
 </div>
 
-<!-- About Us Modal -->
 <div id="about-modal" class="modal-overlay">
     <div class="modal-content" style="text-align: center;">
         <span class="close-btn" id="close-about-modal">×</span>
@@ -907,7 +933,6 @@
     </div>
 </div>
 
-<!-- Join FEA Modal -->
 <div id="join-modal" class="modal-overlay">
     <div class="modal-content glass-panel" style="text-align: center;">
         <span class="close-btn" id="close-join-modal">×</span>
@@ -922,7 +947,6 @@
                     <input type="text" name="name" placeholder="Full Name *" required class="glass-input">
                     <input type="email" name="email" placeholder="Email Address *" required class="glass-input">
                 </div>
-
                 <div class="join-form-row">
                     <select name="district" required class="glass-input">
                         <option value="" disabled selected>Select District *</option>
@@ -941,7 +965,6 @@
                         <option value="Uttarkashi">Uttarkashi</option>
                         <option value="Other">Other</option>
                     </select>
-
                     <select name="experience" required class="glass-input">
                         <option value="" disabled selected>Years of Experience *</option>
                         <option value="Student / Fresher">Student / Fresher</option>
@@ -950,13 +973,11 @@
                         <option value="5+ Years">5+ Years</option>
                     </select>
                 </div>
-
                 <div>
                     <select name="role" required class="glass-input">
                         <option value="General Member" selected>General Member</option>
                     </select>
                 </div>
-
                 <div>
                     <label class="join-field-label">Primary Software / Tools</label>
                     <div class="join-tools-grid">
@@ -970,16 +991,12 @@
                         <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Other"><span>Other</span></label>
                     </div>
                 </div>
-
                 <input type="url" name="portfolio" placeholder="Portfolio / Reel Link (Optional)" class="glass-input">
-
                 <textarea name="bio" rows="2" required class="glass-input" placeholder="Short Bio / Reason for Joining — What do you specialize in or how would you like to contribute? *" style="resize: vertical;"></textarea>
-
                 <label class="join-declaration">
                     <input type="checkbox" name="declaration" value="Agreed" required>
                     <span>I confirm my details are accurate and agree to abide by the FEA Uttarakhand Code of Conduct.</span>
                 </label>
-
                 <button type="submit" class="glass-btn">Submit Application</button>
             </form>
         </div>
@@ -1006,118 +1023,6 @@
 </footer>
 
 <script src="script.js?v=36"></script>
-<script src="notices.js?v=13"></script>
-<style>
-/* =========================================================
-           MOBILE VERTICAL STACKING FIX FOR NOTICES TAB
-           ========================================================= */
-        @media (max-width: 980px) {
-            body.theme-notices .archive-hero {
-                margin-top: 96px !important;
-                padding: 0 4% 20px !important;
-            }
-
-            body.theme-notices .archive-kpi-strip {
-                width: 100% !important;
-                display: grid !important;
-                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-                gap: 8px !important;
-            }
-
-            body.theme-notices .archive-kpi {
-                min-width: 0 !important;
-                padding: 10px 6px !important;
-            }
-
-            body.theme-notices .apex-ribbon-wrap,
-            body.theme-notices .vault-workspace {
-                width: 100% !important;
-                max-width: 100% !important;
-                padding-left: 4% !important;
-                padding-right: 4% !important;
-            }
-
-            body.theme-notices .apex-ribbon {
-                padding: 18px 16px !important;
-                flex-direction: column !important;
-                align-items: stretch !important;
-            }
-
-            body.theme-notices .apex-ribbon-actions {
-                width: 100% !important;
-                flex-direction: column !important;
-                align-items: stretch !important;
-                gap: 8px !important;
-            }
-
-            body.theme-notices .apex-ribbon-btn,
-            body.theme-notices .ribbon-admin-btn,
-            body.theme-notices .ribbon-logout-btn {
-                width: 100% !important;
-                text-align: center !important;
-            }
-
-            body.theme-notices .vault-workspace {
-                display: grid !important;
-                grid-template-columns: 1fr !important;
-                gap: 20px !important;
-            }
-
-            body.theme-notices .vault-sidebar {
-                position: static !important;
-                top: auto !important;
-                width: 100% !important;
-                padding: 18px 16px !important;
-            }
-
-            body.theme-notices .vault-workspace > main,
-            body.theme-notices #notices-grid {
-                width: 100% !important;
-                max-width: 100% !important;
-                min-width: 0 !important;
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 14px !important;
-            }
-
-            body.theme-notices .reg-card {
-                width: 100% !important;
-                min-width: 0 !important;
-                grid-template-columns: 1fr !important;
-                gap: 12px !important;
-                padding: 16px !important;
-            }
-
-            body.theme-notices .reg-card:hover {
-                transform: translateY(-2px) !important;
-            }
-
-            body.theme-notices .reg-top {
-                flex-direction: row !important;
-                align-items: center !important;
-                justify-content: space-between !important;
-                border-right: none !important;
-                border-bottom: 1px solid #e2e8f0 !important;
-                padding-right: 0 !important;
-                padding-bottom: 10px !important;
-            }
-
-            body.theme-notices .reg-bottom {
-                align-items: flex-start !important;
-                text-align: left !important;
-                border-left: none !important;
-                border-top: 1px solid #e2e8f0 !important;
-                padding-left: 0 !important;
-                padding-top: 10px !important;
-            }
-
-            body.theme-notices .reg-action-row {
-                width: 100% !important;
-                flex-direction: row !important;
-                justify-content: space-between !important;
-                align-items: center !important;
-            }
-        }
-</style>
+<script src="notices.js?v=14"></script>
 </body>
 </html>
