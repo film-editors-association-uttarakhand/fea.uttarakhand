@@ -1007,5 +1007,117 @@
 
 <script src="script.js?v=36"></script>
 <script src="notices.js?v=13"></script>
+<style>
+/* =========================================================
+           MOBILE VERTICAL STACKING FIX FOR NOTICES TAB
+           ========================================================= */
+        @media (max-width: 980px) {
+            body.theme-notices .archive-hero {
+                margin-top: 96px !important;
+                padding: 0 4% 20px !important;
+            }
+
+            body.theme-notices .archive-kpi-strip {
+                width: 100% !important;
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 8px !important;
+            }
+
+            body.theme-notices .archive-kpi {
+                min-width: 0 !important;
+                padding: 10px 6px !important;
+            }
+
+            body.theme-notices .apex-ribbon-wrap,
+            body.theme-notices .vault-workspace {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding-left: 4% !important;
+                padding-right: 4% !important;
+            }
+
+            body.theme-notices .apex-ribbon {
+                padding: 18px 16px !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+            }
+
+            body.theme-notices .apex-ribbon-actions {
+                width: 100% !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 8px !important;
+            }
+
+            body.theme-notices .apex-ribbon-btn,
+            body.theme-notices .ribbon-admin-btn,
+            body.theme-notices .ribbon-logout-btn {
+                width: 100% !important;
+                text-align: center !important;
+            }
+
+            body.theme-notices .vault-workspace {
+                display: grid !important;
+                grid-template-columns: 1fr !important;
+                gap: 20px !important;
+            }
+
+            body.theme-notices .vault-sidebar {
+                position: static !important;
+                top: auto !important;
+                width: 100% !important;
+                padding: 18px 16px !important;
+            }
+
+            body.theme-notices .vault-workspace > main,
+            body.theme-notices #notices-grid {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 14px !important;
+            }
+
+            body.theme-notices .reg-card {
+                width: 100% !important;
+                min-width: 0 !important;
+                grid-template-columns: 1fr !important;
+                gap: 12px !important;
+                padding: 16px !important;
+            }
+
+            body.theme-notices .reg-card:hover {
+                transform: translateY(-2px) !important;
+            }
+
+            body.theme-notices .reg-top {
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                border-right: none !important;
+                border-bottom: 1px solid #e2e8f0 !important;
+                padding-right: 0 !important;
+                padding-bottom: 10px !important;
+            }
+
+            body.theme-notices .reg-bottom {
+                align-items: flex-start !important;
+                text-align: left !important;
+                border-left: none !important;
+                border-top: 1px solid #e2e8f0 !important;
+                padding-left: 0 !important;
+                padding-top: 10px !important;
+            }
+
+            body.theme-notices .reg-action-row {
+                width: 100% !important;
+                flex-direction: row !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+            }
+        }
+</style>
 </body>
 </html>
