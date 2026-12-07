@@ -827,15 +827,29 @@
 
     <script src="components.js?v=10"></script>
     <script src="script.js?v=35"></script>
-    <script>
+   <script>
     document.addEventListener("DOMContentLoaded", () => {
-        const searchInput = document.getElementById("awards-search");
-        const filterButtons = document.querySelectorAll("#awards-filters .filter-btn");
+        const oldSearch = document.getElementById("awards-search");
+        const oldFilters = document.getElementById("awards-filters");
         const cards = Array.from(document.querySelectorAll(".member-award-card"));
         const emptyMsg = document.getElementById("awards-empty-state");
         const totalMembersEl = document.getElementById("awards-total-members");
         const totalTitlesEl = document.getElementById("awards-total-titles");
 
+        // Clone search & filters to remove conflicting listeners from script.js
+        let searchInput = oldSearch;
+        if (oldSearch && oldSearch.parentNode) {
+            searchInput = oldSearch.cloneNode(true);
+            oldSearch.parentNode.replaceChild(searchInput, oldSearch);
+        }
+
+        let filterContainer = oldFilters;
+        if (oldFilters && oldFilters.parentNode) {
+            filterContainer = oldFilters.cloneNode(true);
+            oldFilters.parentNode.replaceChild(filterContainer, oldFilters);
+        }
+
+        const filterButtons = Array.from(filterContainer.querySelectorAll(".filter-btn"));
         let activeGroup = "all";
 
         function updateStatsAndFilter() {
@@ -850,20 +864,29 @@
                 const matchesQuery = !q || text.includes(q);
                 const show = matchesGroup && matchesQuery;
 
-                card.style.display = show ? "grid" : "none";
+                card.classList.remove("hidden", "hide", "filtered-out");
                 if (show) {
+                    card.style.setProperty("display", "grid", "important");
+                    card.style.setProperty("visibility", "visible", "important");
+                    card.style.setProperty("opacity", "1", "important");
                     visibleMembers++;
                     visibleTitles += card.querySelectorAll(".award-tags .tag").length;
+                } else {
+                    card.style.setProperty("display", "none", "important");
                 }
             });
 
             if (totalMembersEl) totalMembersEl.textContent = String(visibleMembers);
             if (totalTitlesEl) totalTitlesEl.textContent = String(visibleTitles);
-            if (emptyMsg) emptyMsg.style.display = visibleMembers === 0 ? "block" : "none";
+            if (emptyMsg) {
+                emptyMsg.style.setProperty("display", visibleMembers === 0 ? "block" : "none", "important");
+            }
         }
 
         filterButtons.forEach(btn => {
-            btn.addEventListener("click", () => {
+            btn.addEventListener("click", (e) => {
+                e.preventDefault();
+                e.stopImmediatePropagation();
                 filterButtons.forEach(b => b.classList.remove("active"));
                 btn.classList.add("active");
                 activeGroup = btn.getAttribute("data-group") || "all";
@@ -871,8 +894,12 @@
             });
         });
 
-        searchInput?.addEventListener("input", updateStatsAndFilter);
-        updateStatsAndFilter();
+        searchInput?.addEventListener("input", (e) => {
+            e.stopImmediatePropagation();
+            updateStatsAndFilter();
+        });
+
+        setTimeout(updateStatsAndFilter, 60);
     });
     </script>
 </body>
