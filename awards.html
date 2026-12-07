@@ -111,76 +111,6 @@
         }
 
         /* =========================================================
-           WHITE TOP HONORS RIBBON
-           ========================================================= */
-        .apex-ribbon-wrap {
-            max-width: 1520px;
-            margin: 0 auto 32px;
-            padding: 0 2.5%;
-        }
-
-        .apex-ribbon {
-            background: linear-gradient(135deg, #ffffff 0%, #fefcf5 100%);
-            border: 1.5px solid #c59b27;
-            border-left: 5px solid #c59b27;
-            border-radius: 16px;
-            padding: 22px 28px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 18px;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-        }
-
-        .apex-ribbon-tag {
-            display: inline-block;
-            background: #fef9e7;
-            border: 1px solid #e6c667;
-            color: #78550a;
-            font-size: 0.64rem;
-            font-weight: 900;
-            letter-spacing: 1.5px;
-            padding: 4px 10px;
-            border-radius: 5px;
-            text-transform: uppercase;
-            margin-bottom: 6px;
-        }
-
-        .apex-ribbon h2 {
-            font-family: 'Cinzel', Georgia, serif;
-            font-size: 1.22rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin: 0 0 4px;
-        }
-
-        .apex-ribbon p {
-            font-size: 0.83rem;
-            color: #475569;
-            margin: 0;
-        }
-
-        .apex-ribbon-btn {
-            background: #78550a;
-            border: 1px solid #78550a;
-            color: #ffffff;
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            white-space: nowrap;
-            text-decoration: none;
-            transition: background 0.2s ease;
-        }
-
-        .apex-ribbon-btn:hover {
-            background: #9a761c;
-        }
-
-        /* =========================================================
            SPLIT-SCREEN TITLES ARCHIVE VAULT WORKSPACE
            ========================================================= */
         .vault-workspace {
@@ -354,7 +284,6 @@
             display: none !important;
         }
 
-        /* Left Column of Strip: Member Avatar + Name + Role + ID */
         body.theme-awards .award-card-head {
             margin: 0 !important;
             padding-right: 16px !important;
@@ -378,7 +307,6 @@
             letter-spacing: 1.2px !important;
         }
 
-        /* Right Column of Strip: Horizontal Flowing Title Pills */
         body.theme-awards .award-tags {
             display: flex !important;
             flex-direction: row !important;
@@ -420,7 +348,7 @@
     <!-- Editorial Archive Header -->
     <div class="archive-hero">
         <div>
-            <div class="archive-kicker">✦ Official Guild Honors & Recognition • 2015–Present</div>
+            <div class="archive-kicker">✦ Official Guild Honors & Recognition</div>
             <h1>Association <span>Titles</span></h1>
             <p class="archive-hero-sub">Celebrating post-production excellence, visionary guild leadership, and creative mastery across Film Editor's Association (FEA), Uttarakhand.</p>
         </div>
@@ -437,18 +365,6 @@
                 <strong>3</strong>
                 <span>Directorates</span>
             </div>
-        </div>
-    </div>
-
-    <!-- White Top Honors Ribbon -->
-    <div class="apex-ribbon-wrap">
-        <div class="apex-ribbon">
-            <div>
-                <span class="apex-ribbon-tag">Member Recognition Directory • Verified Registry Honors</span>
-                <h2>Individual Career Titles & Post-Production Honors (2015–2026)</h2>
-                <p>Filter honored leaders, editors, colorists, VFX artists, and graphic designers by Directorate wing or search any title below.</p>
-            </div>
-            <a href="voting.html" class="apex-ribbon-btn">View 2026 Title Results ↗</a>
         </div>
     </div>
 
@@ -485,7 +401,7 @@
 
             <div class="member-awards-grid">
                 <!-- Committee -->
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Core Committee">
                     <h4>Narendra Negi</h4><p class="role">President</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Best Leadership 2025</span>
@@ -498,7 +414,7 @@
                         <span class="tag">🏆 Excellence in Regional Filmmaking 2016</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Core Committee">
                     <h4>Ronish</h4><p class="role">Vice President</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Operational Excellence 2025</span>
@@ -510,7 +426,7 @@
                         <span class="tag">🏆 Breakthrough Studio Manager 2015</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Core Committee">
                     <h4>Sumit</h4><p class="role">General Secretary</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Outstanding Contribution 2025</span>
@@ -521,7 +437,7 @@
                         <span class="tag">🏆 Independent Cinema Advocate 2019</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Core Committee">
                     <h4>Hemchand Pandey</h4><p class="role">Joint Secretary</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Regional Leadership 2025</span>
@@ -532,7 +448,7 @@
                         <span class="tag">🏆 Emerging Cultural Leader 2018</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Core Committee">
                     <h4>Inder Singh</h4><p class="role">Treasurer</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Financial Excellence 2025</span>
@@ -543,7 +459,7 @@
                         <span class="tag">🏆 Logistics Master 2019</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Core Committee">
                     <h4>Pankaj Sharma</h4><p class="role">CTO / IT Head</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Tech Innovator 2025</span>
@@ -554,7 +470,7 @@
                         <span class="tag">🏆 Server Pipeline Expert 2018</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Core Committee">
                     <h4>Manish Tiwari</h4><p class="role">Joint Treasurer</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Financial Integrity Award 2026</span>
@@ -563,7 +479,7 @@
                         <span class="tag">🏆 Emerging Auditor 2023</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Core Committee">
                     <h4>Priya Rawat</h4><p class="role">Chief Legal Advisor</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Legal Shield Award 2026</span>
@@ -572,7 +488,7 @@
                         <span class="tag">🏆 Intellectual Property Defender 2023</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Core Committee">
                     <h4>Rohit Chauhan</h4><p class="role">Membership Director</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Community Builder 2026</span>
@@ -580,7 +496,7 @@
                         <span class="tag">🏆 Best Member Onboarding 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Core Committee">
                     <h4>Vivek Singh</h4><p class="role">Event Logistics Head</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Master of Logistics 2026</span>
@@ -589,7 +505,7 @@
                         <span class="tag">🏆 Venue Management Expert 2023</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Core Committee">
                     <h4>Neha Karki</h4><p class="role">PR & Communications Head</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Top Media Strategist 2026</span>
@@ -599,7 +515,7 @@
                 </div>
 
                 <!-- Video Editing -->
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Sarvesh Kushwaha</h4><p class="role">Secretary & Executive Director</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Best Video Editor 2025</span>
@@ -609,7 +525,7 @@
                         <span class="tag">🏆 Supervising Leader 2026</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Deepak</h4><p class="role">Post-Production Supervisor</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Best Supervisor 2025</span>
@@ -617,14 +533,14 @@
                         <span class="tag">🏆 Master of GFX 2026</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Ankit Khanduri</h4><p class="role">Lead Narrative Assembly Editor</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Master of Narrative Flow 2026</span>
                         <span class="tag">🏆 Assembly Editor of the Year 2025</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Anurag Shukla</h4><p class="role">Trailer & Promo Editorial Supervisor</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Best Trailer Cut 2026</span>
@@ -632,33 +548,33 @@
                         <span class="tag">🏆 Promo Excellence 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Meenakshi Bhatt</h4><p class="role">Archival & Documentary Lead Editor</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Documentary Storyteller 2026</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Abhishek Yadav</h4><p class="role">Master Conform & Finishing Supervisor</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Picture Lock Excellence 2026</span>
                         <span class="tag">🏆 Technical Conform Master 2025</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Saurabh Panwar</h4><p class="role">Multi-Cam & Live Production Editorial Lead</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Multi-Cam Sync Specialist 2025</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Ritu Srivastava</h4><p class="role">QC & Delivery Supervisor</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Zero-Artifact QC Lead 2026</span>
                         <span class="tag">🏆 Pipeline Integrity Award 2025</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Payal Rawat</h4><p class="role">Post-Producer</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Schedule Master 2025</span>
@@ -666,70 +582,70 @@
                         <span class="tag">🏆 Master of VFX 2026</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Varun</h4><p class="role">Project Coordinator</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Timeline Manager 2025</span>
                         <span class="tag">🏆 Workflow Coordination 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Pranit Bisht</h4><p class="role">Resource Person</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Resourcefulness Award 2025</span>
                         <span class="tag">🏆 Tech Guru 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Prerna</h4><p class="role">Colorist / DI</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Best Color Grade 2025</span>
                         <span class="tag">🏆 DI Specialist of the Year 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Sarthak</h4><p class="role">Cinematics Supervisor</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Visual Storyteller 2025</span>
                         <span class="tag">🏆 Best Cinematic Eye 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Aryan</h4><p class="role">GFX Supervisor</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Best Motion Graphics 2025</span>
                         <span class="tag">🏆 Creative Tech Award 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Mallika Arora</h4><p class="role">SFX Supervisor</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Best Sound Design 2025</span>
                         <span class="tag">🏆 Audio Excellence 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Sunita Dandriyal</h4><p class="role">VFX Supervisor</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Best Visual Effects 2025</span>
                         <span class="tag">🏆 VFX Pioneer 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Nandini Nautiyal</h4><p class="role">Supervising Editor</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Top Supervising Editor 2025</span>
                         <span class="tag">🏆 Continuity Award 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Niharika</h4><p class="role">Associate Editor</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Rising Star Editor 2025</span>
                         <span class="tag">🏆 Best Assistant Edit 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Neha Sharma</h4><p class="role">Assistant Editor</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Dedication in Editing 2025</span>
@@ -738,7 +654,7 @@
                 </div>
 
                 <!-- Graphic Design -->
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Creative Directorate">
                     <h4>Shivani Joshi</h4><p class="role">Creative Director</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Creative Design Excellence 2025</span>
@@ -746,7 +662,7 @@
                         <span class="tag">🏆 Master Designer 2023</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Creative Directorate">
                     <h4>Rohan Mishra</h4><p class="role">Lead Matte Painter</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Digital Landscape Award 2026</span>
@@ -754,27 +670,27 @@
                         <span class="tag">🏆 Illusionist of the Year 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Creative Directorate">
                     <h4>Simran Bisht</h4><p class="role">UI/UX Screen Designer</p>
                     <div class="award-tags">
                         <span class="tag">🏆 FUI Visionary 2026</span>
                         <span class="tag">🏆 Sci-Fi Interface Design 2025</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Creative Directorate">
                     <h4>Kunal Pandey</h4><p class="role">Cinematic Calligrapher</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Best Custom Typography 2026</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Creative Directorate">
                     <h4>Kavita Rautela</h4><p class="role">Storyboard Illustrator</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Shot Blocking Master 2026</span>
                         <span class="tag">🏆 Visual Blueprint Award 2025</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Creative Directorate">
                     <h4>Amit Rajput</h4><p class="role">Texture & LookDev Artist</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Best Surface Artist 2026</span>
@@ -782,34 +698,34 @@
                 </div>
 
                 <!-- New Posts Added -->
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Raghavendra Negi</h4><p class="role">Deputy Executive Director</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Editorial Leadership 2026</span>
                         <span class="tag">🏆 Senior Pipeline Architect 2025</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Tanmay Pant</h4><p class="role">Chief Grading Architect</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Master Color Scientist 2026</span>
                         <span class="tag">🏆 Best HDR DI Grade 2025</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Keshav Rawat</h4><p class="role">Motion Tracking Specialist</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Precision Matchmove Award 2026</span>
                         <span class="tag">🏆 VFX Tracking Lead 2025</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Editorial Directorate">
                     <h4>Ritika Bisht</h4><p class="role">Junior Colorist</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Emerging Colorist 2026</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Creative Directorate">
                     <h4>Sneha Rana</h4><p class="role">Deputy Creative Director</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Deputy Design Leadership 2026</span>
@@ -817,20 +733,20 @@
                         <span class="tag">🏆 Master Art Director 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Creative Directorate">
                     <h4>Harshit Kandpal</h4><p class="role">Shader Artist</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Best Procedural Shader 2026</span>
                         <span class="tag">🏆 3D Surface Excellence 2025</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Creative Directorate">
                     <h4>Ananya Nautiyal</h4><p class="role">Layout Designer</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Best Editorial Layout 2026</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Creative Directorate">
                     <h4>Devendra Joshi</h4><p class="role">Virtual Set Designer</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Virtual Production Pioneer 2026</span>
@@ -839,63 +755,63 @@
                 </div>
 
                 <!-- Original Graphic Design Continued -->
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Creative Directorate">
                     <h4>Prashant</h4><p class="role">Motion Graphic Designer</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Best Keyframing 2025</span>
                         <span class="tag">🏆 Smooth Transitions 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Creative Directorate">
                     <h4>Arjun Bisht</h4><p class="role">3D Motion Artist</p>
                     <div class="award-tags">
                         <span class="tag">🏆 3D Innovator 2025</span>
                         <span class="tag">🏆 Motion Excellence 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Creative Directorate">
                     <h4>Sachin</h4><p class="role">Production Artist</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Print Excellence 2025</span>
                         <span class="tag">🏆 Best Output Art 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Creative Directorate">
                     <h4>Priyanshi Joshi</h4><p class="role">Concept Artist</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Original Concept 2025</span>
                         <span class="tag">🏆 Digital Canvas Award 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Creative Directorate">
                     <h4>Udit Sharma</h4><p class="role">Concept Artist</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Best Environment Art 2025</span>
                         <span class="tag">🏆 Concept Visionary 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Creative Directorate">
                     <h4>Divyansh</h4><p class="role">Visualizer</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Best Pre-Viz 2025</span>
                         <span class="tag">🏆 Idea Generator 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Creative Directorate">
                     <h4>Devika Bora</h4><p class="role">Resource Person / Post-Production</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Design Educator 2025</span>
                         <span class="tag">🏆 Tool Master 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Creative Directorate">
                     <h4>Sanyam</h4><p class="role">Associate Graphic Designer</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Promising Designer 2025</span>
                         <span class="tag">🏆 Best Typography 2024</span>
                     </div>
                 </div>
-                <div class="member-award-card">
+                <div class="member-award-card" data-group="Creative Directorate">
                     <h4>Shailendra Singh</h4><p class="role">Assistant Graphic Designer</p>
                     <div class="award-tags">
                         <span class="tag">🏆 Outstanding Support 2025</span>
@@ -911,5 +827,53 @@
 
     <script src="components.js?v=10"></script>
     <script src="script.js?v=35"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const searchInput = document.getElementById("awards-search");
+        const filterButtons = document.querySelectorAll("#awards-filters .filter-btn");
+        const cards = Array.from(document.querySelectorAll(".member-award-card"));
+        const emptyMsg = document.getElementById("awards-empty-state");
+        const totalMembersEl = document.getElementById("awards-total-members");
+        const totalTitlesEl = document.getElementById("awards-total-titles");
+
+        let activeGroup = "all";
+
+        function updateStatsAndFilter() {
+            const q = (searchInput?.value || "").trim().toLowerCase();
+            let visibleMembers = 0;
+            let visibleTitles = 0;
+
+            cards.forEach(card => {
+                const group = card.getAttribute("data-group") || "";
+                const text = card.textContent.toLowerCase();
+                const matchesGroup = activeGroup === "all" || group === activeGroup;
+                const matchesQuery = !q || text.includes(q);
+                const show = matchesGroup && matchesQuery;
+
+                card.style.display = show ? "grid" : "none";
+                if (show) {
+                    visibleMembers++;
+                    visibleTitles += card.querySelectorAll(".award-tags .tag").length;
+                }
+            });
+
+            if (totalMembersEl) totalMembersEl.textContent = String(visibleMembers);
+            if (totalTitlesEl) totalTitlesEl.textContent = String(visibleTitles);
+            if (emptyMsg) emptyMsg.style.display = visibleMembers === 0 ? "block" : "none";
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterButtons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeGroup = btn.getAttribute("data-group") || "all";
+                updateStatsAndFilter();
+            });
+        });
+
+        searchInput?.addEventListener("input", updateStatsAndFilter);
+        updateStatsAndFilter();
+    });
+    </script>
 </body>
 </html>
