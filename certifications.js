@@ -19,9 +19,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const PAGE_SIZE = 24;
 
     const wings = [
-        { key: "core", prefix: "UK-CC", count: 200 },
-        { key: "editorial", prefix: "UK-ED", count: 250 },
-        { key: "creative", prefix: "UK-GD", count: 200 }
+        { key: "core", prefix: "UK-CC", count: 150 },
+        { key: "editorial", prefix: "UK-ED", count: 170 },
+        { key: "creative", prefix: "UK-GD", count: 130 },
+        { key: "audio", prefix: "UK-SD", count: 100 },
+        { key: "vfx", prefix: "UK-VX", count: 100 }
     ];
 
     const priorityLevels = [
@@ -54,6 +56,16 @@ document.addEventListener("DOMContentLoaded", () => {
         ],
         sarveshOnly: [
             "Sarvesh Kushwaha (Secretary & Executive Director)"
+        ],
+        audioOnly: [
+            "Mallika Arora & Raghavendra Joshi",
+            "Mallika Arora & Manish Kandari",
+            "Aarav Uniyal & Siddharth Gairola"
+        ],
+        vfxOnly: [
+            "Sunita Dandriyal & Prashant",
+            "Sunita Dandriyal & Arjun Bisht",
+            "Sunita Dandriyal & Vikrant Rawat"
         ]
     };
 
@@ -85,18 +97,14 @@ document.addEventListener("DOMContentLoaded", () => {
             "Prerna (Colorist / DI)",
             "Sarthak (Cinematics Supervisor)",
             "Aryan (GFX Supervisor)",
-            "Mallika Arora (SFX Supervisor)",
-            "Sunita Dandriyal (VFX Supervisor)",
             "Nandini Nautiyal (Supervising Editor)",
             "Neha Sharma (Assistant Editor)"
         ],
         creative: [
             "Shivani Joshi (Creative Director)",
             "Sneha Rana (Deputy Creative Director)",
-            "Prashant (Motion Graphic Designer)",
             "Sachin (Production Artist)",
             "Devika Bora (Post-Production Designer)",
-            "Arjun Bisht (3D Motion Artist)",
             "Priyanshi Joshi (Concept Artist)",
             "Udit Sharma (Post-Concept Artist)",
             "Divyansh (Visualizer)",
@@ -107,6 +115,28 @@ document.addEventListener("DOMContentLoaded", () => {
             "Kunal Pandey (Cinematic Calligrapher)",
             "Kavita Rautela (Storyboard Illustrator)",
             "Amit Rajput (Texture & LookDev Artist)"
+        ],
+        audio: [
+            "Mallika Arora (Director of Audio & Sound)",
+            "Raghavendra Joshi (Lead Sound Designer)",
+            "Devansh Nautiyal (Senior Foley Artist)",
+            "Shreya Semwal (Dialogue & ADR Editor)",
+            "Manish Kandari (Re-Recording & Surround Mixer)",
+            "Aarav Uniyal (Background Score Composer)",
+            "Kanika Bahuguna (Audio Mastering Engineer)",
+            "Siddharth Gairola (Spatial & Dolby Atmos Specialist)",
+            "Yashika Dobhal (Sync & Location Sound Lead)"
+        ],
+        vfx: [
+            "Sunita Dandriyal (Director of VFX & CGI)",
+            "Prashant (Lead Motion & Title Animator)",
+            "Arjun Bisht (Lead 3D & CGI Generalist)",
+            "Keshav Rawat (Camera Matchmove & Tracking Lead)",
+            "Vikrant Rawat (Senior Nuke Compositor)",
+            "Tanya Bisht (Rotoscoping & Clean-Up Lead)",
+            "Harshita Negi (AI Visual Workflow Specialist)",
+            "Nitin Bhatt (FX & Houdini Simulation Artist)",
+            "Saurav Joshi (CG Lighting & LookDev Lead)"
         ]
     };
 
@@ -320,6 +350,82 @@ document.addEventListener("DOMContentLoaded", () => {
                 why: "Developing futuristic on-screen FUI/HUD graphics, retouched key-art plates, and shared asset vaults",
                 purpose: "Providing production teams with diegetic screen interfaces and commercial-grade design resources"
             }
+        ],
+        audio: [
+            {
+                key: "atmos_mix",
+                label: "Spatial Audio & Surround Mixing",
+                duoDomain: "audioOnly",
+                topics: [
+                    "Dolby Atmos & 7.1 Theatrical Surround Compliance Seal",
+                    "Broadcast -24 LKFS Loudness & Stem Mastering Standard",
+                    "Cinema Re-Recording & Dynamic Headroom Accreditation"
+                ],
+                why: "Setting cinema-calibrated surround mixing, Dolby Atmos object panning, and OTT loudness benchmarks",
+                purpose: "Delivering multiplex-ready and streaming-compliant sound mixes for Uttarakhand cinema"
+            },
+            {
+                key: "foley_dialogue",
+                label: "Foley, Dialogue & ADR Restoration",
+                duoDomain: "audioOnly",
+                topics: [
+                    "Organic Himalayan Foley & Acoustic Realism Honor",
+                    "Location Dialogue Cleanup & ADR Lip-Sync Standard",
+                    "Multi-Track Field Recording & Timecode Hygiene Seal"
+                ],
+                why: "Advancing clean outdoor dialogue capture, organic foley staging, and seamless ADR integration",
+                purpose: "Preserving vocal clarity and physical realism across mountain and studio film shoots"
+            },
+            {
+                key: "bgm_scoring",
+                label: "Original BGM & Film Scoring",
+                duoDomain: "audioOnly",
+                topics: [
+                    "Original Theatrical Background Score Excellence",
+                    "Garhwali-Kumaoni Acoustic & Orchestral Fusion Seal",
+                    "Independent Composer & Sound Engineer Registry Charter"
+                ],
+                why: "Elevating original cinematic scoring and officially registering Uttarakhand's independent composers",
+                purpose: "Giving regional musicians and sound designers verified technical recognition and fair credits"
+            }
+        ],
+        vfx: [
+            {
+                key: "compositing_roto",
+                label: "Nuke Compositing, Roto & Clean-Up",
+                duoDomain: "vfxOnly",
+                topics: [
+                    "Node-Based Nuke Compositing & Deep Plate Standard",
+                    "Sub-Pixel Rotoscoping & Wire-Removal Accreditation",
+                    "Seamless Chroma-Key & Set Extension Governance Seal"
+                ],
+                why: "Enforcing theatrical node-based compositing, clean-plate reconstruction, and invisible rig removal",
+                purpose: "Providing regional films with undetectable visual effects and feature-grade finishing"
+            },
+            {
+                key: "cgi_3d_fx",
+                label: "3D CGI, Matchmove & FX Simulations",
+                duoDomain: "vfxOnly",
+                topics: [
+                    "Photorealistic 3D CGI & HDRI LookDev Mastery",
+                    "3D Camera Matchmove & Planar Tracking Precision Seal",
+                    "Procedural Houdini Atmospheric & Particle FX Standard"
+                ],
+                why: "Delivering sub-pixel 3D camera tracking, Houdini simulations, and realistic CG lighting",
+                purpose: "Bridging live-action cinematography and photorealistic CGI environments across Uttarakhand studios"
+            },
+            {
+                key: "motion_ai_vfx",
+                label: "Title Animation & AI Visual Workflows",
+                duoDomain: "vfxOnly",
+                topics: [
+                    "Theatrical Opening Title & Kinetic Motion Standard",
+                    "Ethical AI Visual Pre-Viz & Neural Upscaling Seal",
+                    "Hybrid Motion Graphics & VFX Pipeline Accreditation"
+                ],
+                why: "Pioneering high-precision title animation and ethical AI-assisted visual effects workflows",
+                purpose: "Equipping Uttarakhand's motion and VFX artists with dedicated next-gen technical identity"
+            }
         ]
     };
 
@@ -377,7 +483,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     priorityLabel: "P1 • Apex Honor",
                     year: "2026",
                     fullDate: "05 DEC 2026",
-                    sortStamp: 20260918,
+                    sortStamp: 20261205,
                     title: milestone15k.topics[0],
                     ledBy: "Sarvesh Kushwaha (Secretary & Executive Director)",
                     why: milestone15k.why,
