@@ -29,6 +29,16 @@ document.addEventListener("DOMContentLoaded", () => {
             "https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=1200&q=80"
         ];
 
+        const audioVisuals = [
+            "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80"
+        ];
+
+        const vfxVisuals = [
+            "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?auto=format&fit=crop&w=1200&q=80"
+        ];
+
         const creativeVisuals = [
             "https://images.unsplash.com/photo-1604871000636-074fa5117945?auto=format&fit=crop&w=1200&q=80",
             "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
@@ -54,16 +64,16 @@ document.addEventListener("DOMContentLoaded", () => {
             { id: "colorist_di", title: "Colorist / DI", directorate: "Editorial Directorate", lead: "Prerna", members: ["Divya Bhatt", "Siddharth Rawat", "Aarti Bisht", "Chetan Pant"] },
             { id: "cinematics_sup", title: "Cinematics Supervisor", directorate: "Editorial Directorate", lead: "Sarthak", members: ["Aman Negi", "Kritika Joshi", "Piyush Rana", "Sagar Bisht"] },
             { id: "gfx_sup", title: "GFX Supervisor", directorate: "Editorial Directorate", lead: "Aryan", members: ["Tushar Rawat", "Megha Pandey", "Yash Bisht", "Anmol Karki"] },
-            { id: "sfx_sup", title: "SFX Supervisor", directorate: "Editorial Directorate", lead: "Mallika Arora", members: ["Shreya Negi", "Raghav Joshi", "Deepanshu Bhatt", "Kiran Bora"] },
-            { id: "vfx_sup", title: "VFX Supervisor", directorate: "Editorial Directorate", lead: "Sunita Dandriyal", members: ["Akshay Rawat", "Nandini Bisht", "Prashant Pant", "Harshit Tiwari"] },
+            { id: "sfx_sup", title: "SFX Supervisor (Audio & Sound)", directorate: "Audio & Sound Directorate", lead: "Mallika Arora", members: ["Shreya Negi", "Raghav Joshi", "Deepanshu Bhatt", "Kiran Bora"] },
+            { id: "vfx_sup", title: "VFX Supervisor", directorate: "VFX, CGI & Motion Directorate", lead: "Sunita Dandriyal", members: ["Akshay Rawat", "Nandini Bisht", "Prashant Pant", "Harshit Tiwari"] },
             { id: "supervising_editor", title: "Supervising Editor", directorate: "Editorial Directorate", lead: "Nandini Nautiyal", members: ["Gauri Joshi", "Vivek Negi", "Arpit Rana", "Preeti Karki"] },
             { id: "asst_editor", title: "Assistant Editor", directorate: "Editorial Directorate", lead: "Neha Sharma", members: ["Muskan Rawat", "Sahil Bisht", "Chirag Pandey", "Ankita Bhatt"] },
             { id: "creative_dir", title: "Creative Director", directorate: "Creative Directorate", lead: "Shivani Joshi", members: ["Meenakshi Chauhan", "Rishabh Rawat", "Tanya Bisht", "Aarav Negi"] },
             { id: "deputy_creative_dir", title: "Deputy Creative Director", directorate: "Creative Directorate", lead: "Sneha Rana", members: ["Bhavna Joshi", "Kartik Pant", "Ishita Negi", "Rohan Bisht"] },
-            { id: "motion_designer", title: "Motion Graphic Designer", directorate: "Creative Directorate", lead: "Prashant", members: ["Lakshya Rawat", "Palak Joshi", "Ankur Negi", "Surbhi Bhatt"] },
+            { id: "motion_designer", title: "Motion Graphic Designer", directorate: "VFX, CGI & Motion Directorate", lead: "Prashant", members: ["Lakshya Rawat", "Palak Joshi", "Ankur Negi", "Surbhi Bhatt"] },
             { id: "prod_artist", title: "Production Artist", directorate: "Creative Directorate", lead: "Sachin", members: ["Dinesh Bisht", "Roshni Pandey", "Keshav Rana", "Aanchal Karki"] },
             { id: "post_prod_designer", title: "Post-Production Designer", directorate: "Creative Directorate", lead: "Devika Bora", members: ["Mansi Rawat", "Ujjwal Joshi", "Shweta Negi", "Naman Pant"] },
-            { id: "3d_motion", title: "3D Motion Artist", directorate: "Creative Directorate", lead: "Arjun Bisht", members: ["Ayush Rawat", "Khushi Bhatt", "Pranav Tiwari", "Gaurang Negi"] },
+            { id: "3d_motion", title: "3D Motion Artist", directorate: "VFX, CGI & Motion Directorate", lead: "Arjun Bisht", members: ["Ayush Rawat", "Khushi Bhatt", "Pranav Tiwari", "Gaurang Negi"] },
             { id: "concept_artist", title: "Concept Artist", directorate: "Creative Directorate", lead: "Priyanshi Joshi", members: ["Aditi Rawat", "Mayur Bisht", "Srishti Pandey", "Devendra Rana"] },
             { id: "post_concept", title: "Post-Concept Artist", directorate: "Creative Directorate", lead: "Udit Sharma", members: ["Vanshika Negi", "Ritik Joshi", "Bhumika Karki", "Tejas Pant"] },
             { id: "visualizer", title: "Visualizer", directorate: "Creative Directorate", lead: "Divyansh", members: ["Parth Bisht", "Simran Rawat", "Kshitij Bhatt", "Nidhi Tiwari"] },
@@ -78,9 +88,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         categories.forEach((cat, idx) => {
             cat.indexNum = String(idx + 1).padStart(2, "0");
-            const pool = cat.directorate === "Editorial Directorate" ? editorialVisuals : creativeVisuals;
+            let pool = creativeVisuals;
+            let shortDir = "Creative";
+            if (cat.directorate === "Editorial Directorate") { pool = editorialVisuals; shortDir = "Editorial"; }
+            else if (cat.directorate === "Audio & Sound Directorate") { pool = audioVisuals; shortDir = "Audio & Sound"; }
+            else if (cat.directorate === "VFX, CGI & Motion Directorate") { pool = vfxVisuals; shortDir = "VFX & Motion"; }
             cat.bannerImg = pool[idx % pool.length];
-            cat.shortDir = cat.directorate === "Editorial Directorate" ? "Editorial" : "Creative";
+            cat.shortDir = shortDir;
             cat.nominees = [
                 { id: `${cat.id}__lead`, name: cat.lead, status: cat.title, isLead: true },
                 ...cat.members.map((mName, i) => ({

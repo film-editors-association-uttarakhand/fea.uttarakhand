@@ -366,7 +366,7 @@
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
-            <li><a href="index.html#masterminds">Masterminds</a></li>
+            <li><a href="board.html">Board of Directors</a></li>
             <li><a href="notices.html">Notices</a></li>
             <li><a href="voting.html">Voting 2026</a></li>
             <li><a href="gala.html">Gala Pass</a></li>
@@ -386,7 +386,7 @@
     </div>
     <div class="archive-kpi-strip">
         <div class="archive-kpi">
-            <strong>5</strong>
+            <strong>6</strong>
             <span>Admin Wings</span>
         </div>
         <div class="archive-kpi">
@@ -404,9 +404,9 @@
 <div class="apex-ribbon-wrap">
     <div class="apex-ribbon">
         <div>
-            <span class="apex-ribbon-tag">Role-Based Wing Access • Core Committee & 4 Directorates</span>
+            <span class="apex-ribbon-tag">Role-Based Wing Access • Board of Directors, Core Committee & 4 Directorates</span>
             <h2>Secretariat Governance, Ballot Audit & Registry Controls</h2>
-            <p id="admin-ribbon-subtitle">Sign in using your authorized wing credentials (cc, ed, gd, sd, or vx) to unlock controls.</p>
+            <p id="admin-ribbon-subtitle">Sign in using your authorized wing credentials (bod, cc, ed, gd, sd, or vx) to unlock controls.</p>
         </div>
         <div class="ribbon-controls-row" id="admin-top-session-bar" style="display: none;">
             <div class="admin-session-pill">
@@ -450,6 +450,7 @@
                         <label class="admin-field-label">Admin Wing</label>
                         <select id="admin-role-select" class="glass-input" required>
                             <option value="" disabled selected>Select Admin Category</option>
+                            <option value="Board of Directors">0. Board of Directors (BOD)</option>
                             <option value="Core Committee">1. Core Committee Member</option>
                             <option value="Editorial Directorate">2. Editorial Directorate</option>
                             <option value="Graphic Designer">3. Creative Directorate (GD)</option>
@@ -460,7 +461,7 @@
 
                     <div>
                         <label class="admin-field-label">Admin Login ID</label>
-                        <input type="text" id="admin-id-input" class="glass-input" placeholder="e.g. cc / ed / gd / sd / vx" required autocomplete="off">
+                        <input type="text" id="admin-id-input" class="glass-input" placeholder="e.g. bod / cc / ed / gd / sd / vx" required autocomplete="off">
                     </div>
 
                     <div>
@@ -687,11 +688,12 @@
     <div class="divider" style="width: 100%; opacity: 0.2; margin-bottom: 20px;"></div>
     <p>© 2021-2026 Film Editor's Association. All Rights Reserved.</p>
 </footer>
-<script src="script.js?v=38"></script>
+<script src="script.js?v=40"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const ADMIN_SESSION_KEY = "fea_2026_admin_session";
     const WING_EMAILS = {
+        "Board of Directors": "bod@fea.in",
         "Core Committee": "cc@fea.in",
         "Editorial Directorate": "ed@fea.in",
         "Graphic Designer": "gd@fea.in",
@@ -699,6 +701,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "VFX, CGI & Motion Directorate": "vx@fea.in"
     };
     const EMAIL_TO_WING = {
+        "bod@fea.in": "Board of Directors",
         "cc@fea.in": "Core Committee",
         "ed@fea.in": "Editorial Directorate",
         "gd@fea.in": "Graphic Designer",
@@ -883,7 +886,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!session) return;
 
         const visibleCats = voteCategories.filter((cat, idx) => {
-            if (session.wing === "Core Committee") return true;
+            if (session.wing === "Core Committee" || session.wing === "Board of Directors") return true;
             const catWing = cat.wing || (idx < 19 ? "Editorial Directorate" : "Graphic Designer");
             return catWing === session.wing;
         });
@@ -1005,7 +1008,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!listEl || !session) return;
 
         const scopedRegistry = registry.filter(m => {
-            if (session.wing === "Core Committee") return true;
+            if (session.wing === "Core Committee" || session.wing === "Board of Directors") return true;
             if (session.wing === "Editorial Directorate") return m.id.startsWith("FEA-ED");
             if (session.wing === "Graphic Designer") return m.id.startsWith("FEA-GD");
             if (session.wing === "Audio & Sound Directorate") return m.id.startsWith("FEA-SD");
@@ -1128,13 +1131,13 @@ document.addEventListener("DOMContentLoaded", () => {
             dashSection.style.display = "block";
             if (topSessionBar) topSessionBar.style.display = "flex";
             dashLabel.innerText = `Logged in: ${session.wing}`;
-            if (votePanel) votePanel.style.display = session.wing === "Core Committee" ? "flex" : "none";
+            if (votePanel) votePanel.style.display = (session.wing === "Core Committee" || session.wing === "Board of Directors") ? "flex" : "none";
             startStandingsSync();
             startVerificationSync();
-            if (session.wing === "Core Committee") {
+            if (session.wing === "Core Committee" || session.wing === "Board of Directors") {
                 permTag.innerText = "FULL ACCESS";
-                permDesc.innerText = "Core Committee access: Publish new notices, edit or delete notices from ANY wing, and manage Voting 2026.";
-                if (ribbonSubtitle) ribbonSubtitle.innerText = "Core Committee Full Access Active — Notice Board, Live Vote Distributor, Defending Standings & Member ID Verification Audit.";
+                permDesc.innerText = `${session.wing} access: Publish new notices, edit or delete notices from ANY wing, and manage Voting 2026.`;
+                if (ribbonSubtitle) ribbonSubtitle.innerText = `${session.wing} Full Access Active — Notice Board, Live Vote Distributor, Defending Standings & Member ID Verification Audit.`;
             } else {
                 permTag.innerText = `${session.wing.toUpperCase()} ONLY`;
                 permDesc.innerText = `${session.wing} access: Publish new notices, and edit or delete notices posted under ${session.wing}.`;
@@ -1144,7 +1147,7 @@ document.addEventListener("DOMContentLoaded", () => {
             loginSection.style.display = "block";
             dashSection.style.display = "none";
             if (topSessionBar) topSessionBar.style.display = "none";
-            if (ribbonSubtitle) ribbonSubtitle.innerText = "Sign in using your authorized wing credentials (cc, ed, gd, sd, or vx) to unlock controls.";
+            if (ribbonSubtitle) ribbonSubtitle.innerText = "Sign in using your authorized wing credentials (bod, cc, ed, gd, sd, or vx) to unlock controls.";
         }
     }
 

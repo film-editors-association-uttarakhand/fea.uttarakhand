@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /fea.uttarakhand/
+Disallow: /fea.uttarakhand/admin.html
+
+Sitemap: https://film-editors-association-uttarakhand.github.io/fea.uttarakhand/sitemap.xml

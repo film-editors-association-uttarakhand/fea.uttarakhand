@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "Narendra Negi & Ronish"
         ],
         sarveshOnly: [
-            "Sarvesh Kushwaha (Secretary & Executive Director)"
+            "Sarvesh Kushwaha (Managing Director & Executive Director)"
         ],
         audioOnly: [
             "Mallika Arora & Raghavendra Joshi",
@@ -71,11 +71,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const singleMembersPool = {
         core: [
-            "Sarvesh Kushwaha (Secretary & Executive Director)",
+            "Sarvesh Kushwaha (Managing Director & Executive Director)",
             "Narendra Negi (President)",
             "Ronish (Vice President)",
             "Sumit (General Secretary)",
             "Hemchand Pandey (Joint Secretary)",
+            "Karanveer Rawat (Secretary)",
             "Priya Rawat (Chief Legal Advisor)",
             "Rohit Chauhan (Membership Director)",
             "Vivek Singh (Event Logistics Head)",
@@ -146,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 key: "community15k",
                 label: "15,000+ Community & Network Expansion",
                 duoDomain: "sarveshOnly",
-                exclusiveLeader: "Sarvesh Kushwaha (Secretary & Executive Director)",
+                exclusiveLeader: "Sarvesh Kushwaha (Managing Director & Executive Director)",
                 topics: [
                     "15,000+ Post-Production Artist Network Unification Honor"
                 ],
@@ -181,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 key: "outreach",
                 label: "Regional Chapters & Outreach",
                 duoDomain: "sarveshOnly",
-                exclusiveLeader: "Sarvesh Kushwaha (Secretary & Executive Director)",
+                exclusiveLeader: "Sarvesh Kushwaha (Managing Director & Executive Director)",
                 topics: [
                     "13-District Garhwal & Kumaon Chapter Expansion Honor",
                     "Verified Secretariat Registry & ID Audit Compliance",
@@ -485,7 +486,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     fullDate: "05 DEC 2026",
                     sortStamp: 20261205,
                     title: milestone15k.topics[0],
-                    ledBy: "Sarvesh Kushwaha (Secretary & Executive Director)",
+                    ledBy: "Sarvesh Kushwaha (Managing Director & Executive Director)",
                     why: milestone15k.why,
                     purpose: milestone15k.purpose
                 };

@@ -20,7 +20,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // Core Committee (FEA-CC)
         { id: "FEA-CC2951", name: "Narendra Negi", role: "President", directorate: "Core Committee", exp: "15+ Years" },
         { id: "FEA-CC6234", name: "Ronish", role: "Vice President", directorate: "Core Committee", exp: "10+ Years" },
-        { id: "FEA-CC9233", name: "Sarvesh Kushwaha", role: "Secretary & Executive Director", directorate: "Core Committee / Editorial", exp: "5+ Years" },
+        { id: "FEA-CC9233", name: "Sarvesh Kushwaha", role: "Managing Director & Executive Director", directorate: "Board of Directors / Editorial", exp: "5+ Years" },
+        { id: "FEA-CC5418", name: "Karanveer Rawat", role: "Secretary", directorate: "Core Committee", exp: "4 Years" },
         { id: "FEA-CC9385", name: "Hemchand Pandey", role: "Joint Secretary", directorate: "Core Committee", exp: "7+ Years" },
         { id: "FEA-CC2681", name: "Sumit", role: "General Secretary", directorate: "Core Committee", exp: "8+ Years" },
         { id: "FEA-CC9042", name: "Priya Rawat", role: "Chief Legal Advisor", directorate: "Core Committee", exp: "4 Years" },
@@ -29,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { id: "FEA-CC1041", name: "Neha Karki", role: "PR & Communications Head", directorate: "Core Committee", exp: "3 Years" },
 
         // Editorial Directorate (FEA-ED)
-        { id: "FEA-ED2322", name: "Sarvesh Kushwaha", role: "Executive Director & Secretary", directorate: "Editorial Directorate", exp: "5+ Years" },
+        { id: "FEA-ED2322", name: "Sarvesh Kushwaha", role: "Executive Director & Managing Director", directorate: "Editorial Directorate / Board", exp: "5+ Years" },
         { id: "FEA-ED4109", name: "Raghavendra Negi", role: "Deputy Executive Director", directorate: "Editorial Directorate", exp: "5 Years" },
         { id: "FEA-ED2814", name: "Deepak", role: "Post-Production Supervisor", directorate: "Editorial Directorate", exp: "4+ Years" },
         { id: "FEA-ED5294", name: "Tanmay Pant", role: "Chief Grading Architect", directorate: "Editorial Directorate", exp: "5 Years" },
@@ -146,12 +147,19 @@ document.addEventListener('DOMContentLoaded', () => {
             experience: "7+ years",
             bio: "Hemchand operates as the vital right hand to the Secretary, managing state-wide communications, fast-tracking membership approvals, and overseeing regional creative hubs in Kumaon and Garhwal."
         },
+        "Karanveer Rawat": { contributions: ["Secretariat & Documentation Governance: Manages official Core Committee minutes, correspondence, and formal association circulars.", "Inter-Directorate Coordination: Streamlined administrative communication across Core Committee and all four technical directorates."],
+            role: "Secretary",
+            skills: ["Secretariat Operations", "Documentation", "Guild Coordination"],
+            awards: "🏆 Secretariat Excellence 2026, 🏆 Administrative Coordination Honor 2025",
+            experience: "4 years",
+            bio: "Karanveer serves as the Secretary of the Core Committee at FEA Uttarakhand, overseeing official correspondence, meeting records, and day-to-day secretariat coordination across Garhwal and Kumaon."
+        },
         "Sarvesh Kushwaha": { contributions: ["Exponential Network Growth: Expanded FEA's network from 600 to 6,000 members in January 2025, scaled to 10,000 by December 2025, and surpassed 15,000+ active members by September 2026.", "Up to 70 TB Resource Library: Contributed his complete personal archive (up to 70 TB of editing assets, LUTs, VFX packs, SFX libraries, and production workflows) to the association."],
-            role: "Executive Director & Secretary",
-            skills: ["Film Editing", "VFX Supervision", "Cinematics", "Supervising Leader"],
+            role: "Executive Director & Managing Director (Board)",
+            skills: ["Film Editing", "VFX Supervision", "Board Strategy", "Supervising Leader"],
             awards: "🏆 Best Video Editor 2025, 🏆 Master of VFX 2025, 🏆 Best Video Editor 2024, 🏆 Community Builder 2026, 🏆 Supervising Leader 2026",
             experience: "5+ years",
-            bio: "Sarvesh stands as the senior-most video editor of the Film Editor's Association, bringing unparalleled expertise and creative vision to the post-production industry of Uttarakhand. As Executive Director of the Editorial Directorate and Secretary, he oversees technical workflows, mentors emerging editors, and ensures every major project meets global industry standards."
+            bio: "Sarvesh stands as the senior-most video editor of the Film Editor's Association, bringing unparalleled expertise and creative vision to the post-production industry of Uttarakhand. Serving concurrently as Executive Director of the Editorial Directorate and Managing Director on the Board of Directors, he oversees technical workflows, board strategy, and state-wide post-production standards."
         },
         "Raghavendra Negi": { contributions: ["Studio Pipeline Coordination: Standardized multi-editor timeline handoffs and deputy editorial governance across Dehradun and Kumaon post-houses.", "Editorial Quality Audits: Mentored emerging offline editors to meet feature and commercial delivery benchmarks."],
             role: "Deputy Executive Director",
@@ -184,12 +192,12 @@ document.addEventListener('DOMContentLoaded', () => {
         "Nandini Nautiyal": { contributions: ["Feature-Length Narrative Supervision: Oversaw macro-level story arcs, continuity, and pacing across long-form cinema.", "Editorial Mentorship: Guided associate and assistant editors on dramatic scene structuring."], role: "Supervising Editor", skills: ["Continuity", "Narrative Structure", "Supervision"], awards: "🏆 Top Supervising Editor 2025, 🏆 Continuity Award 2024", experience: "4+ years", bio: "Nandini oversees macro-level editorial timelines, ensuring narrative continuity and emotional pacing across feature-length projects." },
         "Niharika": { contributions: ["High-Paced Commercial & Narrative Assembly: Shaped rhythmic offline assemblies for regional ads, music videos, and features.", "Junior Editor Onboarding: Supported new FEA editors in mastering modern assembly workflows."], role: "Associate Editor", skills: ["Commercials", "Assembly", "Detail Oriented"], awards: "🏆 Rising Star Editor 2025, 🏆 Best Assistant Edit 2024", experience: "4+ years", bio: "Niharika brings fresh, modern pacing styles to commercial edits and narrative assemblies while mentoring younger FEA members." },
         "Neha Sharma": { contributions: ["Media Ingestion & Proxy Pipelines: Managed camera card checksums, metadata tagging, and multi-cam audio syncing.", "Assembly Cut Preparation: Built organized stringouts and first-assembly timelines for senior editors."], role: "Assistant Editor", skills: ["Media Management", "Proxies", "Assembly Cuts"], awards: "🏆 Dedication in Editing 2025, 🏆 Fast Pacer Award 2024", experience: "2+ years", bio: "Neha handles project ingestion, metadata organization, proxy generation, and multi-cam audio syncing for the senior editing team." },
-        "Shivani Joshi": { contributions: ["Visual Identity & Key Art: Designed FEA's official visual architecture, theatrical poster standards, and showcase branding.", "Design Quality Standards: Established 300-DPI pre-press and creative design benchmarks across the Creative Directorate."],
-            role: "Creative Director",
-            skills: ["Brand Identity", "Typography", "Creative Direction"],
+        "Shivani Joshi": { contributions: ["Board Chair & Creative Governance: Presides over the FEA Board of Directors while setting unified design and visual identity standards across Uttarakhand.", "Visual Identity & Key Art: Designed FEA's official visual architecture, theatrical poster standards, and showcase branding."],
+            role: "Chairperson (Board) & Creative Director",
+            skills: ["Board Leadership", "Brand Identity", "Typography", "Creative Direction"],
             awards: "🏆 Creative Design Excellence 2025, 🏆 Best Brand Identity 2024, 🏆 Master Designer 2023",
             experience: "5+ years",
-            bio: "Shivani leads the Creative Directorate of the FEA, setting the ultimate standard for cinematic posters, digital campaigns, and full-scale brand identities."
+            bio: "Shivani serves as the Chairperson of the Board of Directors and Creative Director of FEA Uttarakhand, leading executive board governance alongside setting the ultimate standard for cinematic posters, digital campaigns, and brand identities."
         },
         "Sneha Rana": { contributions: ["Multi-Platform Campaign Execution: Directed digital poster rollouts, festival lookbooks, and promotional visual systems.", "Creative Pipeline Coordination: Streamlined collaborative artist reviews across the Creative Directorate."],
             role: "Deputy Creative Director",
@@ -403,14 +411,34 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5. Profiles Modal Logic (Member ID + Conferred Titles + Verified Upto 2027 Badge)
     const profileModal = document.getElementById('profile-modal');
 
-    function openProfileForMember(memberName, sectionId = "") {
+    const BOARD_DIRECTOR_ROLES = {
+        "Shivani Joshi": { boardRole: "Chairperson (Board of Directors)", boardId: "FEA-GD5786" },
+        "Sarvesh Kushwaha": { boardRole: "Managing Director (Board of Directors)", boardId: "FEA-ED2322" },
+        "Narendra Negi": { boardRole: "Founding Director & Board Member", boardId: "FEA-CC2951" },
+        "Ronish": { boardRole: "Director of Operations (Board of Directors)", boardId: "FEA-CC6234" },
+        "Sunita Dandriyal": { boardRole: "Board Director — VFX, CGI & Motion", boardId: "FEA-VX6577" },
+        "Mallika Arora": { boardRole: "Board Director — Audio & Sound", boardId: "FEA-SD2250" },
+        "Sneha Rana": { boardRole: "Board Director — Campaigns & Design Systems", boardId: "FEA-GD3190" },
+        "Sumit": { boardRole: "Board Director — Governance & Secretariat", boardId: "FEA-CC2681" },
+        "Hemchand Pandey": { boardRole: "Board Director — Regional Chapters", boardId: "FEA-CC9385" },
+        "Priya Rawat": { boardRole: "Board Director — Legal & Rights Governance", boardId: "FEA-CC9042" },
+        "Rohit Chauhan": { boardRole: "Board Director — Registry & Member Affairs", boardId: "FEA-CC8226" },
+        "Vivek Singh": { boardRole: "Board Director — Events & Gala Operations", boardId: "FEA-CC4931" },
+        "Neha Karki": { boardRole: "Board Director — Public Relations & Partnerships", boardId: "FEA-CC1041" }
+    };
+
+    function openProfileForMember(memberName, sectionId = "", overrideRole = "") {
         if (!profileModal) return;
         const cleanName = (memberName || "").trim();
         const data = memberProfiles[cleanName];
         if (!data) return;
 
+        const isBoardView = sectionId === "board" || Boolean(overrideRole);
+        const boardEntry = isBoardView ? BOARD_DIRECTOR_ROLES[cleanName] : null;
         const record = findMemberRecord(cleanName, sectionId);
-        const memberId = record ? record.id : "FEA-MEMBER";
+        const memberId = (boardEntry && boardEntry.boardId) || (record ? record.id : "FEA-MEMBER");
+        const displayRole = overrideRole || (boardEntry && boardEntry.boardRole) || data.role;
+
         const idEl = document.getElementById('profile-modal-id');
         if (idEl) {
             idEl.style.display = 'inline-block';
@@ -426,7 +454,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         document.getElementById('profile-modal-name').innerText = cleanName;
-        document.getElementById('profile-modal-role').innerText = data.role;
+        document.getElementById('profile-modal-role').innerText = displayRole;
         document.getElementById('profile-modal-bio').innerText = data.bio;
 
         const expElement = document.getElementById('profile-modal-exp-val');
@@ -485,8 +513,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const card = e.target.closest('.profile-trigger');
             if (!card) return;
             const memberName = card.getAttribute('data-member') || card.querySelector('p')?.innerText;
-            const sectionId = card.closest('section')?.id || '';
-            openProfileForMember(memberName, sectionId);
+            const isBoardCard = Boolean(card.closest('#board-list')) || card.classList.contains('board-card');
+            const sectionId = isBoardCard ? 'board' : (card.closest('section')?.id || '');
+            const overrideRole = card.getAttribute('data-board-role') || '';
+            openProfileForMember(memberName, sectionId, overrideRole);
         });
 
         const qrMemberId = new URLSearchParams(window.location.search).get('member');
@@ -641,7 +671,8 @@ document.addEventListener('DOMContentLoaded', () => {
         'notices.html': 'theme-notices',
         'voting.html': 'theme-voting',
         'certifications.html': 'theme-certifications',
-        'admin.html': 'theme-admin'
+        'admin.html': 'theme-admin',
+        'board.html': 'theme-board'
     };
     if (pageThemeMap[currentPage]) {
         document.body.classList.add(pageThemeMap[currentPage]);
@@ -656,7 +687,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const vaultPills = document.querySelectorAll('#home-vault-filters .wing-pill[data-section]');
 
     if (homeDirSearch || vaultPills.length > 0) {
-        const dirSectionIds = ['committee', 'video-editing', 'graphic-design', 'audio-sound', 'vfx-motion', 'masterminds'];
+        const dirSectionIds = ['committee', 'video-editing', 'graphic-design', 'audio-sound', 'vfx-motion'];
         const dirSections = dirSectionIds
             .map(id => document.getElementById(id))
             .filter(Boolean);

@@ -564,6 +564,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const PAGE_SIZE = 20;
 
     const WING_EMAILS = {
+        "Board of Directors": "bod@fea.in",
         "Core Committee": "cc@fea.in",
         "Editorial Directorate": "ed@fea.in",
         "Graphic Designer": "gd@fea.in",
@@ -571,6 +572,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "VFX, CGI & Motion Directorate": "vx@fea.in"
     };
     const EMAIL_TO_WING = {
+        "bod@fea.in": "Board of Directors",
         "cc@fea.in": "Core Committee",
         "ed@fea.in": "Editorial Directorate",
         "gd@fea.in": "Graphic Designer",
@@ -579,10 +581,25 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const WING_OFFICIAL_ROSTER = {
+        "Board of Directors": [
+            { name: "Shivani Joshi", role: "Chairperson (Board of Directors)" },
+            { name: "Sarvesh Kushwaha", role: "Managing Director (Board of Directors)" },
+            { name: "Narendra Negi", role: "Founding Director & Board Member" },
+            { name: "Ronish", role: "Director of Operations (Board of Directors)" },
+            { name: "Sunita Dandriyal", role: "Board Director — VFX, CGI & Motion" },
+            { name: "Mallika Arora", role: "Board Director — Audio & Sound" },
+            { name: "Sneha Rana", role: "Board Director — Campaigns & Design Systems" },
+            { name: "Sumit", role: "Board Director — Governance & Secretariat" },
+            { name: "Hemchand Pandey", role: "Board Director — Regional Chapters" },
+            { name: "Priya Rawat", role: "Board Director — Legal & Rights Governance" },
+            { name: "Rohit Chauhan", role: "Board Director — Registry & Member Affairs" },
+            { name: "Vivek Singh", role: "Board Director — Events & Gala Operations" },
+            { name: "Neha Karki", role: "Board Director — Public Relations & Partnerships" }
+        ],
         "Core Committee": [
             { name: "Narendra Negi", role: "President" },
             { name: "Ronish", role: "Vice President" },
-            { name: "Sarvesh Kushwaha", role: "Secretary & Executive Director" },
+            { name: "Karanveer Rawat", role: "Secretary" },
             { name: "Hemchand Pandey", role: "Joint Secretary" },
             { name: "Sumit", role: "General Secretary" },
             { name: "Priya Rawat", role: "Chief Legal Advisor" },
@@ -591,7 +608,7 @@ document.addEventListener("DOMContentLoaded", () => {
             { name: "Neha Karki", role: "PR & Communications Head" }
         ],
         "Editorial Directorate": [
-            { name: "Sarvesh Kushwaha", role: "Executive Director & Secretary" },
+            { name: "Sarvesh Kushwaha", role: "Executive Director" },
             { name: "Raghavendra Negi", role: "Deputy Executive Director" },
             { name: "Deepak", role: "Post-Production Supervisor" },
             { name: "Tanmay Pant", role: "Chief Grading Architect" },
@@ -657,20 +674,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function getActiveWingRoster(wingOverride = null) {
         const wing = wingOverride || currentAdmin?.wing || "Core Committee";
-        if (wing === "Core Committee" && !wingOverride) {
-            // Core Committee sees Core Committee first, plus all wing leads
-            const cc = WING_OFFICIAL_ROSTER["Core Committee"] || [];
-            const extra = Object.entries(WING_OFFICIAL_ROSTER)
-                .filter(([w]) => w !== "Core Committee")
-                .flatMap(([, list]) => list);
-            const seen = new Set();
-            return [...cc, ...extra].filter(item => {
-                const key = `${item.name}__${item.role}`;
-                if (seen.has(key)) return false;
-                seen.add(key);
-                return true;
-            });
-        }
         return WING_OFFICIAL_ROSTER[wing] || [];
     }
 
@@ -802,7 +805,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function canManageNotice(notice) {
         if (!currentAdmin) return false;
-        if (currentAdmin.wing === "Core Committee") return true;
+        if (currentAdmin.wing === "Core Committee" || currentAdmin.wing === "Board of Directors") return true;
         return notice.adminType === currentAdmin.wing;
     }
 

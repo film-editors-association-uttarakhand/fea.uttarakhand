@@ -686,7 +686,7 @@
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
-            <li><a href="index.html#masterminds">Masterminds</a></li>
+            <li><a href="board.html">Board of Directors</a></li>
             <li><a href="notices.html" class="active">Notices</a></li>
             <li><a href="voting.html">Voting 2026</a></li>
             <li><a href="certifications.html">Certifications</a></li>
@@ -713,7 +713,7 @@
             <span>Active Directives</span>
         </div>
         <div class="archive-kpi">
-            <strong>5</strong>
+            <strong>6</strong>
             <span>Issuing Wings</span>
         </div>
     </div>
@@ -758,6 +758,7 @@
             <label>Issuing Wing</label>
             <div class="wing-pills" id="notices-filters">
                 <button class="wing-pill active" data-wing="all">All Notices (36)</button>
+                <button class="wing-pill" data-wing="Board of Directors">Board of Directors</button>
                 <button class="wing-pill" data-wing="Core Committee">Core Committee</button>
                 <button class="wing-pill" data-wing="Editorial Directorate">Editorial Directorate</button>
                 <button class="wing-pill" data-wing="Graphic Designer">Creative Directorate (GD)</button>
@@ -837,6 +838,7 @@
             <label class="admin-field-label">Admin Wing</label>
             <select id="admin-role-select" class="glass-input" required>
                 <option value="" disabled selected>Select Admin Category</option>
+                <option value="Board of Directors">0. Board of Directors (BOD)</option>
                 <option value="Core Committee">1. Core Committee Member</option>
                 <option value="Editorial Directorate">2. Editorial Directorate</option>
                 <option value="Graphic Designer">3. Creative Directorate (GD)</option>
@@ -845,7 +847,7 @@
             </select>
 
             <label class="admin-field-label">Admin Login ID</label>
-            <input type="text" id="admin-id-input" class="glass-input" placeholder="e.g. cc / ed / gd / sd / vx" required autocomplete="off">
+            <input type="text" id="admin-id-input" class="glass-input" placeholder="e.g. bod / cc / ed / gd / sd / vx" required autocomplete="off">
 
             <label class="admin-field-label">Passcode</label>
             <div class="password-input-wrap">
@@ -1031,7 +1033,7 @@
     <p>© 2021-2026 Film Editor's Association. All Rights Reserved.</p>
 </footer>
 
-<script src="script.js?v=38"></script>
-<script src="notices.js?v=17"></script>
+<script src="script.js?v=40"></script>
+<script src="notices.js?v=18"></script>
 </body>
 </html>
