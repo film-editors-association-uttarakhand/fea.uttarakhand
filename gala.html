@@ -479,6 +479,8 @@
                 <li><strong>FEA-CC####</strong> — Executive All-Access</li>
                 <li><strong>FEA-ED####</strong> — Editorial Directorate</li>
                 <li><strong>FEA-GD####</strong> — Creative Directorate</li>
+                <li><strong>FEA-SD####</strong> — Audio & Sound Directorate</li>
+                <li><strong>FEA-VX####</strong> — VFX, CGI & Motion</li>
             </ul>
         </div>
 
@@ -545,8 +547,8 @@
 <div id="site-modals"></div>
 <div id="site-footer"></div>
 
-<script src="components.js?v=10"></script>
-<script src="script.js?v=35"></script>
+<script src="components.js?v=11"></script>
+<script src="script.js?v=38"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const LOCAL_VERIFIED_KEY = "fea_2026_verified_members_local";
@@ -557,9 +559,6 @@ document.addEventListener("DOMContentLoaded", () => {
         { id: "FEA-CC9233", name: "Sarvesh Kushwaha", role: "Secretary & Executive Director", directorate: "Core Committee / Editorial" },
         { id: "FEA-CC9385", name: "Hemchand Pandey", role: "Joint Secretary", directorate: "Core Committee" },
         { id: "FEA-CC2681", name: "Sumit", role: "General Secretary", directorate: "Core Committee" },
-        { id: "FEA-CC4658", name: "Inder Singh", role: "Treasurer", directorate: "Core Committee" },
-        { id: "FEA-CC7891", name: "Pankaj Sharma", role: "CTO / IT Head", directorate: "Core Committee" },
-        { id: "FEA-CC9975", name: "Manish Tiwari", role: "Joint Treasurer", directorate: "Core Committee" },
         { id: "FEA-CC9042", name: "Priya Rawat", role: "Chief Legal Advisor", directorate: "Core Committee" },
         { id: "FEA-CC8226", name: "Rohit Chauhan", role: "Membership Director", directorate: "Core Committee" },
         { id: "FEA-CC4931", name: "Vivek Singh", role: "Event Logistics Head", directorate: "Core Committee" },
@@ -582,17 +581,12 @@ document.addEventListener("DOMContentLoaded", () => {
         { id: "FEA-ED7492", name: "Ritika Bisht", role: "Junior Colorist", directorate: "Editorial Directorate" },
         { id: "FEA-ED7166", name: "Sarthak", role: "Cinematics Supervisor", directorate: "Editorial Directorate" },
         { id: "FEA-ED9414", name: "Aryan", role: "GFX Supervisor", directorate: "Editorial Directorate" },
-        { id: "FEA-ED2250", name: "Mallika Arora", role: "SFX Supervisor", directorate: "Editorial Directorate" },
-        { id: "FEA-ED6577", name: "Sunita Dandriyal", role: "VFX Supervisor", directorate: "Editorial Directorate" },
-        { id: "FEA-ED6381", name: "Keshav Rawat", role: "Motion Tracking Specialist", directorate: "Editorial Directorate" },
         { id: "FEA-ED2469", name: "Nandini Nautiyal", role: "Supervising Editor", directorate: "Editorial Directorate" },
         { id: "FEA-ED9815", name: "Neha Sharma", role: "Assistant Editor", directorate: "Editorial Directorate" },
         { id: "FEA-GD5786", name: "Shivani Joshi", role: "Creative Director", directorate: "Creative Directorate" },
         { id: "FEA-GD3190", name: "Sneha Rana", role: "Deputy Creative Director", directorate: "Creative Directorate" },
-        { id: "FEA-GD5712", name: "Prashant", role: "Motion Graphic Designer", directorate: "Creative Directorate" },
         { id: "FEA-GD8494", name: "Sachin", role: "Production Artist", directorate: "Creative Directorate" },
         { id: "FEA-GD3308", name: "Devika Bora", role: "Post-Production Designer", directorate: "Creative Directorate" },
-        { id: "FEA-GD6062", name: "Arjun Bisht", role: "3D Motion Artist", directorate: "Creative Directorate" },
         { id: "FEA-GD1405", name: "Priyanshi Joshi", role: "Concept Artist", directorate: "Creative Directorate" },
         { id: "FEA-GD7043", name: "Udit Sharma", role: "Post-Concept Artist", directorate: "Creative Directorate" },
         { id: "FEA-GD6956", name: "Divyansh", role: "Visualizer", directorate: "Creative Directorate" },
@@ -605,7 +599,25 @@ document.addEventListener("DOMContentLoaded", () => {
         { id: "FEA-GD7970", name: "Amit Rajput", role: "Texture & LookDev Artist", directorate: "Creative Directorate" },
         { id: "FEA-GD4825", name: "Harshit Kandpal", role: "Shader Artist", directorate: "Creative Directorate" },
         { id: "FEA-GD6147", name: "Ananya Nautiyal", role: "Layout Designer", directorate: "Creative Directorate" },
-        { id: "FEA-GD8293", name: "Devendra Joshi", role: "Virtual Set Designer", directorate: "Creative Directorate" }
+        { id: "FEA-GD8293", name: "Devendra Joshi", role: "Virtual Set Designer", directorate: "Creative Directorate" },
+        { id: "FEA-SD2250", name: "Mallika Arora", role: "Director of Audio & Sound", directorate: "Audio & Sound Directorate", preVerified2027: true },
+        { id: "FEA-SD3418", name: "Raghavendra Joshi", role: "Lead Sound Designer", directorate: "Audio & Sound Directorate", preVerified2027: true },
+        { id: "FEA-SD4892", name: "Devansh Nautiyal", role: "Senior Foley Artist", directorate: "Audio & Sound Directorate", preVerified2027: true },
+        { id: "FEA-SD5174", name: "Shreya Semwal", role: "Dialogue & ADR Editor", directorate: "Audio & Sound Directorate", preVerified2027: true },
+        { id: "FEA-SD6309", name: "Manish Kandari", role: "Re-Recording & Surround Mixer", directorate: "Audio & Sound Directorate", preVerified2027: true },
+        { id: "FEA-SD7425", name: "Aarav Uniyal", role: "Background Score (BGM) Composer", directorate: "Audio & Sound Directorate", preVerified2027: true },
+        { id: "FEA-SD8156", name: "Kanika Bahuguna", role: "Audio Mastering Engineer", directorate: "Audio & Sound Directorate", preVerified2027: true },
+        { id: "FEA-SD8941", name: "Siddharth Gairola", role: "Spatial & Dolby Atmos Specialist", directorate: "Audio & Sound Directorate", preVerified2027: true },
+        { id: "FEA-SD9523", name: "Yashika Dobhal", role: "Sync & Location Sound Lead", directorate: "Audio & Sound Directorate", preVerified2027: true },
+        { id: "FEA-VX6577", name: "Sunita Dandriyal", role: "Director of VFX & CGI", directorate: "VFX, CGI & Motion Directorate", preVerified2027: true },
+        { id: "FEA-VX5712", name: "Prashant", role: "Lead Motion & Title Animator", directorate: "VFX, CGI & Motion Directorate", preVerified2027: true },
+        { id: "FEA-VX6062", name: "Arjun Bisht", role: "Lead 3D & CGI Generalist", directorate: "VFX, CGI & Motion Directorate", preVerified2027: true },
+        { id: "FEA-VX6381", name: "Keshav Rawat", role: "Camera Matchmove & Tracking Lead", directorate: "VFX, CGI & Motion Directorate", preVerified2027: true },
+        { id: "FEA-VX2847", name: "Vikrant Rawat", role: "Senior Nuke Compositor", directorate: "VFX, CGI & Motion Directorate", preVerified2027: true },
+        { id: "FEA-VX3915", name: "Tanya Bisht", role: "Rotoscoping & Clean-Up Lead", directorate: "VFX, CGI & Motion Directorate", preVerified2027: true },
+        { id: "FEA-VX4762", name: "Harshita Negi", role: "AI Visual Workflow Specialist", directorate: "VFX, CGI & Motion Directorate", preVerified2027: true },
+        { id: "FEA-VX7194", name: "Nitin Bhatt", role: "FX & Houdini Simulation Artist", directorate: "VFX, CGI & Motion Directorate", preVerified2027: true },
+        { id: "FEA-VX8630", name: "Saurav Joshi", role: "CG Lighting & LookDev Lead", directorate: "VFX, CGI & Motion Directorate", preVerified2027: true }
     ];
 
     const registry = (Array.isArray(window.FEA_MEMBER_REGISTRY) && window.FEA_MEMBER_REGISTRY.length > 0)
@@ -726,7 +738,11 @@ document.addEventListener("DOMContentLoaded", () => {
         return d.innerHTML;
     }
 
-    function checkVerified(memberId) {
+    function checkVerified(member) {
+        const memberId = typeof member === "string" ? member : member.id;
+        if (typeof member === "object" && (member.preVerified2027 || memberId.startsWith("FEA-SD") || memberId.startsWith("FEA-VX"))) {
+            return true;
+        }
         if (firebaseVerified[memberId] && firebaseVerified[memberId].verifiedFor2027 !== false) return true;
         try {
             const localMap = JSON.parse(localStorage.getItem(LOCAL_VERIFIED_KEY) || "{}");
@@ -1189,7 +1205,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const verified = checkVerified(member.id);
+        const verified = checkVerified(member);
         if (!verified) {
             if (!firebaseReady) {
                 output.innerHTML = `
