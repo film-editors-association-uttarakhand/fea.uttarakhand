@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin.html
-
-Sitemap: https://postfea-uk.github.io/fea.uttarakhand/sitemap.xml
