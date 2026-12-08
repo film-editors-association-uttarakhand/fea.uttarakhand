@@ -25,7 +25,6 @@
             <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
             <li><a href="index.html#masterminds">Masterminds</a></li>
             <li><a href="notices.html"${activeClass('notices.html')}>Notices</a></li>
-            <li><a href="awards.html"${activeClass('awards.html')}>Titles</a></li>
             <li><a href="voting.html"${activeClass('voting.html')}>Voting 2026</a></li>
             <li><a href="gala.html"${activeClass('gala.html')}>Gala Pass</a></li>
             <li><a href="certifications.html"${activeClass('certifications.html')}>Certifications</a></li>
