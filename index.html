@@ -335,13 +335,13 @@
         }
 
         body.theme-home-vault .section-header {
-            text-align: left !important;
+            text-align: center !important;
             margin-bottom: 22px !important;
             padding-top: 12px !important;
         }
 
         body.theme-home-vault .section-header .divider {
-            margin: 12px 0 0 !important;
+            margin: 12px auto 0 !important;
         }
 
         /* Horizontal White Ledger Strips for Notices, Roadmap & Vision */
@@ -445,11 +445,15 @@
             margin-top: 16px !important;
         }
 
-        /* Directorate Member Cards Grid (Right Vault) */
-        body.theme-home-vault .grid-container {
+        /* 3-Cards Per Row Grid Across All 5 Directorate Sections */
+        body.theme-home-vault #committee .grid-container,
+        body.theme-home-vault #video-editing .grid-container,
+        body.theme-home-vault #graphic-design .grid-container,
+        body.theme-home-vault #audio-sound .grid-container,
+        body.theme-home-vault #vfx-motion .grid-container {
             display: grid !important;
-            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)) !important;
-            gap: 16px !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 18px !important;
         }
 
         body.theme-home-vault .card:not(.spotlight-card) {
@@ -475,6 +479,20 @@
         body.theme-home-vault .card p {
             color: #0f172a !important;
             font-size: 1.18rem !important;
+        }
+
+        .wing-code-tag {
+            display: inline-block;
+            background: #fef9e7;
+            border: 1px solid #e6c667;
+            color: #78550a;
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
         }
 
         /* Masterminds Horizontal White Spotlight Strips */
@@ -509,6 +527,16 @@
             border-top-color: #e2e8f0 !important;
         }
 
+        @media (max-width: 1100px) {
+            body.theme-home-vault #committee .grid-container,
+            body.theme-home-vault #video-editing .grid-container,
+            body.theme-home-vault #graphic-design .grid-container,
+            body.theme-home-vault #audio-sound .grid-container,
+            body.theme-home-vault #vfx-motion .grid-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+
         @media (max-width: 980px) {
             .vault-workspace {
                 grid-template-columns: 1fr !important;
@@ -536,41 +564,14 @@
                 justify-self: start !important;
                 text-align: left !important;
             }
-            body.theme-home-vault .grid-container {
-                grid-template-columns: 1fr !important;
-            }
-        }
-        /* =========================================================
-           3-CARDS PER ROW GRID & CENTER-ALIGNED SECTION HEADINGS
-           ========================================================= */
-        body.theme-home-vault .section-header {
-            text-align: center !important;
-        }
-
-        body.theme-home-vault .section-header .divider {
-            margin: 12px auto 0 !important;
-        }
-
-        body.theme-home-vault #committee .grid-container,
-        body.theme-home-vault #video-editing .grid-container,
-        body.theme-home-vault #graphic-design .grid-container {
-            display: grid !important;
-            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-            gap: 18px !important;
-        }
-
-        @media (max-width: 1100px) {
-            body.theme-home-vault #committee .grid-container,
-            body.theme-home-vault #video-editing .grid-container,
-            body.theme-home-vault #graphic-design .grid-container {
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            }
         }
 
         @media (max-width: 680px) {
             body.theme-home-vault #committee .grid-container,
             body.theme-home-vault #video-editing .grid-container,
-            body.theme-home-vault #graphic-design .grid-container {
+            body.theme-home-vault #graphic-design .grid-container,
+            body.theme-home-vault #audio-sound .grid-container,
+            body.theme-home-vault #vfx-motion .grid-container {
                 grid-template-columns: 1fr !important;
             }
         }
@@ -596,7 +597,7 @@
         <div>
             <div class="archive-kicker">✦ Official Portal • Film Editor's Association, Uttarakhand</div>
             <h2>FEA <span>Directory Vault</span></h2>
-            <p class="home-archive-sub">Explore live circulars, upcoming milestones, guild vision, and verified member dossiers across the Core Committee, Editorial Directorate, Creative Directorate, and The Masterminds.</p>
+            <p class="home-archive-sub">Explore live circulars, upcoming milestones, guild vision, and verified member dossiers across the Core Committee, Editorial, Creative, Audio & Sound, VFX & Motion Directorates, and The Masterminds.</p>
         </div>
         <div class="archive-kpi-strip">
             <div class="archive-kpi">
@@ -618,9 +619,9 @@
     <div class="apex-ribbon-wrap">
         <div class="apex-ribbon">
             <div>
-                <span class="apex-ribbon-tag">Official Gala & Registry • 10 DEC 2026</span>
-                <h3>Voting 2026 Sealed — 5th Annual Creative Awards Gala in Dehradun</h3>
-                <p>Annual Registry Verification is live. Issue your personalized VIP Gate Pass (JPG) and Formal Invitation Letter (PDF) on the Gala Portal.</p>
+                <span class="apex-ribbon-tag">Official Gala & 2027 Directorate Expansion • DEC 2026</span>
+                <h3>4 Technical Directorates Active — 5th Annual Creative Awards Gala in Dehradun</h3>
+                <p>Audio & Sound (FEA-SD) and VFX, CGI & Motion (FEA-VX) Directorates are now live and pre-verified through 2027. Issue your Gala VIP Pass on the Gala Portal.</p>
             </div>
             <a href="gala.html" class="apex-ribbon-btn">🎟️ Gala VIP Pass ↗</a>
         </div>
@@ -641,10 +642,12 @@
             <div class="vault-field-group">
                 <label>Vault Sections</label>
                 <div class="wing-pills" id="home-vault-filters">
-                    <button type="button" class="wing-pill active" data-section="all">All Sections</button>
-                    <button type="button" class="wing-pill" data-section="committee">Core Committee</button>
-                    <button type="button" class="wing-pill" data-section="video-editing">Editorial Directorate</button>
-                    <button type="button" class="wing-pill" data-section="graphic-design">Creative Directorate</button>
+                    <button type="button" class="wing-pill active" data-section="all">All Sections (All Wings)</button>
+                    <button type="button" class="wing-pill" data-section="committee">Core Committee (FEA-CC)</button>
+                    <button type="button" class="wing-pill" data-section="video-editing">Editorial Directorate (FEA-ED)</button>
+                    <button type="button" class="wing-pill" data-section="graphic-design">Creative Directorate (FEA-GD)</button>
+                    <button type="button" class="wing-pill" data-section="audio-sound">Audio & Sound (FEA-SD)</button>
+                    <button type="button" class="wing-pill" data-section="vfx-motion">VFX, CGI & Motion (FEA-VX)</button>
                     <button type="button" class="wing-pill" data-section="masterminds">The Masterminds</button>
                 </div>
             </div>
@@ -659,8 +662,8 @@
             </div>
 
             <div class="vault-note-box">
-                <strong>Member Dossiers</strong>
-                Click any member or Mastermind strip on the right to view their full profile, expertise, milestones, and FEA ID.
+                <strong>Member Dossiers & Titles</strong>
+                Click any member or Mastermind strip on the right to view their full profile, conferred association titles, expertise, and pre-verified 2027 FEA ID.
             </div>
         </aside>
 
@@ -679,11 +682,22 @@
                     <div class="notice-card">
                         <div class="notice-meta">
                             <span class="notice-badge live">Circular</span>
+                            <span class="notice-date">08 DEC 2026</span>
+                        </div>
+                        <div>
+                            <h3>Induction of Audio & Sound (FEA-SD) and VFX, CGI & Motion (FEA-VX) Directorates</h3>
+                            <p>Secretariat order establishing two dedicated technical wings with 20 specialized posts, pre-verified through 31 Dec 2027.</p>
+                        </div>
+                        <a href="notices.html" class="notice-link">Read Circular ↗</a>
+                    </div>
+                    <div class="notice-card">
+                        <div class="notice-meta">
+                            <span class="notice-badge live">Circular</span>
                             <span class="notice-date">04 DEC 2026</span>
                         </div>
                         <div>
                             <h3>Official 2027 Directorate Expansion & New Technical Designations</h3>
-                            <p>Office of the Vice President circular inducting 8 new specialized designations across the Editorial and Creative Directorates.</p>
+                            <p>Office of the Vice President circular inducting specialized designations across the Editorial and Creative Directorates.</p>
                         </div>
                         <a href="notices.html" class="notice-link">Read Circular ↗</a>
                     </div>
@@ -697,17 +711,6 @@
                             <p>Core Committee governance resolution suspending the CTO, Treasurer, and Joint Treasurer designations for all future administrative cycles.</p>
                         </div>
                         <a href="notices.html" class="notice-link">Read Circular ↗</a>
-                    </div>
-                    <div class="notice-card">
-                        <div class="notice-meta">
-                            <span class="notice-badge live">Active</span>
-                            <span class="notice-date">28 NOV 2026</span>
-                        </div>
-                        <div>
-                            <h3>Live Now: Member Recognition Directory & 2022–2026 Association Titles</h3>
-                            <p>Explore honored Core Committee, Editorial Directorate, and Creative Directorate profiles across 45+ official awards.</p>
-                        </div>
-                        <a href="awards.html" class="notice-link">Explore Titles ↗</a>
                     </div>
                 </div>
                 <div class="home-notices-footer">
@@ -735,7 +738,7 @@
                         <span class="roadmap-date">11 DEC 2026</span>
                         <div>
                             <h3>Post-Gala Technical Clinic</h3>
-                            <p>Hands-on Dehradun post-production summit covering HDR DI grading, node-based VFX compositing, and 2027 studio workflows.</p>
+                            <p>Hands-on Dehradun post-production summit covering HDR DI grading, Dolby Atmos mixing, node-based VFX compositing, and 2027 workflows.</p>
                         </div>
                         <span class="roadmap-cta">Event Notice ↗</span>
                     </a>
@@ -743,17 +746,9 @@
                         <span class="roadmap-date">23 DEC 2026</span>
                         <div>
                             <h3>Winter Showreel & Industry Mixer</h3>
-                            <p>Year-end regional filmmakers, editors, and creative directors networking showcase celebrating Uttarakhand's 15,000+ creator network.</p>
+                            <p>Year-end regional filmmakers, editors, sound engineers, VFX leads, and creative directors networking showcase celebrating Uttarakhand's 15,000+ creator network.</p>
                         </div>
                         <span class="roadmap-cta">Check Details ↗</span>
-                    </a>
-                    <a href="awards.html" class="roadmap-card urgent" style="text-decoration:none;">
-                        <span class="roadmap-date">05 JAN 2027</span>
-                        <div>
-                            <h3>2027 Directorates Panel Reveal</h3>
-                            <p>Official secretariat announcement inducting the 2027 Editorial & Creative Directorate leadership panel and specialized leads.</p>
-                        </div>
-                        <span class="roadmap-cta">Directorates ↗</span>
                     </a>
                 </div>
             </section>
@@ -786,8 +781,9 @@
             <!-- CORE COMMITTEE -->
             <section id="committee">
                 <div class="section-header">
+                    <span class="wing-code-tag">APEX GOVERNANCE • FEA-CC</span>
                     <h2>Core Committee</h2>
-                    <p style="color: var(--text-muted); margin-top: 4px;">Architects of the association — click any card to view their full profile.</p>
+                    <p style="color: var(--text-muted); margin-top: 4px;">Architects of the association — click any card to view their full dossier & conferred titles.</p>
                     <div class="divider"></div>
                 </div>
                 <div class="grid-container">
@@ -806,8 +802,9 @@
             <!-- EDITORIAL DIRECTORATE -->
             <section id="video-editing">
                 <div class="section-header">
+                    <span class="wing-code-tag">WING CODE: FEA-ED</span>
                     <h2>The Editorial Directorate / Video Editing Team</h2>
-                    <p style="color: var(--text-muted); margin-top: 4px;">Where the final story is sculpted across editing, DI grading, VFX, and sound.</p>
+                    <p style="color: var(--text-muted); margin-top: 4px;">Where the final story is sculpted across narrative editing, DI color grading, and finishing.</p>
                     <div class="divider"></div>
                 </div>
                 <div class="grid-container">
@@ -827,21 +824,19 @@
                     <div class="card profile-trigger" data-member="Prerna"><h3>Colorist / DI</h3><p>Prerna</p></div>
                     <div class="card profile-trigger" data-member="Sarthak"><h3>Cinematics Supervisor</h3><p>Sarthak</p></div>
                     <div class="card profile-trigger" data-member="Aryan"><h3>GFX Supervisor</h3><p>Aryan</p></div>
-                    <div class="card profile-trigger" data-member="Mallika Arora"><h3>SFX Supervisor</h3><p>Mallika Arora</p></div>
-                    <div class="card profile-trigger" data-member="Sunita Dandriyal"><h3>VFX Supervisor</h3><p>Sunita Dandriyal</p></div>
                     <div class="card profile-trigger" data-member="Nandini Nautiyal"><h3>Supervising Editor</h3><p>Nandini Nautiyal</p></div>
                     <div class="card profile-trigger" data-member="Neha Sharma"><h3>Assistant Editor</h3><p>Neha Sharma</p></div>
                     <div class="card profile-trigger" data-member="Tanmay Pant"><h3>Chief Grading Architect</h3><p>Tanmay Pant</p></div>
                     <div class="card profile-trigger" data-member="Ritika Bisht"><h3>Junior Colorist</h3><p>Ritika Bisht</p></div>
-                    <div class="card profile-trigger" data-member="Keshav Rawat"><h3>Motion Tracking Specialist</h3><p>Keshav Rawat</p></div>
                 </div>
             </section>
 
             <!-- CREATIVE DIRECTORATE -->
             <section id="graphic-design">
                 <div class="section-header">
+                    <span class="wing-code-tag">WING CODE: FEA-GD</span>
                     <h2>The Creative Directorate / Graphic Designing Team</h2>
-                    <p style="color: var(--text-muted); margin-top: 4px;">Crafting the visual identity, key art, 3D motion, and screen design of cinema.</p>
+                    <p style="color: var(--text-muted); margin-top: 4px;">Crafting the visual identity, key art, typography, and screen design of cinema.</p>
                     <div class="divider"></div>
                 </div>
                 <div class="grid-container">
@@ -850,10 +845,8 @@
                     <div class="card profile-trigger" data-member="Harshit Kandpal"><h3>Shader Artist</h3><p>Harshit Kandpal</p></div>
                     <div class="card profile-trigger" data-member="Ananya Nautiyal"><h3>Layout Designer</h3><p>Ananya Nautiyal</p></div>
                     <div class="card profile-trigger" data-member="Devendra Joshi"><h3>Virtual Set Designer</h3><p>Devendra Joshi</p></div>
-                    <div class="card profile-trigger" data-member="Prashant"><h3>Motion Graphic Designer</h3><p>Prashant</p></div>
                     <div class="card profile-trigger" data-member="Sachin"><h3>Production Artist</h3><p>Sachin</p></div>
                     <div class="card profile-trigger" data-member="Devika Bora"><h3>Post-Production Designer</h3><p>Devika Bora</p></div>
-                    <div class="card profile-trigger" data-member="Arjun Bisht"><h3>3D Motion Artist</h3><p>Arjun Bisht</p></div>
                     <div class="card profile-trigger" data-member="Priyanshi Joshi"><h3>Concept Artist</h3><p>Priyanshi Joshi</p></div>
                     <div class="card profile-trigger" data-member="Udit Sharma"><h3>Post-Concept Artist</h3><p>Udit Sharma</p></div>
                     <div class="card profile-trigger" data-member="Divyansh"><h3>Visualizer</h3><p>Divyansh</p></div>
@@ -867,11 +860,53 @@
                 </div>
             </section>
 
+            <!-- AUDIO & SOUND DIRECTORATE (FEA-SD) -->
+            <section id="audio-sound">
+                <div class="section-header">
+                    <span class="wing-code-tag">WING CODE: FEA-SD • VERIFIED UPTO 2027</span>
+                    <h2>Audio & Sound Directorate</h2>
+                    <p style="color: var(--text-muted); margin-top: 4px;">Dedicated technical wing for sound designers, foley artists, dialogue editors, mixing/mastering engineers, and BGM composers.</p>
+                    <div class="divider"></div>
+                </div>
+                <div class="grid-container">
+                    <div class="card profile-trigger" data-member="Mallika Arora"><h3>Director of Audio & Sound</h3><p>Mallika Arora</p></div>
+                    <div class="card profile-trigger" data-member="Raghavendra Joshi"><h3>Lead Sound Designer</h3><p>Raghavendra Joshi</p></div>
+                    <div class="card profile-trigger" data-member="Devansh Nautiyal"><h3>Senior Foley Artist</h3><p>Devansh Nautiyal</p></div>
+                    <div class="card profile-trigger" data-member="Shreya Semwal"><h3>Dialogue & ADR Editor</h3><p>Shreya Semwal</p></div>
+                    <div class="card profile-trigger" data-member="Manish Kandari"><h3>Re-Recording & Surround Mixer</h3><p>Manish Kandari</p></div>
+                    <div class="card profile-trigger" data-member="Aarav Uniyal"><h3>Background Score (BGM) Composer</h3><p>Aarav Uniyal</p></div>
+                    <div class="card profile-trigger" data-member="Kanika Bahuguna"><h3>Audio Mastering Engineer</h3><p>Kanika Bahuguna</p></div>
+                    <div class="card profile-trigger" data-member="Siddharth Gairola"><h3>Spatial & Dolby Atmos Specialist</h3><p>Siddharth Gairola</p></div>
+                    <div class="card profile-trigger" data-member="Yashika Dobhal"><h3>Sync & Location Sound Lead</h3><p>Yashika Dobhal</p></div>
+                </div>
+            </section>
+
+            <!-- VFX, CGI & MOTION DIRECTORATE (FEA-VX) -->
+            <section id="vfx-motion">
+                <div class="section-header">
+                    <span class="wing-code-tag">WING CODE: FEA-VX • VERIFIED UPTO 2027</span>
+                    <h2>VFX, CGI & Motion Directorate</h2>
+                    <p style="color: var(--text-muted); margin-top: 4px;">Specialized division for VFX supervisors, compositors, 3D/CGI artists, rotoscoping specialists, title animators, and AI visual workflow artists.</p>
+                    <div class="divider"></div>
+                </div>
+                <div class="grid-container">
+                    <div class="card profile-trigger" data-member="Sunita Dandriyal"><h3>Director of VFX & CGI</h3><p>Sunita Dandriyal</p></div>
+                    <div class="card profile-trigger" data-member="Prashant"><h3>Lead Motion & Title Animator</h3><p>Prashant</p></div>
+                    <div class="card profile-trigger" data-member="Arjun Bisht"><h3>Lead 3D & CGI Generalist</h3><p>Arjun Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Keshav Rawat"><h3>Camera Matchmove & Tracking Lead</h3><p>Keshav Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Vikrant Rawat"><h3>Senior Nuke Compositor</h3><p>Vikrant Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Tanya Bisht"><h3>Rotoscoping & Clean-Up Lead</h3><p>Tanya Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Harshita Negi"><h3>AI Visual Workflow Specialist</h3><p>Harshita Negi</p></div>
+                    <div class="card profile-trigger" data-member="Nitin Bhatt"><h3>FX & Houdini Simulation Artist</h3><p>Nitin Bhatt</p></div>
+                    <div class="card profile-trigger" data-member="Saurav Joshi"><h3>CG Lighting & LookDev Lead</h3><p>Saurav Joshi</p></div>
+                </div>
+            </section>
+
             <!-- THE MASTERMINDS -->
             <section id="masterminds">
                 <div class="section-header">
                     <h2 style="color: var(--accent-gold);">The Masterminds</h2>
-                    <p style="color: var(--text-muted); margin-top: 6px;">The Architects of FEA Uttarakhand — Click any card for Key Contributions & Full Profile.</p>
+                    <p style="color: var(--text-muted); margin-top: 6px;">The Architects of FEA Uttarakhand — Click any card for Key Contributions, Conferred Titles & Full Dossier.</p>
                     <div class="divider"></div>
                 </div>
 
@@ -884,7 +919,7 @@
                             <div class="mm-desc">
                                 The visionary narrative architect setting global standards for regional cinema. He seamlessly blends complex VFX with deeply emotional storytelling. His mastery over the timeline elevates every cut into a cinematic masterpiece.
                             </div>
-                            <div class="mm-click-hint">View Key Contributions & Full Dossier ↗</div>
+                            <div class="mm-click-hint">View Key Contributions, Titles & Full Dossier ↗</div>
                         </div>
                     </div>
 
@@ -896,7 +931,31 @@
                             <div class="mm-desc">
                                 The creative genius defining the modern visual identity of our industry. She translates raw concepts into breathtaking, high-end cinematic branding. Her eye for typography and color psychology is completely unmatched.
                             </div>
-                            <div class="mm-click-hint">View Key Contributions & Full Dossier ↗</div>
+                            <div class="mm-click-hint">View Key Contributions, Titles & Full Dossier ↗</div>
+                        </div>
+                    </div>
+
+                    <div class="card spotlight-card compact-mm-card profile-trigger" data-member="Sunita Dandriyal">
+                        <div>
+                            <span class="mm-tag">VFX & CGI Pillar • FEA-VX</span>
+                            <h3>Director of VFX & CGI</h3>
+                            <p>Sunita Dandriyal</p>
+                            <div class="mm-desc">
+                                Leading Uttarakhand's VFX, CGI & Motion Directorate, bridging node-based compositing, 3D environments, and AI visual pipelines for regional and national productions.
+                            </div>
+                            <div class="mm-click-hint">View Key Contributions, Titles & Full Dossier ↗</div>
+                        </div>
+                    </div>
+
+                    <div class="card spotlight-card compact-mm-card profile-trigger" data-member="Mallika Arora">
+                        <div>
+                            <span class="mm-tag">Sonic Architect • FEA-SD</span>
+                            <h3>Director of Audio & Sound</h3>
+                            <p>Mallika Arora</p>
+                            <div class="mm-desc">
+                                Spearheading FEA's Audio & Sound Directorate, uniting dialogue editors, foley artists, BGM composers, and surround mixing engineers across Uttarakhand.
+                            </div>
+                            <div class="mm-click-hint">View Key Contributions, Titles & Full Dossier ↗</div>
                         </div>
                     </div>
 
@@ -908,7 +967,7 @@
                             <div class="mm-desc">
                                 The founding pillar who united a fragmented industry into a powerful collective. He established the core foundation that protects and elevates every local artist.
                             </div>
-                            <div class="mm-click-hint">View Key Contributions & Full Dossier ↗</div>
+                            <div class="mm-click-hint">View Key Contributions, Titles & Full Dossier ↗</div>
                         </div>
                     </div>
 
@@ -920,7 +979,7 @@
                             <div class="mm-desc">
                                 The strategic powerhouse securing fair contracts and standardizing workflows across Uttarakhand.
                             </div>
-                            <div class="mm-click-hint">View Key Contributions & Full Dossier ↗</div>
+                            <div class="mm-click-hint">View Key Contributions, Titles & Full Dossier ↗</div>
                         </div>
                     </div>
 
@@ -932,7 +991,7 @@
                             <div class="mm-desc">
                                 The strategic visual architect co-leading theatrical campaigns and design systems across Uttarakhand. She transforms complex script themes into cohesive poster series and festival lookbooks.
                             </div>
-                            <div class="mm-click-hint">View Key Contributions & Full Dossier ↗</div>
+                            <div class="mm-click-hint">View Key Contributions, Titles & Full Dossier ↗</div>
                         </div>
                     </div>
 
@@ -944,7 +1003,7 @@
                             <div class="mm-desc">
                                 The administrative backbone ensuring seamless coordination between Core Committee resolutions and every creative division. His precision keeps guild governance transparent, disciplined, and accountable.
                             </div>
-                            <div class="mm-click-hint">View Key Contributions & Full Dossier ↗</div>
+                            <div class="mm-click-hint">View Key Contributions, Titles & Full Dossier ↗</div>
                         </div>
                     </div>
 
@@ -956,7 +1015,7 @@
                             <div class="mm-desc">
                                 The grassroots connector bridging regional Kumaon studios with FEA's central post-production ecosystem. He champions emerging editors and ensures every district's voice is represented.
                             </div>
-                            <div class="mm-click-hint">View Key Contributions & Full Dossier ↗</div>
+                            <div class="mm-click-hint">View Key Contributions, Titles & Full Dossier ↗</div>
                         </div>
                     </div>
 
@@ -968,7 +1027,7 @@
                             <div class="mm-desc">
                                 The legal guardian defending the intellectual property, credit rights, and contractual security of every FEA creator. She transformed informal freelance work into legally protected professional engagements.
                             </div>
-                            <div class="mm-click-hint">View Key Contributions & Full Dossier ↗</div>
+                            <div class="mm-click-hint">View Key Contributions, Titles & Full Dossier ↗</div>
                         </div>
                     </div>
 
@@ -980,7 +1039,7 @@
                             <div class="mm-desc">
                                 The custodian of FEA's official member registry, ensuring every credentialed artist across Uttarakhand is verified and authenticated. His verification framework gives production houses instant trust in FEA talent.
                             </div>
-                            <div class="mm-click-hint">View Key Contributions & Full Dossier ↗</div>
+                            <div class="mm-click-hint">View Key Contributions, Titles & Full Dossier ↗</div>
                         </div>
                     </div>
 
@@ -992,7 +1051,7 @@
                             <div class="mm-desc">
                                 The live-production mastermind turning FEA's annual galas, screening nights, and editing clinics into landmark industry events. Every stage, screening rig, and workshop runs seamlessly under his command.
                             </div>
-                            <div class="mm-click-hint">View Key Contributions & Full Dossier ↗</div>
+                            <div class="mm-click-hint">View Key Contributions, Titles & Full Dossier ↗</div>
                         </div>
                     </div>
 
@@ -1004,7 +1063,7 @@
                             <div class="mm-desc">
                                 The strategic voice positioning Uttarakhand's post-production talent on regional and national cinema stages. She builds lasting alliances with production banners, press houses, and cultural institutions.
                             </div>
-                            <div class="mm-click-hint">View Key Contributions & Full Dossier ↗</div>
+                            <div class="mm-click-hint">View Key Contributions, Titles & Full Dossier ↗</div>
                         </div>
                     </div>
                 </div>
@@ -1012,13 +1071,16 @@
         </main>
     </div>
 
-    <!-- Profile Modal (Spotlight 2-Column Design) -->
+    <!-- Profile Modal (Spotlight 2-Column Design with Titles & Verified Status) -->
     <div id="profile-modal" class="modal-overlay">
         <div class="modal-content" style="max-width: 950px; padding: 40px; text-align: left;">
             <span class="close-btn" id="close-profile-modal" style="top: 15px; right: 25px;">×</span>
             <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
                 <div style="flex: 1 1 350px;">
-                    <div style="margin-bottom: 10px;"><span id="profile-modal-id" class="member-id-pill">FEA-ID</span></div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px;">
+                        <span id="profile-modal-id" class="member-id-pill">FEA-ID</span>
+                        <span id="profile-modal-verified-badge" style="display: inline-block; background: rgba(22, 163, 74, 0.16); border: 1px solid rgba(74, 222, 128, 0.45); color: #4ade80; padding: 4px 10px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;">✓ Verified Upto 2027</span>
+                    </div>
                     <h2 id="profile-modal-role" style="color: var(--accent-gold); font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 5px; font-family: 'Inter', sans-serif;">Role</h2>
                     <h3 id="profile-modal-name" style="font-size: 2.5rem; color: #fff; margin-bottom: 20px; line-height: 1.1;">Name</h3>
                     <p id="profile-modal-bio" class="main-desc" style="margin-top: 0; font-size: 0.95rem; color: var(--text-muted); line-height: 1.7;">Bio will appear here...</p>
@@ -1033,8 +1095,8 @@
                         <div id="profile-modal-contributions" style="display: flex; flex-direction: column; gap: 8px;"></div>
                     </div>
                     <div>
-                        <h4 style="font-size: 0.8rem; color: #fff; margin-bottom: 12px; letter-spacing: 1.5px;">CAREER MILESTONES</h4>
-                        <div id="profile-modal-awards" style="display: flex; flex-direction: column; gap: 10px;"></div>
+                        <h4 style="font-size: 0.8rem; color: #fff; margin-bottom: 12px; letter-spacing: 1.5px;">CONFERRED TITLES & HONORS</h4>
+                        <div id="profile-modal-awards" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
                     </div>
                     <div style="display: flex; gap: 40px; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px;">
                         <div>
@@ -1054,8 +1116,8 @@
     <div id="site-modals"></div>
     <div id="site-footer"></div>
 
-    <script src="components.js?v=10"></script>
-    <script src="script.js?v=35"></script>
+    <script src="components.js?v=11"></script>
+    <script src="script.js?v=38"></script>
     <script>
     document.addEventListener("DOMContentLoaded", async () => {
         const MASTERMIND_CONTRIBUTIONS = {
@@ -1066,6 +1128,14 @@
             "Shivani Joshi": [
                 "Visual Identity & Key Art: Designed FEA's official visual architecture, theatrical poster standards, and showcase branding.",
                 "Design Quality Standards: Established 300-DPI pre-press and creative design benchmarks across the Creative Directorate."
+            ],
+            "Sunita Dandriyal": [
+                "VFX & CGI Wing Architecture: Established standardized Nuke compositing, 3D matchmove, and AI visual workflow protocols across Uttarakhand.",
+                "Regional VFX Mentorship: Trained emerging compositors and rotoscoping artists for theatrical and OTT deliverables."
+            ],
+            "Mallika Arora": [
+                "Audio & Sound Directorate Launch: Unified regional foley artists, dialogue editors, BGM composers, and surround mixing engineers under FEA-SD.",
+                "Broadcast Loudness Standards: Instituted LUFS and theatrical surround mastering benchmarks for Uttarakhand films."
             ],
             "Narendra Negi": [
                 "Foundational Establishment (2021): Founded FEA Uttarakhand to unite post-production professionals across Garhwal and Kumaon.",
@@ -1102,6 +1172,206 @@
             "Neha Karki": [
                 "Production House Partnerships: Forged media and talent collaborations with regional and national film banners.",
                 "Public & Press Outreach: Amplified FEA's initiatives, awards, and member achievements across media channels."
+            ],
+            "Raghavendra Negi": [
+                "Studio Pipeline Coordination: Standardized multi-editor timeline handoffs and deputy editorial governance across Dehradun and Kumaon post-houses.",
+                "Editorial Quality Audits: Mentored emerging offline editors to meet feature and commercial delivery benchmarks."
+            ],
+            "Tanmay Pant": [
+                "ACEScct & HDR Pipeline Architecture: Designed end-to-end wide-gamut color workflows for regional features and OTT originals.",
+                "Custom Show LUT Engineering: Built camera-matched LUT libraries across ARRI, RED, and Sony RAW sensors."
+            ],
+            "Ritika Bisht": [
+                "Multi-Camera Shot Matching: Standardized primary exposure balancing and skin-tone isolation across commercial timelines.",
+                "Rec.709 Finishing Support: Assisted senior DI colorists in maintaining consistent tonal continuity across episodes."
+            ],
+            "Deepak": [
+                "Post-Production Workflow Design: Streamlined data ingestion, edit-bay storage, and cross-department handoffs in Dehradun studios.",
+                "Technical Troubleshooting: Resolved complex codec, frame-rate, and conform bottlenecks across high-pressure release slates."
+            ],
+            "Payal Rawat": [
+                "Post-Production Scheduling & Budgeting: Built milestone delivery calendars and anti-burnout shift protocols for regional productions.",
+                "Client & Studio Coordination: Managed deliverable sign-offs between directors, editors, and finishing teams."
+            ],
+            "Varun": [
+                "Timeline Versioning Control: Instituted strict cut-tracking and reel-naming discipline across multi-editor projects.",
+                "Client Review Logs: Organized timecoded director feedback passes for rapid editorial turnarounds."
+            ],
+            "Pranit Bisht": [
+                "Plugin & LUT Resource Curation: Benchmarked and distributed verified editing plugins, presets, and AI workflow guides to FEA members.",
+                "Edit-Bay Technical Support: Assisted regional editors with workstation optimization and software troubleshooting."
+            ],
+            "Prerna": [
+                "Theatrical DI Color Grading: Crafted signature visual looks and emotional tonal grades using advanced DaVinci Resolve node trees.",
+                "HDR & SDR Mastering: Delivered calibrated theatrical and streaming color grades for Uttarakhand films and music videos."
+            ],
+            "Sarthak": [
+                "Cinematic Framing & Visual Flow: Guided shot composition and visual continuity from camera capture through final cut.",
+                "Director-Editor Alignment: Bridged cinematography intent with editorial pacing on narrative features."
+            ],
+            "Aryan": [
+                "Dynamic Motion Graphics & Title Packages: Designed broadcast lower-thirds, kinetic typography, and opening title sequences.",
+                "GFX Template Standardization: Built reusable After Effects motion kits for regional commercial and film teams."
+            ],
+            "Nandini Nautiyal": [
+                "Feature-Length Narrative Supervision: Oversaw macro-level story arcs, continuity, and pacing across long-form cinema.",
+                "Editorial Mentorship: Guided associate and assistant editors on dramatic scene structuring."
+            ],
+            "Niharika": [
+                "High-Paced Commercial & Narrative Assembly: Shaped rhythmic offline assemblies for regional ads, music videos, and features.",
+                "Junior Editor Onboarding: Supported new FEA editors in mastering modern assembly workflows."
+            ],
+            "Neha Sharma": [
+                "Media Ingestion & Proxy Pipelines: Managed camera card checksums, metadata tagging, and multi-cam audio syncing.",
+                "Assembly Cut Preparation: Built organized stringouts and first-assembly timelines for senior editors."
+            ],
+            "Harshit Kandpal": [
+                "Procedural PBR Shader Libraries: Created physically accurate weathered surface materials and node shaders in Blender and Octane.",
+                "3D LookDev Standardization: Elevated tactile realism across 3D title sequences and virtual assets."
+            ],
+            "Ananya Nautiyal": [
+                "Editorial Grids & Festival Lookbooks: Designed structured Swiss-grid pitch decks, billing blocks, and production treatments.",
+                "Typographic Hierarchy Systems: Standardized multi-page visual presentation layouts across the Creative Directorate."
+            ],
+            "Devendra Joshi": [
+                "Unreal Engine 5 Virtual Sets: Built real-time Himalayan exterior and interior stages for LED volume virtual production.",
+                "3D Pre-Visualization Environments: Enabled directors to block camera angles prior to physical location shoots."
+            ],
+            "Sachin": [
+                "CMYK Pre-Press & Outdoor Print Standards: Calibrated 300-DPI theatrical one-sheets, billboards, and festival print collateral.",
+                "Vector Output Optimization: Ensured zero-defect print production across large-format film campaigns."
+            ],
+            "Devika Bora": [
+                "FEA Design Asset Vault Curation: Organized shared texture packs, overlays, and design templates for Creative Directorate artists.",
+                "Final Artwork Polish: Led finishing retouches and visual quality checks on key theatrical campaigns."
+            ],
+            "Priyanshi Joshi": [
+                "Script-to-Screen Concept Art: Translated early screenplays into evocative character designs and atmospheric lighting studies.",
+                "Visual Moodboard Direction: Established cohesive color and costume palettes during pre-production."
+            ],
+            "Udit Sharma": [
+                "Himalayan World-Building & Environment Art: Designed expansive digital landscapes and architectural concepts for regional cinema.",
+                "Matte Concept Blueprints: Collaborated with VFX teams to establish consistent environmental scale."
+            ],
+            "Divyansh": [
+                "3D Pre-Visualization Animatics: Created camera-blocked animatics helping directors test scene pacing before shoot days.",
+                "Action Sequence Mockups: Built rapid 3D spatial layouts for complex stunt and VFX setups."
+            ],
+            "Sanyam": [
+                "Digital Campaign & Social Identity Systems: Crafted cohesive poster rollouts and typographic social kits for film releases.",
+                "Custom Display Typography: Developed high-impact promotional lettering treatments for regional music and cinema."
+            ],
+            "Shailendra Singh": [
+                "High-Precision Retouching & Masking: Executed complex subject extractions, skin retouching, and clean plate prep for key art.",
+                "Vector Cleanup & Asset Prep: Standardized layered PSD and vector deliverables for multi-format campaign resizing."
+            ],
+            "Ankit Khanduri": [
+                "Theatrical Offline Narrative Assembly: Sculpted emotionally resonant feature cuts and dramatic scene transitions.",
+                "Story Structure & Pacing Clinics: Led editorial workshops on narrative rhythm and tension building."
+            ],
+            "Anurag Shukla": [
+                "High-Retention Theatrical Trailers & Teasers: Crafted three-act promotional trailers and dual-format 16:9 / 9:16 teaser cuts.",
+                "Promotional Pacing Benchmarks: Set structural trailer guidelines for Uttarakhand film releases."
+            ],
+            "Meenakshi Bhatt": [
+                "Himalayan Documentary & Archival Restoration: Digitized, stabilized, and structured long-form non-fiction heritage films.",
+                "Cultural Preservation Indexing: Cataloged regional archival reels with timecoded transcripts and metadata."
+            ],
+            "Abhishek Yadav": [
+                "Online RAW Conform & Multiplex DCP Mastering: Executed frame-accurate XML/AAF roundtrips and zero-error DCP deliverables.",
+                "VFX Plate Roundtrip Governance: Streamlined color-managed plate exchanges between editorial and compositing."
+            ],
+            "Saurabh Panwar": [
+                "Multi-Cam Live Concert & Event Syncing: Engineered timecode-locked multi-camera workflows for cultural festivals and live shows.",
+                "Live Broadcast Editorial Turnarounds: Delivered rapid multi-angle highlights for regional broadcast."
+            ],
+            "Ritu Srivastava": [
+                "Zero-Artifact QC Audit Framework: Enforced broadcast/OTT compliance, lip-sync tolerance, and color-space verification.",
+                "Festival Screener Certification: Cleared regional features for national film festival submissions."
+            ],
+            "Rohan Mishra": [
+                "Photorealistic 2.5D Matte Painting: Crafted seamless Himalayan mountain-ridge and architectural set extensions in Photoshop and Nuke.",
+                "Atmospheric Depth Matching: Standardized lens distortion and haze integration across matte plates."
+            ],
+            "Simran Bisht": [
+                "FUI & Holographic Screen Interfaces: Designed diegetic HUDs, mobile screens, and futuristic UI graphics for cinema and web series.",
+                "Interactive Data Visualization Graphics: Built clean on-screen motion interfaces tailored to narrative context."
+            ],
+            "Kunal Pandey": [
+                "Devanagari & Regional Script Calligraphy: Created bespoke Garhwali, Kumaoni, and Hindi theatrical title calligraphy.",
+                "Regional Typography Stylebook: Authored FEA's display lettering standards for cinema and digital thumbnails."
+            ],
+            "Kavita Rautela": [
+                "Shot-Blocking Storyboards & Animatics: Translated complex action and VFX scenes into frame-by-frame visual blueprints.",
+                "Pre-Production Director Alignment: Enabled cinematographers and VFX leads to lock framing before shoot day."
+            ],
+            "Amit Rajput": [
+                "PBR 3D Texturing & LookDev: Built realistic surface materials and weathered textures in Substance Painter for CG assets.",
+                "Material Consistency Standards: Unified shader and texture maps across collaborative 3D production pipelines."
+            ],
+            "Raghavendra Joshi": [
+                "Theatrical Soundscape Architecture: Designed layered ambient beds, cinematic impacts, and signature SFX for regional features.",
+                "Pro Tools SFX Libraries: Built curated Himalayan environmental sound packs for FEA-SD members."
+            ],
+            "Devansh Nautiyal": [
+                "Organic Foley Staging & Acoustic Sync: Recorded frame-accurate footsteps, prop interactions, and natural mountain textures.",
+                "Studio Foley Pit Standards: Elevated physical sonic realism across Uttarakhand post-production."
+            ],
+            "Shreya Semwal": [
+                "Location Dialogue Restoration & ADR: Cleaned outdoor wind/noise artifacts using iZotope RX and integrated seamless ADR loops.",
+                "Vocal Clarity Standards: Preserved natural actor performances recorded across challenging outdoor terrains."
+            ],
+            "Manish Kandari": [
+                "5.1 / 7.1 Theatrical Surround Mixing: Balanced dialogue, foley, SFX, and scores to -24 LKFS broadcast and cinema standards.",
+                "Final Stem Mastering: Delivered multiplex-ready and OTT-compliant final audio mixes."
+            ],
+            "Aarav Uniyal": [
+                "Original Theatrical Background Scores: Composed orchestral and Garhwali-Kumaoni folk-hybrid scores for regional films.",
+                "Independent Composer Onboarding: Helped unite regional music producers under FEA-SD."
+            ],
+            "Kanika Bahuguna": [
+                "Broadcast & OTT Loudness Mastering: Verified integrated LUFS, true-peak limits, and stem integrity for digital releases.",
+                "Streaming Audio Compliance: Eliminated loudness rejection issues across YouTube cinema and OTT platforms."
+            ],
+            "Siddharth Gairola": [
+                "Dolby Atmos & 3D Spatial Audio Mixing: Engineered object-based surround mixes and binaural headphone fold-downs.",
+                "Next-Gen Spatial Workflows: Introduced immersive audio positioning to Uttarakhand studios."
+            ],
+            "Yashika Dobhal": [
+                "Multi-Track Location Sound & Timecode Sync: Captured clean production dialogue and jammed timecode on set for zero-drift edits.",
+                "Field Recording Protocols: Standardized on-set mic placement and sound report logs."
+            ],
+            "Prashant": [
+                "Theatrical Opening Title Animation: Directed high-impact 2D/3D title sequences and kinetic motion packages under FEA-VX.",
+                "Keyframe Choreography Standards: Mentored motion artists on smooth graph-editor easing and visual rhythm."
+            ],
+            "Arjun Bisht": [
+                "3D CGI Asset & Environment Production: Built photorealistic 3D models, volumetric scenes, and CGI shots in Blender and Unreal.",
+                "CGI Pipeline Mentorship: Trained regional artists in 3D scene optimization and rendering."
+            ],
+            "Keshav Rawat": [
+                "Sub-Pixel 3D Camera Matchmove: Solved complex handheld camera tracks and planar inserts in SynthEyes and Mocha Pro.",
+                "VFX Tracking Precision: Enabled seamless 3D CGI and set-extension locking on live-action plates."
+            ],
+            "Vikrant Rawat": [
+                "Senior Nuke Node Compositing: Integrated multi-pass CG renders, chroma-key plates, and atmospheric depth into final shots.",
+                "Compositing Quality Benchmarks: Standardized ACES color-managed Nuke scripts across FEA-VX."
+            ],
+            "Tanya Bisht": [
+                "Frame-Accurate Rotoscoping & Wire Removal: Led Silhouette roto mattes, rig clean-ups, and invisible clean-plate reconstruction.",
+                "Clean-Plate Prep Workflows: Delivered hair-detail mattes for complex compositing shots."
+            ],
+            "Harshita Negi": [
+                "Ethical AI Visual & ComfyUI Workflows: Integrated neural upscaling, AI pre-viz, and assisted roto into modern VFX pipelines.",
+                "AI Tool Benchmarking: Trained FEA-VX members on responsible generative visual tools."
+            ],
+            "Nitin Bhatt": [
+                "Procedural Houdini FX Simulations: Created realistic mountain mist, snow, fire, and particle simulations for cinema.",
+                "Dynamic FX Caching: Optimized VDB simulation pipelines for studio workstations."
+            ],
+            "Saurav Joshi": [
+                "HDRI CG Lighting & ACES LookDev: Matched on-set HDRI lighting probes with 3D renders for photorealistic integration.",
+                "Render Pass Optimization: Streamlined multi-AOV lighting deliverables for Nuke compositors."
             ]
         };
 
@@ -1125,28 +1395,6 @@
                 }
             });
         });
-
-        // Left Vault Section Filter Pills
-        const sectionMap = {
-            "committee": document.getElementById("committee"),
-            "video-editing": document.getElementById("video-editing"),
-            "graphic-design": document.getElementById("graphic-design"),
-            "masterminds": document.getElementById("masterminds")
-        };
-
-        document.querySelectorAll("#home-vault-filters .wing-pill[data-section]").forEach(btn => {
-            btn.addEventListener("click", () => {
-                document.querySelectorAll("#home-vault-filters .wing-pill[data-section]").forEach(b => b.classList.remove("active"));
-                btn.classList.add("active");
-                const sec = btn.getAttribute("data-section");
-
-                Object.entries(sectionMap).forEach(([key, el]) => {
-                    if (!el) return;
-                    el.style.display = (sec === "all" || sec === key) ? "block" : "none";
-                });
-            });
-        });
-
         const grid = document.getElementById("home-latest-notices-grid");
         if (!grid) return;
 
