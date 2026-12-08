@@ -713,7 +713,7 @@
             <span>Active Directives</span>
         </div>
         <div class="archive-kpi">
-            <strong>3</strong>
+            <strong>5</strong>
             <span>Issuing Wings</span>
         </div>
     </div>
@@ -760,7 +760,9 @@
                 <button class="wing-pill active" data-wing="all">All Notices (36)</button>
                 <button class="wing-pill" data-wing="Core Committee">Core Committee</button>
                 <button class="wing-pill" data-wing="Editorial Directorate">Editorial Directorate</button>
-                <button class="wing-pill" data-wing="Graphic Designer">Graphic Designer</button>
+                <button class="wing-pill" data-wing="Graphic Designer">Creative Directorate (GD)</button>
+                <button class="wing-pill" data-wing="Audio & Sound Directorate">Audio & Sound (SD)</button>
+                <button class="wing-pill" data-wing="VFX, CGI & Motion Directorate">VFX, CGI & Motion (VX)</button>
             </div>
         </div>
 
@@ -837,11 +839,13 @@
                 <option value="" disabled selected>Select Admin Category</option>
                 <option value="Core Committee">1. Core Committee Member</option>
                 <option value="Editorial Directorate">2. Editorial Directorate</option>
-                <option value="Graphic Designer">3. Graphic Designer</option>
+                <option value="Graphic Designer">3. Creative Directorate (GD)</option>
+                <option value="Audio & Sound Directorate">4. Audio & Sound Directorate (SD)</option>
+                <option value="VFX, CGI & Motion Directorate">5. VFX, CGI & Motion Directorate (VX)</option>
             </select>
 
             <label class="admin-field-label">Admin Login ID</label>
-            <input type="text" id="admin-id-input" class="glass-input" placeholder="e.g. cc / ed / gd" required autocomplete="off">
+            <input type="text" id="admin-id-input" class="glass-input" placeholder="e.g. cc / ed / gd / sd / vx" required autocomplete="off">
 
             <label class="admin-field-label">Passcode</label>
             <div class="password-input-wrap">
@@ -864,16 +868,22 @@
             <div class="divider" style="margin-bottom: 24px;"></div>
         </div>
         <form id="post-notice-form" style="display: flex; flex-direction: column; gap: 14px;">
-            <div>
-                <label class="admin-field-label">Who is posting this notice? (Full Name) *</label>
-                <input type="text" id="notice-poster-name" class="glass-input" placeholder="Enter your full name (e.g. Sarvesh Kushwaha)" required>
-            </div>
-
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
                 <div>
-                    <label class="admin-field-label">Designation (Optional)</label>
-                    <input type="text" id="notice-poster-title" class="glass-input" placeholder="e.g. Secretary / Executive Director">
+                    <label class="admin-field-label">Who is posting this notice? (Full Name) *</label>
+                    <select id="notice-poster-name" class="glass-input" required>
+                        <option value="" disabled selected>Select Full Name</option>
+                    </select>
                 </div>
+                <div>
+                    <label class="admin-field-label">Designation / Post *</label>
+                    <select id="notice-poster-title" class="glass-input" required>
+                        <option value="" disabled selected>Select Designation / Post</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr; gap: 14px;">
                 <div>
                     <label class="admin-field-label">Notice Tag *</label>
                     <select id="notice-badge-select" class="glass-input" required>
@@ -911,7 +921,6 @@
             <div class="notice-link-presets" id="notice-link-presets">
                 <button type="button" class="wing-pill" data-preset-url="gala.html" data-preset-label="Get Gala Pass ↗">Gala Pass</button>
                 <button type="button" class="wing-pill" data-preset-url="voting.html" data-preset-label="Enter Voting Portal ↗">Voting 2026</button>
-                <button type="button" class="wing-pill" data-preset-url="verify.html" data-preset-label="Verify Member ID ↗">Verify ID</button>
                 <button type="button" class="wing-pill" data-preset-url="certifications.html" data-preset-label="View Certifications ↗">Certifications</button>
             </div>
 
@@ -1022,7 +1031,7 @@
     <p>© 2021-2026 Film Editor's Association. All Rights Reserved.</p>
 </footer>
 
-<script src="script.js?v=36"></script>
-<script src="notices.js?v=14"></script>
+<script src="script.js?v=38"></script>
+<script src="notices.js?v=17"></script>
 </body>
 </html>
