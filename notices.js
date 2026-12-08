@@ -22,6 +22,20 @@ document.addEventListener("DOMContentLoaded", () => {
        ========================================================= */
     const defaultNotices = [
         {
+            "id": "sys_38",
+            "badge": "Circular",
+            "isLive": true,
+            "date": "08 DEC 2026",
+            "title": "Induction of Audio & Sound (FEA-SD) and VFX, CGI & Motion (FEA-VX) Directorates",
+            "body": "Issued by the Core Committee Secretariat, Film Editor's Association (FEA), Uttarakhand:\n\nTo formally represent sound professionals, independent musicians, compositors, 3D/CGI artists, and AI visual workflow specialists across Uttarakhand, two dedicated technical directorates have been inducted into FEA Uttarakhand effective immediately:\n\n1. Audio & Sound Directorate (FEA-SD)\n• Led by Mallika Arora (Director of Audio & Sound — FEA-SD2250)\n• Covers Sound Designers, Foley Artists, Dialogue/ADR Editors, Re-Recording Mixers, BGM Composers, Mastering Engineers, Dolby Atmos Specialists, and Location Sound Leads.\n\n2. VFX, CGI & Motion Directorate (FEA-VX)\n• Led by Sunita Dandriyal (Director of VFX & CGI — FEA-VX6577)\n• Covers Motion & Title Animators, 3D/CGI Generalists, Matchmove & Tracking Leads, Nuke Compositors, Rotoscoping/Clean-Up Leads, AI Visual Workflow Specialists, FX/Houdini Artists, and CG Lighting Leads.\n\nAll newly inducted FEA-SD and FEA-VX members are pre-verified through 31 December 2027. Transferred members retain their original 4-digit member serial numbers under their new directorate prefixes.",
+            "postedBy": "Sarvesh Kushwaha",
+            "designation": "Secretary & Executive Director",
+            "adminType": "Core Committee",
+            "linkUrl": "index.html#audio-sound",
+            "linkLabel": "View New Directorates ↗",
+            "timestamp": 1765180000000
+        },
+        {
             "id": "sys_37",
             "badge": "Open",
             "isLive": true,
@@ -155,8 +169,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "title": "Kinetic Typography & 3D Title Sequence Masterclass",
             "body": "Registration is open for a two-day weekend masterclass tailored for Graphic Designers and Motion Artists looking to craft theatrical opening credit sequences.\n\nWhat You Will Build:\n• Precision speed-graph and value-graph easing curves in Adobe After Effects for silky kinetic typography.\n• Extruding custom metallic 3D title cards in Blender and Cinema 4D with realistic volumetric fog and rim lighting.\n• Integrating optical lens flares, film halation, and sound-synced impact cuts into title reveals.\n\nParticipants who complete the final 15-second title assignment will receive an official FEA Workshop Completion Badge toward their Motion Typography certification.",
             "postedBy": "Prashant",
-            "designation": "Motion Graphic Designer",
-            "adminType": "Graphic Designer",
+            "designation": "Lead Motion & Title Animator",
+            "adminType": "VFX, CGI & Motion Directorate",
             "linkUrl": "",
             "linkLabel": "",
             "timestamp": 1762960000000
@@ -295,8 +309,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "title": "Dolby Atmos & Spatial Soundscape Mixing Briefing",
             "body": "Sound defines half the cinematic experience. The SFX Supervision Wing is conducting a specialized technical briefing on building theatrical-grade mixes from challenging location audio.\n\nTopics Covered:\n• Dialogue restoration: Removing wind rumble, generator hum, and room reverb without introducing robotic artifacts.\n• Layering organic Foley (footsteps, cloth rustle, mountain ambience) to anchor cutaways and montage sequences.\n• Routing object-based beds for 5.1 surround and Dolby Atmos binaural fold-downs.\n\nRecommended for SFX Supervisors, Associate Editors, and independent filmmakers handling their own final mix.",
             "postedBy": "Mallika Arora",
-            "designation": "SFX Supervisor",
-            "adminType": "Editorial Directorate",
+            "designation": "Director of Audio & Sound",
+            "adminType": "Audio & Sound Directorate",
             "linkUrl": "",
             "linkLabel": "",
             "timestamp": 1761130000000
@@ -351,8 +365,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "title": "AI-Assisted Rotoscoping & Clean-Plate VFX Clinic",
             "body": "Modern invisible VFX requires speed without sacrificing edge fidelity. Join the VFX Supervision team for a focused clinic on hybrid neural-plus-manual compositing.\n\nKey Techniques Covered:\n• Combining AI matte extraction with manual Bezier edge refinement for hair, motion blur, and semi-transparent fabrics.\n• Rapid boom-mic, crew-reflection, and safety-wire removal using temporal clean-plate patching in Nuke and After Effects.\n• 3D planar and camera tracking for screen replacements and signage swaps.\n\nOpen to all Editorial Directorate members and intermediate editors looking to expand into VFX.",
             "postedBy": "Sunita Dandriyal",
-            "designation": "VFX Supervisor",
-            "adminType": "Editorial Directorate",
+            "designation": "Director of VFX & CGI",
+            "adminType": "VFX, CGI & Motion Directorate",
             "linkUrl": "",
             "linkLabel": "",
             "timestamp": 1760440000000
@@ -505,8 +519,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "title": "Unreal Engine LED Volume & Virtual Production Orientation",
             "body": "The VFX and 3D Motion wings are hosting an introductory orientation on real-time virtual production environments using Unreal Engine 5 and Blender.\n\nOrientation Highlights:\n• Building lightweight Himalayan exterior and studio interior stages for indie virtual shoots.\n• Camera frustum tracking basics and matching real-world key lights to LED wall reflections.\n• Asset optimization techniques for maintaining 24 fps real-time playback on single-GPU workstations.",
             "postedBy": "Arjun Bisht",
-            "designation": "3D Motion Artist",
-            "adminType": "Graphic Designer",
+            "designation": "Lead 3D & CGI Generalist",
+            "adminType": "VFX, CGI & Motion Directorate",
             "linkUrl": "",
             "linkLabel": "",
             "timestamp": 1759140000000
@@ -552,13 +566,162 @@ document.addEventListener("DOMContentLoaded", () => {
     const WING_EMAILS = {
         "Core Committee": "cc@fea.in",
         "Editorial Directorate": "ed@fea.in",
-        "Graphic Designer": "gd@fea.in"
+        "Graphic Designer": "gd@fea.in",
+        "Audio & Sound Directorate": "sd@fea.in",
+        "VFX, CGI & Motion Directorate": "vx@fea.in"
     };
     const EMAIL_TO_WING = {
         "cc@fea.in": "Core Committee",
         "ed@fea.in": "Editorial Directorate",
-        "gd@fea.in": "Graphic Designer"
+        "gd@fea.in": "Graphic Designer",
+        "sd@fea.in": "Audio & Sound Directorate",
+        "vx@fea.in": "VFX, CGI & Motion Directorate"
     };
+
+    const WING_OFFICIAL_ROSTER = {
+        "Core Committee": [
+            { name: "Narendra Negi", role: "President" },
+            { name: "Ronish", role: "Vice President" },
+            { name: "Sarvesh Kushwaha", role: "Secretary & Executive Director" },
+            { name: "Hemchand Pandey", role: "Joint Secretary" },
+            { name: "Sumit", role: "General Secretary" },
+            { name: "Priya Rawat", role: "Chief Legal Advisor" },
+            { name: "Rohit Chauhan", role: "Membership Director" },
+            { name: "Vivek Singh", role: "Event Logistics Head" },
+            { name: "Neha Karki", role: "PR & Communications Head" }
+        ],
+        "Editorial Directorate": [
+            { name: "Sarvesh Kushwaha", role: "Executive Director & Secretary" },
+            { name: "Raghavendra Negi", role: "Deputy Executive Director" },
+            { name: "Deepak", role: "Post-Production Supervisor" },
+            { name: "Tanmay Pant", role: "Chief Grading Architect" },
+            { name: "Ankit Khanduri", role: "Lead Narrative Assembly Editor" },
+            { name: "Anurag Shukla", role: "Trailer & Promo Editorial Supervisor" },
+            { name: "Meenakshi Bhatt", role: "Archival & Documentary Lead Editor" },
+            { name: "Abhishek Yadav", role: "Master Conform & Finishing Supervisor" },
+            { name: "Saurabh Panwar", role: "Multi-Cam Editorial Lead" },
+            { name: "Ritu Srivastava", role: "QC & Delivery Supervisor" },
+            { name: "Niharika", role: "Associate Editor" },
+            { name: "Payal Rawat", role: "Post-Producer" },
+            { name: "Varun", role: "Project Coordinator" },
+            { name: "Pranit Bisht", role: "Resource Person" },
+            { name: "Prerna", role: "Colorist / DI" },
+            { name: "Ritika Bisht", role: "Junior Colorist" },
+            { name: "Sarthak", role: "Cinematics Supervisor" },
+            { name: "Aryan", role: "GFX Supervisor" },
+            { name: "Nandini Nautiyal", role: "Supervising Editor" },
+            { name: "Neha Sharma", role: "Assistant Editor" }
+        ],
+        "Graphic Designer": [
+            { name: "Shivani Joshi", role: "Creative Director" },
+            { name: "Sneha Rana", role: "Deputy Creative Director" },
+            { name: "Sachin", role: "Production Artist" },
+            { name: "Devika Bora", role: "Post-Production Designer" },
+            { name: "Priyanshi Joshi", role: "Concept Artist" },
+            { name: "Udit Sharma", role: "Post-Concept Artist" },
+            { name: "Divyansh", role: "Visualizer" },
+            { name: "Sanyam", role: "Associate Graphic Designer" },
+            { name: "Shailendra Singh", role: "Assistant Graphic Designer" },
+            { name: "Rohan Mishra", role: "Lead Matte Painter" },
+            { name: "Simran Bisht", role: "UI/UX Screen Designer" },
+            { name: "Kunal Pandey", role: "Cinematic Calligrapher" },
+            { name: "Kavita Rautela", role: "Storyboard Illustrator" },
+            { name: "Amit Rajput", role: "Texture & LookDev Artist" },
+            { name: "Harshit Kandpal", role: "Shader Artist" },
+            { name: "Ananya Nautiyal", role: "Layout Designer" },
+            { name: "Devendra Joshi", role: "Virtual Set Designer" }
+        ],
+        "Audio & Sound Directorate": [
+            { name: "Mallika Arora", role: "Director of Audio & Sound" },
+            { name: "Raghavendra Joshi", role: "Lead Sound Designer" },
+            { name: "Devansh Nautiyal", role: "Senior Foley Artist" },
+            { name: "Shreya Semwal", role: "Dialogue & ADR Editor" },
+            { name: "Manish Kandari", role: "Re-Recording & Surround Mixer" },
+            { name: "Aarav Uniyal", role: "Background Score (BGM) Composer" },
+            { name: "Kanika Bahuguna", role: "Audio Mastering Engineer" },
+            { name: "Siddharth Gairola", role: "Spatial & Dolby Atmos Specialist" },
+            { name: "Yashika Dobhal", role: "Sync & Location Sound Lead" }
+        ],
+        "VFX, CGI & Motion Directorate": [
+            { name: "Sunita Dandriyal", role: "Director of VFX & CGI" },
+            { name: "Prashant", role: "Lead Motion & Title Animator" },
+            { name: "Arjun Bisht", role: "Lead 3D & CGI Generalist" },
+            { name: "Keshav Rawat", role: "Camera Matchmove & Tracking Lead" },
+            { name: "Vikrant Rawat", role: "Senior Nuke Compositor" },
+            { name: "Tanya Bisht", role: "Rotoscoping & Clean-Up Lead" },
+            { name: "Harshita Negi", role: "AI Visual Workflow Specialist" },
+            { name: "Nitin Bhatt", role: "FX & Houdini Simulation Artist" },
+            { name: "Saurav Joshi", role: "CG Lighting & LookDev Lead" }
+        ]
+    };
+
+    function getActiveWingRoster(wingOverride = null) {
+        const wing = wingOverride || currentAdmin?.wing || "Core Committee";
+        if (wing === "Core Committee" && !wingOverride) {
+            // Core Committee sees Core Committee first, plus all wing leads
+            const cc = WING_OFFICIAL_ROSTER["Core Committee"] || [];
+            const extra = Object.entries(WING_OFFICIAL_ROSTER)
+                .filter(([w]) => w !== "Core Committee")
+                .flatMap(([, list]) => list);
+            const seen = new Set();
+            return [...cc, ...extra].filter(item => {
+                const key = `${item.name}__${item.role}`;
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
+        }
+        return WING_OFFICIAL_ROSTER[wing] || [];
+    }
+
+    function populateWingRosterUI(wingOverride = null, prefillName = "", prefillRole = "") {
+        const nameSelect = document.getElementById("notice-poster-name");
+        const titleSelect = document.getElementById("notice-poster-title");
+        if (!nameSelect || !titleSelect) return;
+
+        const roster = getActiveWingRoster(wingOverride);
+        const uniqueNames = [...new Set(roster.map(r => r.name))];
+        const uniqueRoles = [...new Set(roster.map(r => r.role))];
+
+        if (prefillName && !uniqueNames.includes(prefillName)) uniqueNames.unshift(prefillName);
+        if (prefillRole && !uniqueRoles.includes(prefillRole)) uniqueRoles.unshift(prefillRole);
+
+        nameSelect.innerHTML =
+            `<option value="" disabled ${prefillName ? "" : "selected"}>Select Full Name</option>` +
+            uniqueNames.map(n => `<option value="${escapeHTML(n)}" ${n === prefillName ? "selected" : ""}>${escapeHTML(n)}</option>`).join("");
+
+        titleSelect.innerHTML =
+            `<option value="" disabled ${prefillRole ? "" : "selected"}>Select Designation / Post</option>` +
+            uniqueRoles.map(r => `<option value="${escapeHTML(r)}" ${r === prefillRole ? "selected" : ""}>${escapeHTML(r)}</option>`).join("");
+    }
+
+    function setupTwoWayRosterSync() {
+        const nameSelect = document.getElementById("notice-poster-name");
+        const titleSelect = document.getElementById("notice-poster-title");
+        if (!nameSelect || !titleSelect) return;
+
+        // Name selected -> Auto-select matching Post
+        nameSelect.addEventListener("change", () => {
+            const val = nameSelect.value.trim().toLowerCase();
+            if (!val) return;
+            const roster = getActiveWingRoster(editingNotice ? editingNotice.adminType : null);
+            const match = roster.find(r => r.name.toLowerCase() === val);
+            if (match) {
+                titleSelect.value = match.role;
+            }
+        });
+
+        // Post selected -> Auto-select matching Name (Vice Versa, Post shows ONLY post title)
+        titleSelect.addEventListener("change", () => {
+            const val = titleSelect.value.trim().toLowerCase();
+            if (!val) return;
+            const roster = getActiveWingRoster(editingNotice ? editingNotice.adminType : null);
+            const match = roster.find(r => r.role.toLowerCase() === val);
+            if (match) {
+                nameSelect.value = match.name;
+            }
+        });
+    }
 
     const TAG_PRIORITY = {
         "urgent": 1,
@@ -989,6 +1152,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (postModalHeading) postModalHeading.innerText = "Publish Official Notice";
         if (postModalSubmitBtn) postModalSubmitBtn.innerText = "Publish Notice Live";
         if (publisherWingBadge) publisherWingBadge.innerText = `Authorized Wing: ${currentAdmin.wing}`;
+        populateWingRosterUI();
         postModal.classList.add("active");
         document.body.style.overflow = "hidden";
     }
@@ -997,8 +1161,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!currentAdmin || !canManageNotice(notice)) return;
         editingNotice = notice;
 
-        document.getElementById("notice-poster-name").value = notice.postedBy || "";
-        document.getElementById("notice-poster-title").value = notice.designation || "";
+        populateWingRosterUI(notice.adminType, notice.postedBy || "", notice.designation || "");
         document.getElementById("notice-badge-select").value = notice.badge || "Circular";
         document.getElementById("notice-title-input").value = notice.title || "";
         document.getElementById("notice-body-input").value = notice.body || "";
@@ -1356,4 +1519,28 @@ document.addEventListener("DOMContentLoaded", () => {
     loadLocalState();
     updateAdminUI();
     initDatabase();
+    setupTwoWayRosterSync();
+    document.querySelectorAll(".urgent-quick-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const pickedTag = btn.getAttribute("data-quick-tag") || "all";
+            activeTag = pickedTag;
+            currentPage = 1;
+            const tagSel = document.getElementById("notices-tag-select");
+            if (tagSel) tagSel.value = pickedTag;
+
+            document.querySelectorAll(".urgent-quick-btn").forEach((b) => {
+                b.classList.toggle("active", b === btn);
+            });
+            renderNotices();
+        });
+    });
+
+    document.querySelectorAll("#notice-link-presets [data-preset-url]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+            const urlInput = document.getElementById("notice-link-url");
+            const labelInput = document.getElementById("notice-link-label");
+            if (urlInput) urlInput.value = chip.getAttribute("data-preset-url") || "";
+            if (labelInput) labelInput.value = chip.getAttribute("data-preset-label") || "";
+        });
+    });
 });
