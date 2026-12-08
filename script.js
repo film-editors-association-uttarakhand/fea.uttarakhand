@@ -1,4 +1,4 @@
-// script.js
+// script.js — Updated with FEA-SD, FEA-VX, Preserved Transfer IDs, Pre-Verified 2027 & Scoped Vault Search
 document.addEventListener('DOMContentLoaded', () => {
 
     // 1. Safe Smooth Scrolling
@@ -15,23 +15,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 2. Complete Member ID Registry (Core: CC, Editorial: ED, Creative: GD)
+    // 2. Complete Member ID Registry (CC, ED, GD, SD, VX)
     const memberRegistry = [
-        // Core Committee
+        // Core Committee (FEA-CC)
         { id: "FEA-CC2951", name: "Narendra Negi", role: "President", directorate: "Core Committee", exp: "15+ Years" },
         { id: "FEA-CC6234", name: "Ronish", role: "Vice President", directorate: "Core Committee", exp: "10+ Years" },
         { id: "FEA-CC9233", name: "Sarvesh Kushwaha", role: "Secretary & Executive Director", directorate: "Core Committee / Editorial", exp: "5+ Years" },
         { id: "FEA-CC9385", name: "Hemchand Pandey", role: "Joint Secretary", directorate: "Core Committee", exp: "7+ Years" },
         { id: "FEA-CC2681", name: "Sumit", role: "General Secretary", directorate: "Core Committee", exp: "8+ Years" },
-        { id: "FEA-CC4658", name: "Inder Singh", role: "Treasurer", directorate: "Core Committee", exp: "7+ Years" },
-        { id: "FEA-CC7891", name: "Pankaj Sharma", role: "CTO / IT Head", directorate: "Core Committee", exp: "8+ Years" },
-        { id: "FEA-CC9975", name: "Manish Tiwari", role: "Joint Treasurer", directorate: "Core Committee", exp: "4 Years" },
         { id: "FEA-CC9042", name: "Priya Rawat", role: "Chief Legal Advisor", directorate: "Core Committee", exp: "3.5 Years" },
         { id: "FEA-CC8226", name: "Rohit Chauhan", role: "Membership Director", directorate: "Core Committee", exp: "3 Years" },
         { id: "FEA-CC4931", name: "Vivek Singh", role: "Event Logistics Head", directorate: "Core Committee", exp: "4 Years" },
         { id: "FEA-CC1041", name: "Neha Karki", role: "PR & Communications Head", directorate: "Core Committee", exp: "3 Years" },
 
-        // Editorial Directorate (Including 4 New 2027 Designations — 3 to 5 Years Exp)
+        // Editorial Directorate (FEA-ED)
         { id: "FEA-ED2322", name: "Sarvesh Kushwaha", role: "Executive Director & Secretary", directorate: "Editorial Directorate", exp: "5+ Years" },
         { id: "FEA-ED4109", name: "Raghavendra Negi", role: "Deputy Executive Director", directorate: "Editorial Directorate", exp: "5 Years" },
         { id: "FEA-ED2814", name: "Deepak", role: "Post-Production Supervisor", directorate: "Editorial Directorate", exp: "4+ Years" },
@@ -50,19 +47,14 @@ document.addEventListener('DOMContentLoaded', () => {
         { id: "FEA-ED7492", name: "Ritika Bisht", role: "Junior Colorist", directorate: "Editorial Directorate", exp: "3 Years" },
         { id: "FEA-ED7166", name: "Sarthak", role: "Cinematics Supervisor", directorate: "Editorial Directorate", exp: "3+ Years" },
         { id: "FEA-ED9414", name: "Aryan", role: "GFX Supervisor", directorate: "Editorial Directorate", exp: "3+ Years" },
-        { id: "FEA-ED2250", name: "Mallika Arora", role: "SFX Supervisor", directorate: "Editorial Directorate", exp: "3+ Years" },
-        { id: "FEA-ED6577", name: "Sunita Dandriyal", role: "VFX Supervisor", directorate: "Editorial Directorate", exp: "3+ Years" },
-        { id: "FEA-ED6381", name: "Keshav Rawat", role: "Motion Tracking Specialist", directorate: "Editorial Directorate", exp: "3.5 Years" },
         { id: "FEA-ED2469", name: "Nandini Nautiyal", role: "Supervising Editor", directorate: "Editorial Directorate", exp: "4+ Years" },
         { id: "FEA-ED9815", name: "Neha Sharma", role: "Assistant Editor", directorate: "Editorial Directorate", exp: "2+ Years" },
 
-        // Creative / Graphic Design Directorate (Shivani Joshi + Sneha Rana + 3 New Posts)
+        // Creative Directorate (FEA-GD)
         { id: "FEA-GD5786", name: "Shivani Joshi", role: "Creative Director", directorate: "Creative Directorate", exp: "5+ Years" },
         { id: "FEA-GD3190", name: "Sneha Rana", role: "Deputy Creative Director", directorate: "Creative Directorate", exp: "5 Years" },
-        { id: "FEA-GD5712", name: "Prashant", role: "Motion Graphic Designer", directorate: "Creative Directorate", exp: "5+ Years" },
         { id: "FEA-GD8494", name: "Sachin", role: "Production Artist", directorate: "Creative Directorate", exp: "5+ Years" },
         { id: "FEA-GD3308", name: "Devika Bora", role: "Post-Production Designer", directorate: "Creative Directorate", exp: "5+ Years" },
-        { id: "FEA-GD6062", name: "Arjun Bisht", role: "3D Motion Artist", directorate: "Creative Directorate", exp: "5+ Years" },
         { id: "FEA-GD1405", name: "Priyanshi Joshi", role: "Concept Artist", directorate: "Creative Directorate", exp: "4+ Years" },
         { id: "FEA-GD7043", name: "Udit Sharma", role: "Post-Concept Artist", directorate: "Creative Directorate", exp: "4+ Years" },
         { id: "FEA-GD6956", name: "Divyansh", role: "Visualizer", directorate: "Creative Directorate", exp: "3+ Years" },
@@ -75,26 +67,54 @@ document.addEventListener('DOMContentLoaded', () => {
         { id: "FEA-GD7970", name: "Amit Rajput", role: "Texture & LookDev Artist", directorate: "Creative Directorate", exp: "3 Years" },
         { id: "FEA-GD4825", name: "Harshit Kandpal", role: "Shader Artist", directorate: "Creative Directorate", exp: "3.5 Years" },
         { id: "FEA-GD6147", name: "Ananya Nautiyal", role: "Layout Designer", directorate: "Creative Directorate", exp: "3 Years" },
-        { id: "FEA-GD8293", name: "Devendra Joshi", role: "Virtual Set Designer", directorate: "Creative Directorate", exp: "4 Years" }
+        { id: "FEA-GD8293", name: "Devendra Joshi", role: "Virtual Set Designer", directorate: "Creative Directorate", exp: "4 Years" },
+
+        // Audio & Sound Directorate (FEA-SD) — Pre-Verified Upto 2027
+        { id: "FEA-SD2250", name: "Mallika Arora", role: "Director of Audio & Sound", directorate: "Audio & Sound Directorate", exp: "3+ Years", preVerified2027: true },
+        { id: "FEA-SD3418", name: "Raghavendra Joshi", role: "Lead Sound Designer", directorate: "Audio & Sound Directorate", exp: "4.5 Years", preVerified2027: true },
+        { id: "FEA-SD4892", name: "Devansh Nautiyal", role: "Senior Foley Artist", directorate: "Audio & Sound Directorate", exp: "4 Years", preVerified2027: true },
+        { id: "FEA-SD5174", name: "Shreya Semwal", role: "Dialogue & ADR Editor", directorate: "Audio & Sound Directorate", exp: "3.5 Years", preVerified2027: true },
+        { id: "FEA-SD6309", name: "Manish Kandari", role: "Re-Recording & Surround Mixer", directorate: "Audio & Sound Directorate", exp: "5 Years", preVerified2027: true },
+        { id: "FEA-SD7425", name: "Aarav Uniyal", role: "Background Score (BGM) Composer", directorate: "Audio & Sound Directorate", exp: "4 Years", preVerified2027: true },
+        { id: "FEA-SD8156", name: "Kanika Bahuguna", role: "Audio Mastering Engineer", directorate: "Audio & Sound Directorate", exp: "3.5 Years", preVerified2027: true },
+        { id: "FEA-SD8941", name: "Siddharth Gairola", role: "Spatial & Dolby Atmos Specialist", directorate: "Audio & Sound Directorate", exp: "4 Years", preVerified2027: true },
+        { id: "FEA-SD9523", name: "Yashika Dobhal", role: "Sync & Location Sound Lead", directorate: "Audio & Sound Directorate", exp: "3 Years", preVerified2027: true },
+
+        // VFX, CGI & Motion Directorate (FEA-VX) — Pre-Verified Upto 2027
+        { id: "FEA-VX6577", name: "Sunita Dandriyal", role: "Director of VFX & CGI", directorate: "VFX, CGI & Motion Directorate", exp: "3+ Years", preVerified2027: true },
+        { id: "FEA-VX5712", name: "Prashant", role: "Lead Motion & Title Animator", directorate: "VFX, CGI & Motion Directorate", exp: "5+ Years", preVerified2027: true },
+        { id: "FEA-VX6062", name: "Arjun Bisht", role: "Lead 3D & CGI Generalist", directorate: "VFX, CGI & Motion Directorate", exp: "5+ Years", preVerified2027: true },
+        { id: "FEA-VX6381", name: "Keshav Rawat", role: "Camera Matchmove & Tracking Lead", directorate: "VFX, CGI & Motion Directorate", exp: "3.5 Years", preVerified2027: true },
+        { id: "FEA-VX2847", name: "Vikrant Rawat", role: "Senior Nuke Compositor", directorate: "VFX, CGI & Motion Directorate", exp: "4.5 Years", preVerified2027: true },
+        { id: "FEA-VX3915", name: "Tanya Bisht", role: "Rotoscoping & Clean-Up Lead", directorate: "VFX, CGI & Motion Directorate", exp: "3.5 Years", preVerified2027: true },
+        { id: "FEA-VX4762", name: "Harshita Negi", role: "AI Visual Workflow Specialist", directorate: "VFX, CGI & Motion Directorate", exp: "3 Years", preVerified2027: true },
+        { id: "FEA-VX7194", name: "Nitin Bhatt", role: "FX & Houdini Simulation Artist", directorate: "VFX, CGI & Motion Directorate", exp: "4 Years", preVerified2027: true },
+        { id: "FEA-VX8630", name: "Saurav Joshi", role: "CG Lighting & LookDev Lead", directorate: "VFX, CGI & Motion Directorate", exp: "4 Years", preVerified2027: true }
     ];
     window.FEA_MEMBER_REGISTRY = memberRegistry;
 
-    function findMemberId(memberName, sectionId = "") {
+    function findMemberRecord(memberName, sectionId = "") {
         const cleanName = (memberName || "").trim();
         let prefix = "";
         if (sectionId === "committee") prefix = "FEA-CC";
         else if (sectionId === "video-editing") prefix = "FEA-ED";
         else if (sectionId === "graphic-design") prefix = "FEA-GD";
+        else if (sectionId === "audio-sound") prefix = "FEA-SD";
+        else if (sectionId === "vfx-motion") prefix = "FEA-VX";
 
         if (prefix) {
             const exact = memberRegistry.find(m => m.name === cleanName && m.id.startsWith(prefix));
-            if (exact) return exact.id;
+            if (exact) return exact;
         }
-        const fallback = memberRegistry.find(m => m.name === cleanName);
-        return fallback ? fallback.id : "FEA-MEMBER";
+        return memberRegistry.find(m => m.name === cleanName) || null;
     }
 
-    // 3. Complete Dossier Profiles (All Existing + New 2027 Members with 3-5 Years Exp)
+    function findMemberId(memberName, sectionId = "") {
+        const rec = findMemberRecord(memberName, sectionId);
+        return rec ? rec.id : "FEA-MEMBER";
+    }
+
+    // 3. Complete Dossier Profiles (Including All FEA-SD & FEA-VX Members)
     const memberProfiles = {
         "Narendra Negi": {
             role: "President",
@@ -124,27 +144,6 @@ document.addEventListener('DOMContentLoaded', () => {
             experience: "7+ years",
             bio: "Hemchand operates as the vital right hand to the Secretary, managing state-wide communications, fast-tracking membership approvals, and overseeing regional creative hubs in Kumaon and Garhwal."
         },
-        "Inder Singh": {
-            role: "Treasurer",
-            skills: ["Finance", "Budgeting", "Logistics"],
-            awards: "🏆 Financial Excellence 2025, 🏆 Transparency Award 2024, 🏆 Budget Architect 2023, 🏆 Financial Strategist 2022",
-            experience: "7+ years",
-            bio: "Inder handled financial logistics, workshop budgets, and bulk software licensing programs for FEA Uttarakhand."
-        },
-        "Pankaj Sharma": {
-            role: "CTO / IT Head",
-            skills: ["Cloud Architecture", "Server Pipelines", "IT Security"],
-            awards: "🏆 Tech Innovator 2025, 🏆 Digital Excellence 2024, 🏆 Cloud Systems Pioneer 2023",
-            experience: "8+ years",
-            bio: "Pankaj architected cloud storage pipelines and secure server infrastructure for collaborative editing across Uttarakhand."
-        },
-        "Manish Tiwari": {
-            role: "Joint Treasurer",
-            skills: ["Budget Allocation", "Event Funding", "Auditing"],
-            awards: "🏆 Financial Integrity Award 2026, 🏆 Best Budget Strategist 2025",
-            experience: "4 years",
-            bio: "Manish tracked workshop sponsorships, membership allocations, and operational budgets at the Dehradun headquarters."
-        },
         "Sarvesh Kushwaha": {
             role: "Executive Director & Secretary",
             skills: ["Film Editing", "VFX Supervision", "Cinematics", "Supervising Leader"],
@@ -157,28 +156,21 @@ document.addEventListener('DOMContentLoaded', () => {
             skills: ["Editorial Operations", "Post-Pipeline Strategy", "Team Leadership"],
             awards: "🏆 Editorial Leadership 2026, 🏆 Senior Pipeline Architect 2025, 🏆 Feature Assembly Excellence 2024",
             experience: "5 years",
-            bio: "Raghavendra serves as the Deputy Executive Director of the Editorial Directorate, working alongside the Executive Director to oversee studio workflows, multi-editor project coordination, and technical quality benchmarks across Uttarakhand. Over five years in narrative and commercial post-production, he has streamlined collaborative edit-bay pipelines and mentored emerging editors across Garhwal and Kumaon."
+            bio: "Raghavendra serves as the Deputy Executive Director of the Editorial Directorate, working alongside the Executive Director to oversee studio workflows, multi-editor project coordination, and technical quality benchmarks across Uttarakhand."
         },
         "Tanmay Pant": {
             role: "Chief Grading Architect",
             skills: ["ACES Color Science", "Dolby Vision HDR", "Look Development"],
             awards: "🏆 Master Color Scientist 2026, 🏆 Best HDR DI Grade 2025",
             experience: "4.5 years",
-            bio: "Tanmay architects end-to-end ACEScct and HDR color pipelines for theatrical features, music videos, and streaming originals. With 4.5 years of specialized color-science experience, he masters multi-camera sensor matching across ARRI, RED, and Sony RAW formats while building custom show LUTs for regional productions."
-        },
-        "Keshav Rawat": {
-            role: "Motion Tracking Specialist",
-            skills: ["3D Camera Matchmove", "Planar Tracking", "Lens Distortion"],
-            awards: "🏆 Precision Matchmove Award 2026, 🏆 VFX Tracking Lead 2025",
-            experience: "3.5 years",
-            bio: "Keshav specializes in solving complex handheld camera trajectories, object tracking, and planar surface inserts using SynthEyes, PFTrack, and Mocha Pro. Over 3.5 years on regional VFX slates, his sub-pixel matchmove accuracy has enabled seamless 3D CGI integration and set extensions."
+            bio: "Tanmay architects end-to-end ACEScct and HDR color pipelines for theatrical features, music videos, and streaming originals across ARRI, RED, and Sony RAW formats."
         },
         "Ritika Bisht": {
             role: "Junior Colorist",
             skills: ["Shot Matching", "Skin Tone Isolation", "Rec.709 Grading"],
             awards: "🏆 Emerging Colorist 2026",
             experience: "3 years",
-            bio: "Ritika handles primary exposure balancing, multi-camera color matching, and vectorscope skin-tone isolation under the Senior DI team. With three years of hands-on DaVinci Resolve experience, she ensures consistent tonal continuity across commercial and narrative timelines."
+            bio: "Ritika handles primary exposure balancing, multi-camera color matching, and vectorscope skin-tone isolation under the Senior DI team."
         },
         "Deepak": { role: "Post-Production Supervisor", skills: ["Workflow Design", "Troubleshooting", "Data Management"], awards: "🏆 Best Supervisor 2025, 🏆 Workflow Master 2024", experience: "4+ years", bio: "Deepak is the ultimate technical troubleshooter, ensuring flawless workflows between the editing, VFX, and audio mixing departments across Dehradun studios." },
         "Payal Rawat": { role: "Post-Producer", skills: ["Scheduling", "Budgeting", "Producing"], awards: "🏆 Schedule Master 2025, 🏆 Outstanding Producer 2024", experience: "4+ years", bio: "Payal is the master of timelines, client deliverables, and post-production budgets, shielding the creative team from external pressures while hitting release deadlines." },
@@ -187,8 +179,6 @@ document.addEventListener('DOMContentLoaded', () => {
         "Prerna": { role: "Colorist / DI", skills: ["DaVinci Resolve", "HDR", "Look Development"], awards: "🏆 Best Color Grade 2025, 🏆 DI Specialist of the Year 2024", experience: "3+ years", bio: "An absolute master of DaVinci Resolve, Prerna crafts the final visual mood and emotional tone of the region's top films using advanced node trees." },
         "Sarthak": { role: "Cinematics Supervisor", skills: ["Composition", "Cinematography", "Visual Flow"], awards: "🏆 Visual Storyteller 2025, 🏆 Best Cinematic Eye 2024", experience: "3+ years", bio: "Sarthak ensures that visual framing, shot composition, and cinematic language remain consistent from camera capture to final render." },
         "Aryan": { role: "GFX Supervisor", skills: ["After Effects", "Title Sequences", "Motion Design"], awards: "🏆 Best Motion Graphics 2025, 🏆 Creative Tech Award 2024", experience: "3+ years", bio: "Aryan oversees dynamic motion graphics, complex title sequences, and kinetic typography for regional cinema and commercial campaigns." },
-        "Mallika Arora": { role: "SFX Supervisor", skills: ["Audio Mixing", "Foley", "Sound Design"], awards: "🏆 Best Sound Design 2025, 🏆 Audio Excellence 2024", experience: "3+ years", bio: "Mallika builds immersive soundscapes, handling dialogue cleanup, Foley recording, and spatial audio mixdowns." },
-        "Sunita Dandriyal": { role: "VFX Supervisor", skills: ["Nuke", "Compositing", "Tracking"], awards: "🏆 Best Visual Effects 2025, 🏆 VFX Pioneer 2024", experience: "3+ years", bio: "Sunita leads the visual effects team, specializing in Nuke node-based compositing, wire-removals, and seamless CGI integration." },
         "Nandini Nautiyal": { role: "Supervising Editor", skills: ["Continuity", "Narrative Structure", "Supervision"], awards: "🏆 Top Supervising Editor 2025, 🏆 Continuity Award 2024", experience: "4+ years", bio: "Nandini oversees macro-level editorial timelines, ensuring narrative continuity and emotional pacing across feature-length projects." },
         "Niharika": { role: "Associate Editor", skills: ["Commercials", "Assembly", "Detail Oriented"], awards: "🏆 Rising Star Editor 2025, 🏆 Best Assistant Edit 2024", experience: "4+ years", bio: "Niharika brings fresh, modern pacing styles to commercial edits and narrative assemblies while mentoring younger FEA members." },
         "Neha Sharma": { role: "Assistant Editor", skills: ["Media Management", "Proxies", "Assembly Cuts"], awards: "🏆 Dedication in Editing 2025, 🏆 Fast Pacer Award 2024", experience: "2+ years", bio: "Neha handles project ingestion, metadata organization, proxy generation, and multi-cam audio syncing for the senior editing team." },
@@ -197,38 +187,18 @@ document.addEventListener('DOMContentLoaded', () => {
             skills: ["Brand Identity", "Typography", "Creative Direction"],
             awards: "🏆 Creative Design Excellence 2025, 🏆 Best Brand Identity 2024, 🏆 Master Designer 2023",
             experience: "5+ years",
-            bio: "Shivani leads the Creative Directorate of the FEA, setting the ultimate standard for cinematic posters, digital campaigns, and full-scale brand identities. She possesses a razor-sharp, modern aesthetic that has redefined how Uttarakhand films are marketed to the public."
+            bio: "Shivani leads the Creative Directorate of the FEA, setting the ultimate standard for cinematic posters, digital campaigns, and full-scale brand identities."
         },
         "Sneha Rana": {
             role: "Deputy Creative Director",
             skills: ["Campaign Architecture", "Visual Systems", "Art Direction"],
             awards: "🏆 Deputy Design Leadership 2026, 🏆 Visual Campaign Excellence 2025, 🏆 Master Art Director 2024",
             experience: "5 years",
-            bio: "Sneha serves as the Deputy Creative Director of the FEA, co-leading multi-platform theatrical campaigns, design governance, and creative mentorship across the Creative Directorate. With five years of studio branding and key-art experience, she translates complex script themes into unified poster series, title systems, and festival lookbooks."
+            bio: "Sneha serves as the Deputy Creative Director of the FEA, co-leading multi-platform theatrical campaigns, design governance, and creative mentorship across the Creative Directorate."
         },
-        "Harshit Kandpal": {
-            role: "Shader Artist",
-            skills: ["PBR Materials", "Procedural Nodes", "Octane & Cycles"],
-            awards: "🏆 Best Procedural Shader 2026, 🏆 3D Surface Excellence 2025",
-            experience: "3.5 years",
-            bio: "Harshit builds physically accurate procedural shaders, weathered surface textures, and photorealistic lighting materials in Blender, Substance, and Octane. Over 3.5 years in 3D look development, his node-based material libraries have brought tactile realism to 3D title sequences and VFX assets."
-        },
-        "Ananya Nautiyal": {
-            role: "Layout Designer",
-            skills: ["Editorial Grids", "Pitch Decks", "Typography Systems"],
-            awards: "🏆 Best Editorial Layout 2026",
-            experience: "3 years",
-            bio: "Ananya crafts structured Swiss-grid film pitch decks, festival lookbooks, theatrical billing blocks, and multi-page visual treatments. With three years of editorial layout experience, her precision with typographic hierarchy ensures complex production presentations read effortlessly."
-        },
-        "Devendra Joshi": {
-            role: "Virtual Set Designer",
-            skills: ["Unreal Engine 5", "LED Volume Stages", "3D Environments"],
-            awards: "🏆 Virtual Production Pioneer 2026, 🏆 Best 3D Stage Design 2025",
-            experience: "4 years",
-            bio: "Devendra designs real-time 3D architectural interiors and Himalayan exterior environments in Unreal Engine 5 for LED volume virtual production and pre-visualization. Over four years in virtual stagecraft, his optimized 3D sets have enabled directors to shoot complex locations inside Dehradun studios."
-        },
-        "Prashant": { role: "Motion Graphic Designer", skills: ["Animation", "Keyframing", "Dynamic Motion"], awards: "🏆 Best Keyframing 2025, 🏆 Smooth Transitions 2024", experience: "5+ years", bio: "Prashant brings static designs to explosive life through advanced keyframing, dynamic motion, and fluid transitions." },
-        "Arjun Bisht": { role: "3D Motion Artist", skills: ["Cinema 4D", "Blender", "3D Motion Graphics"], awards: "🏆 3D Innovator 2025, 🏆 Motion Excellence 2024", experience: "5+ years", bio: "Arjun utilizes Cinema 4D, Blender, and Unreal Engine to create custom 3D title cards, broadcast graphics, and holographic HUD elements." },
+        "Harshit Kandpal": { role: "Shader Artist", skills: ["PBR Materials", "Procedural Nodes", "Octane & Cycles"], awards: "🏆 Best Procedural Shader 2026, 🏆 3D Surface Excellence 2025", experience: "3.5 years", bio: "Harshit builds physically accurate procedural shaders, weathered surface textures, and photorealistic lighting materials in Blender, Substance, and Octane." },
+        "Ananya Nautiyal": { role: "Layout Designer", skills: ["Editorial Grids", "Pitch Decks", "Typography Systems"], awards: "🏆 Best Editorial Layout 2026", experience: "3 years", bio: "Ananya crafts structured Swiss-grid film pitch decks, festival lookbooks, theatrical billing blocks, and multi-page visual treatments." },
+        "Devendra Joshi": { role: "Virtual Set Designer", skills: ["Unreal Engine 5", "LED Volume Stages", "3D Environments"], awards: "🏆 Virtual Production Pioneer 2026, 🏆 Best 3D Stage Design 2025", experience: "4 years", bio: "Devendra designs real-time 3D architectural interiors and Himalayan exterior environments in Unreal Engine 5 for LED volume virtual production and pre-visualization." },
         "Sachin": { role: "Production Artist", skills: ["Print Optimization", "Vector Art", "Layouts"], awards: "🏆 Print Excellence 2025, 🏆 Best Output Art 2024", experience: "5+ years", bio: "Sachin ensures all digital designs—from highway billboards to theatrical packaging—are optimized in CMYK for flawless physical print." },
         "Devika Bora": { role: "Resource Person / Post-Production", skills: ["Asset Curation", "Final Polish", "Tool Mastery"], awards: "🏆 Design Educator 2025, 🏆 Tool Master 2024", experience: "5+ years", bio: "Devika manages the FEA design asset library and applies final cinematic polish to major post-production artwork." },
         "Priyanshi Joshi": { role: "Concept Artist", skills: ["Digital Painting", "Character Design", "Storyboarding"], awards: "🏆 Original Concept 2025, 🏆 Digital Canvas Award 2024", experience: "4+ years", bio: "Priyanshi turns raw script pages into vivid digital sketches, lighting studies, and character concepts." },
@@ -250,7 +220,137 @@ document.addEventListener('DOMContentLoaded', () => {
         "Simran Bisht": { role: "UI/UX Screen Designer", skills: ["Futuristic HUDs", "Holographic UI", "Data Visualization"], awards: "🏆 FUI Visionary 2026, 🏆 Sci-Fi Interface Design 2025", experience: "3 years", bio: "Simran designs futuristic HUDs, holographic screens, and Fictional User Interfaces (FUI) for cinema." },
         "Kunal Pandey": { role: "Cinematic Calligrapher", skills: ["Custom Fonts", "Regional Scripts", "Title Aesthetics"], awards: "🏆 Best Custom Typography 2026", experience: "3.5 years", bio: "Kunal crafts bespoke cinematic calligraphy and regional script title treatments." },
         "Kavita Rautela": { role: "Storyboard Illustrator", skills: ["Pre-production Sketches", "Shot Blocking", "Animatics"], awards: "🏆 Shot Blocking Master 2026, 🏆 Visual Blueprint Award 2025", experience: "4 years", bio: "Kavita translates scripts into detailed shot-blocking storyboards and pre-production animatics." },
-        "Amit Rajput": { role: "Texture & LookDev Artist", skills: ["3D Asset Texturing", "Material Generation", "PBR Workflows"], awards: "🏆 Best Surface Artist 2026", experience: "3 years", bio: "Amit builds physically based 3D textures and surface materials in Substance Painter." }
+        "Amit Rajput": { role: "Texture & LookDev Artist", skills: ["3D Asset Texturing", "Material Generation", "PBR Workflows"], awards: "🏆 Best Surface Artist 2026", experience: "3 years", bio: "Amit builds physically based 3D textures and surface materials in Substance Painter." },
+
+        // AUDIO & SOUND DIRECTORATE (FEA-SD) PROFILES
+        "Mallika Arora": {
+            role: "Director of Audio & Sound",
+            skills: ["Audio Mixing", "Foley Direction", "Dolby Atmos", "Sound Design"],
+            awards: "🏆 Sonic Architect of the Year 2026, 🏆 Best Sound Design 2025, 🏆 Audio Excellence 2024",
+            experience: "3+ years",
+            bio: "Mallika leads the Audio & Sound Directorate (FEA-SD), uniting independent musicians, foley artists, dialogue editors, and mixing engineers across Uttarakhand under cinema-calibrated loudness and surround standards."
+        },
+        "Raghavendra Joshi": {
+            role: "Lead Sound Designer",
+            skills: ["Pro Tools HD", "Cinematic SFX", "Ambience Layering"],
+            awards: "🏆 Best Soundscape Architecture 2026",
+            experience: "4.5 years",
+            bio: "Raghavendra crafts bespoke theatrical soundscapes, atmospheric beds, and high-impact sonic transitions for Uttarakhand feature films and web originals."
+        },
+        "Devansh Nautiyal": {
+            role: "Senior Foley Artist",
+            skills: ["Organic Foley", "Prop Recording", "Acoustic Sync"],
+            awards: "🏆 Precision Foley Craft 2026",
+            experience: "4 years",
+            bio: "Devansh brings physical realism to screen performances through frame-accurate footsteps, cloth movement, and natural Himalayan environmental foley."
+        },
+        "Shreya Semwal": {
+            role: "Dialogue & ADR Editor",
+            skills: ["iZotope RX", "ADR Looping", "Dialogue Restoration"],
+            awards: "🏆 Acoustic Hygiene Excellence 2026",
+            experience: "3.5 years",
+            bio: "Shreya specializes in location dialogue cleanup, noise isolation, and seamless ADR lip-sync integration for outdoor shoots across challenging mountain terrain."
+        },
+        "Manish Kandari": {
+            role: "Re-Recording & Surround Mixer",
+            skills: ["5.1 / 7.1 Surround", "Final Mixdown", "Dynamic Balancing"],
+            awards: "🏆 Theatrical Mix Master 2026",
+            experience: "5 years",
+            bio: "Manish balances dialogue, foley, SFX, and background scores into cohesive theatrical and OTT final mixes compliant with -24 LKFS broadcast standards."
+        },
+        "Aarav Uniyal": {
+            role: "Background Score (BGM) Composer",
+            skills: ["Orchestral Scoring", "Folk-Hybrid BGM", "Logic Pro"],
+            awards: "🏆 Best Original Background Score 2026",
+            experience: "4 years",
+            bio: "Aarav composes emotionally resonant film scores blending modern orchestral arrangements with authentic Garhwali and Kumaoni acoustic instrumentation."
+        },
+        "Kanika Bahuguna": {
+            role: "Audio Mastering Engineer",
+            skills: ["LUFS Compliance", "Stem Mastering", "Streaming Specs"],
+            awards: "🏆 Broadcast Mastering Seal 2026",
+            experience: "3.5 years",
+            bio: "Kanika executes final loudness mastering and stem verification for theatrical DCPs, YouTube cinema releases, and national OTT platforms."
+        },
+        "Siddharth Gairola": {
+            role: "Spatial & Dolby Atmos Specialist",
+            skills: ["Dolby Atmos", "3D Object Panning", "Binaural Mix"],
+            awards: "🏆 Spatial Audio Pioneer 2026",
+            experience: "4 years",
+            bio: "Siddharth builds immersive 3D spatial audio environments and Dolby Atmos object mixes for next-generation theatrical and headphone listening."
+        },
+        "Yashika Dobhal": {
+            role: "Sync & Location Sound Lead",
+            skills: ["Boom Operation", "Timecode Sync", "Field Recording"],
+            awards: "🏆 Best Location Sound Capture 2026",
+            experience: "3 years",
+            bio: "Yashika captures clean production dialogue and multi-track timecode audio on set, ensuring zero sync drift during offline editorial handoffs."
+        },
+
+        // VFX, CGI & MOTION DIRECTORATE (FEA-VX) PROFILES
+        "Sunita Dandriyal": {
+            role: "Director of VFX & CGI",
+            skills: ["Nuke", "VFX Supervision", "Compositing", "Pipeline Architecture"],
+            awards: "🏆 VFX Directorate Pioneer 2026, 🏆 Best Visual Effects 2025, 🏆 VFX Pioneer 2024",
+            experience: "3+ years",
+            bio: "Sunita spearheads the VFX, CGI & Motion Directorate (FEA-VX), establishing standardized node-based compositing, 3D integration, and AI visual workflow benchmarks across Uttarakhand."
+        },
+        "Prashant": {
+            role: "Lead Motion & Title Animator",
+            skills: ["After Effects", "Title Sequences", "Kinetic Typography", "Keyframing"],
+            awards: "🏆 Best Title Sequence 2026, 🏆 Best Keyframing 2025, 🏆 Smooth Transitions 2024",
+            experience: "5+ years",
+            bio: "Prashant leads theatrical opening title animation, dynamic motion packages, and fluid keyframe choreography within the VFX & Motion Directorate."
+        },
+        "Arjun Bisht": {
+            role: "Lead 3D & CGI Generalist",
+            skills: ["Blender", "Cinema 4D", "Unreal Engine", "3D Modeling"],
+            awards: "🏆 3D CGI Master 2026, 🏆 3D Innovator 2025, 🏆 Motion Excellence 2024",
+            experience: "5+ years",
+            bio: "Arjun creates photorealistic 3D assets, volumetric environments, and CGI sequences for regional features, teasers, and broadcast campaigns."
+        },
+        "Keshav Rawat": {
+            role: "Camera Matchmove & Tracking Lead",
+            skills: ["3D Camera Matchmove", "Planar Tracking", "SynthEyes & Mocha"],
+            awards: "🏆 Precision Matchmove Award 2026, 🏆 VFX Tracking Lead 2025",
+            experience: "3.5 years",
+            bio: "Keshav solves complex handheld camera trajectories, object tracking, and planar surface inserts with sub-pixel accuracy for seamless CGI compositing."
+        },
+        "Vikrant Rawat": {
+            role: "Senior Nuke Compositor",
+            skills: ["NukeX", "Deep Compositing", "Green Screen Keying"],
+            awards: "🏆 Seamless Compositing Honor 2026",
+            experience: "4.5 years",
+            bio: "Vikrant integrates multi-pass CGI renders, atmospheric set extensions, and complex chroma-key plates into photorealistic final film shots."
+        },
+        "Tanya Bisht": {
+            role: "Rotoscoping & Clean-Up Lead",
+            skills: ["Silhouette Roto", "Wire Removal", "Paint & Prep"],
+            awards: "🏆 Invisible Clean-Plate Award 2026",
+            experience: "3.5 years",
+            bio: "Tanya leads frame-accurate rotoscoping, rig and wire removal, and invisible clean-plate reconstruction for high-stakes VFX sequences."
+        },
+        "Harshita Negi": {
+            role: "AI Visual Workflow Specialist",
+            skills: ["Generative VFX", "AI Upscaling", "ComfyUI Pipelines"],
+            awards: "🏆 AI Visual Innovation Seal 2026",
+            experience: "3 years",
+            bio: "Harshita integrates ethical generative AI pre-visualization, neural upscaling, and automated rotoscoping tools into Uttarakhand's modern VFX pipelines."
+        },
+        "Nitin Bhatt": {
+            role: "FX & Houdini Simulation Artist",
+            skills: ["Houdini FX", "Pyro & Smoke", "Particle Simulations"],
+            awards: "🏆 Best FX Simulation 2026",
+            experience: "4 years",
+            bio: "Nitin builds procedural fire, mist, snow, and destruction simulations in Houdini tailored for Himalayan cinematic storytelling."
+        },
+        "Saurav Joshi": {
+            role: "CG Lighting & LookDev Lead",
+            skills: ["HDRI Lighting", "ACES LookDev", "Render Optimization"],
+            awards: "🏆 Photorealistic CG Lighting 2026",
+            experience: "4 years",
+            bio: "Saurav matches on-set HDRI lighting environments with 3D CGI renders so digital elements blend naturally into live-action footage."
+        }
     };
 
     // 4. About Us Modal Logic
@@ -261,7 +361,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const aboutData = {
             'intro': {
                 title: 'History & Introduction',
-                desc: 'Formed in 2021, the Film Editor\'s Association (FEA) of Uttarakhand stands as the premier collective representing the true backbone of the state\'s post-production industry. Born out of the critical necessity to unite isolated creative talents, the FEA serves as the unified voice for visual storytelling professionals, encompassing video editors, graphic designers, VFX artists, concept artists, and colorists. Now boasting over 15,000+ members across Uttarakhand, the FEA enforces fair pay scales, conducts masterclasses, resolves contract disputes, and hosts the annual FEA Creative Awards.'
+                desc: 'Formed in 2021, the Film Editor\'s Association (FEA) of Uttarakhand stands as the premier collective representing the true backbone of the state\'s post-production industry. Born out of the critical necessity to unite isolated creative talents, the FEA serves as the unified voice for visual and sonic storytelling professionals—encompassing video editors, graphic designers, audio engineers, VFX artists, and colorists. Now boasting over 15,000+ members across Uttarakhand, the FEA enforces fair pay scales, conducts masterclasses, resolves contract disputes, and hosts the annual FEA Creative Awards.'
             },
             'mission': {
                 title: 'Our Mission',
@@ -269,7 +369,7 @@ document.addEventListener('DOMContentLoaded', () => {
             },
             'vision': {
                 title: 'Our Vision',
-                desc: 'To establish Uttarakhand as a premier hub for world-class post-production and digital art by nurturing local talent and setting global industry benchmarks.'
+                desc: 'To establish Uttarakhand as a premier hub for world-class post-production, sound design, VFX, and digital art by nurturing local talent and setting global industry benchmarks.'
             }
         };
 
@@ -298,7 +398,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 5. Profiles Modal Logic (Event Delegation + Member ID Visible)
+    // 5. Profiles Modal Logic (With Member ID, Conferred Titles & Verified Upto 2027 Badge)
     const profileModal = document.getElementById('profile-modal');
 
     function openProfileForMember(memberName, sectionId = "") {
@@ -307,11 +407,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = memberProfiles[cleanName];
         if (!data) return;
 
-        const memberId = findMemberId(cleanName, sectionId);
+        const record = findMemberRecord(cleanName, sectionId);
+        const memberId = record ? record.id : "FEA-MEMBER";
         const idEl = document.getElementById('profile-modal-id');
         if (idEl) {
             idEl.style.display = 'inline-block';
             idEl.innerText = memberId;
+        }
+
+        const verBadge = document.getElementById('profile-modal-verified-badge');
+        if (verBadge) {
+            verBadge.style.display = 'inline-block';
+            verBadge.innerText = record?.preVerified2027
+                ? '✓ Verified Upto 2027 (New Wing)'
+                : '✓ Verified Upto 2027';
         }
 
         document.getElementById('profile-modal-name').innerText = cleanName;
@@ -342,9 +451,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const text = award.replace(/🏆/g, '').trim();
                 if (text) {
                     awardsContainer.innerHTML += `
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        <span style="font-size: 1.1rem; filter: drop-shadow(0 0 5px rgba(234,179,8,0.5));">🏆</span>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">${text}</p>
+                    <div style="display: flex; align-items: center; gap: 10px; background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.25); padding: 6px 12px; border-radius: 8px;">
+                        <span style="font-size: 1rem;">🏆</span>
+                        <span style="color: #f8fafc; font-size: 0.82rem; font-weight: 600;">${text}</span>
                     </div>`;
                 }
             });
@@ -467,107 +576,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 9. Titles (awards.html)
-    const awardCards = document.querySelectorAll('.member-award-card');
-    if (awardCards.length > 0) {
-        const committeeRoles = [
-            'president', 'vice president', 'general secretary', 'joint secretary',
-            'treasurer', 'cto', 'it head', 'legal advisor', 'membership director',
-            'logistics head', 'pr & communications'
-        ];
-        const designRoles = [
-            'creative director', 'deputy creative director', 'matte painter', 'ui/ux', 'calligrapher',
-            'storyboard', 'texture', 'shader artist', 'layout designer', 'virtual set designer',
-            'motion graphic', '3d motion', 'production artist', 'concept artist', 'visualizer',
-            'graphic designer', 'resource person / post-production'
-        ];
-
-        let totalTags = 0;
-
-        awardCards.forEach(card => {
-            addCornerMarks(card);
-            const nameEl = card.querySelector('h4');
-            const roleEl = card.querySelector('.role');
-            const tags = card.querySelectorAll('.tag');
-            totalTags += tags.length;
-
-            if (nameEl && roleEl && !card.querySelector('.award-card-head')) {
-                const nameText = nameEl.innerText.trim();
-                const roleText = roleEl.innerText.trim();
-                const roleLower = roleText.toLowerCase();
-                let group = 'Editorial Directorate';
-                let secHint = 'video-editing';
-
-                if (roleLower.includes('executive director')) {
-                    group = 'Editorial Directorate';
-                    secHint = 'video-editing';
-                } else if (committeeRoles.some(r => roleLower.includes(r))) {
-                    group = 'Core Committee';
-                    secHint = 'committee';
-                } else if (designRoles.some(r => roleLower.includes(r))) {
-                    group = 'Creative Directorate';
-                    secHint = 'graphic-design';
-                }
-
-                card.setAttribute('data-group', group);
-                const memberId = findMemberId(nameText, secHint);
-
-                const head = document.createElement('div');
-                head.className = 'award-card-head';
-                head.innerHTML = `
-                    <div class="nominee-avatar">${getInitials(nameText)}</div>
-                    <div>
-                        <p class="role">${roleText}</p>
-                        <h4>${nameText}</h4>
-                        <span class="member-id-pill" style="margin-top: 6px;">${memberId}</span>
-                    </div>
-                `;
-                nameEl.remove();
-                roleEl.remove();
-                card.prepend(head);
-            }
-        });
-
-        const totalMembersEl = document.getElementById('awards-total-members');
-        const totalTitlesEl = document.getElementById('awards-total-titles');
-        const awardsEmptyEl = document.getElementById('awards-empty-state');
-        if (totalMembersEl) totalMembersEl.innerText = awardCards.length;
-        if (totalTitlesEl) totalTitlesEl.innerText = totalTags;
-
-        let activeAwardGroup = 'all';
-        let awardQuery = '';
-
-        function filterAwards() {
-            let visibleCount = 0;
-            awardCards.forEach(card => {
-                const matchGroup = activeAwardGroup === 'all' || card.getAttribute('data-group') === activeAwardGroup;
-                const matchText = !awardQuery || card.innerText.toLowerCase().includes(awardQuery);
-                const show = matchGroup && matchText;
-                card.style.display = show ? '' : 'none';
-                if (show) visibleCount++;
-            });
-            if (awardsEmptyEl) awardsEmptyEl.style.display = visibleCount === 0 ? 'block' : 'none';
-        }
-
-        document.querySelectorAll('#awards-filters .filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('#awards-filters .filter-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                activeAwardGroup = btn.getAttribute('data-group');
-                filterAwards();
-            });
-        });
-
-        const awardsSearch = document.getElementById('awards-search');
-        if (awardsSearch) {
-            awardsSearch.addEventListener('input', e => {
-                awardQuery = e.target.value.trim().toLowerCase();
-                filterAwards();
-            });
-        }
-    }
-
-    // 10. Interactive Stats Counter on Home
+    // 9. Interactive Stats Counter on Home
     const statNumbers = document.querySelectorAll('.stat-number');
     if (statNumbers.length > 0) {
         const statsObserver = new IntersectionObserver((entries, observer) => {
@@ -594,7 +603,7 @@ document.addEventListener('DOMContentLoaded', () => {
         statNumbers.forEach(num => statsObserver.observe(num));
     }
 
-    // 11. Back-to-Top Floating Button
+    // 10. Back-to-Top Floating Button
     const topBtn = document.createElement('button');
     topBtn.className = 'back-to-top';
     topBtn.setAttribute('aria-label', 'Back to top');
@@ -609,11 +618,10 @@ document.addEventListener('DOMContentLoaded', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // 12. Auto-Apply Page-Specific Theme
+    // 11. Auto-Apply Page-Specific Theme
     const currentPage = window.location.pathname.split('/').pop().toLowerCase();
     const pageThemeMap = {
         'notices.html': 'theme-notices',
-        'awards.html': 'theme-awards',
         'voting.html': 'theme-voting',
         'certifications.html': 'theme-certifications',
         'admin.html': 'theme-admin'
@@ -622,40 +630,91 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.add(pageThemeMap[currentPage]);
     }
 
-    // 13. Home Directory Live Search (index.html)
+    // 12. Home Vault Directorate Filter + Scoped Live Search (FIXED)
+    // - No search query + Directorate click => Full page visible, smooth scroll to that directorate
+    // - Search query active + Directorate selected => Show ONLY matching people in that directorate, hide others
     const homeDirSearch = document.getElementById('home-directory-search');
     const homeDirCount = document.getElementById('home-directory-count');
     const homeDirEmpty = document.getElementById('home-directory-empty');
-    if (homeDirSearch) {
-        const dirSections = ['committee', 'video-editing', 'graphic-design', 'masterminds']
+    const vaultPills = document.querySelectorAll('#home-vault-filters .wing-pill[data-section]');
+
+    if (homeDirSearch || vaultPills.length > 0) {
+        const dirSectionIds = ['committee', 'video-editing', 'graphic-design', 'audio-sound', 'vfx-motion', 'masterminds'];
+        const dirSections = dirSectionIds
             .map(id => document.getElementById(id))
             .filter(Boolean);
 
-        homeDirSearch.addEventListener('input', (e) => {
-            const q = e.target.value.trim().toLowerCase();
+        let selectedDirectorate = 'all';
+
+        function applyVaultSearchAndFilter(scrollToSelected = false) {
+            const q = (homeDirSearch?.value || '').trim().toLowerCase();
+
+            // CASE 1: No search query -> Keep full page visible & scroll to selected directorate
+            if (!q) {
+                dirSections.forEach(sec => {
+                    sec.style.display = '';
+                    sec.querySelectorAll('.card.profile-trigger').forEach(card => {
+                        card.style.display = '';
+                    });
+                });
+
+                if (homeDirCount) homeDirCount.style.display = 'none';
+                if (homeDirEmpty) homeDirEmpty.style.display = 'none';
+
+                if (scrollToSelected && selectedDirectorate !== 'all') {
+                    const targetSec = document.getElementById(selectedDirectorate);
+                    if (targetSec) {
+                        const y = targetSec.getBoundingClientRect().top + window.scrollY - 90;
+                        window.scrollTo({ top: y, behavior: 'smooth' });
+                    }
+                }
+                return;
+            }
+
+            // CASE 2: Search query active -> Scope strictly to selected directorate (or all if 'all')
             let totalMatched = 0;
 
             dirSections.forEach(sec => {
+                const isTargetSection = selectedDirectorate === 'all' || sec.id === selectedDirectorate;
+                if (!isTargetSection) {
+                    sec.style.display = 'none';
+                    return;
+                }
+
                 const cards = sec.querySelectorAll('.card.profile-trigger');
                 let secMatched = 0;
                 cards.forEach(card => {
-                    const match = !q || card.innerText.toLowerCase().includes(q);
+                    const match = card.innerText.toLowerCase().includes(q);
                     card.style.display = match ? '' : 'none';
                     if (match) {
                         secMatched++;
                         totalMatched++;
                     }
                 });
+
                 sec.style.display = secMatched > 0 ? '' : 'none';
             });
 
             if (homeDirCount) {
-                homeDirCount.style.display = q ? 'inline-block' : 'none';
+                homeDirCount.style.display = 'inline-block';
                 homeDirCount.innerText = `${totalMatched} Found`;
             }
             if (homeDirEmpty) {
-                homeDirEmpty.style.display = q && totalMatched === 0 ? 'block' : 'none';
+                homeDirEmpty.style.display = totalMatched === 0 ? 'block' : 'none';
             }
+        }
+
+        vaultPills.forEach(btn => {
+            btn.addEventListener('click', () => {
+                vaultPills.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedDirectorate = btn.getAttribute('data-section') || 'all';
+                applyVaultSearchAndFilter(true);
+            });
+        });
+
+        homeDirSearch?.addEventListener('input', () => {
+            applyVaultSearchAndFilter(false);
         });
     }
 });
