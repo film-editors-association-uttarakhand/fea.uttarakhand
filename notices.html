@@ -511,19 +511,64 @@
             align-items: flex-end;
             gap: 3px;
         }
-
         .reg-signatory-line {
             font-size: 0.73rem;
             line-height: 1.35;
             color: #0f172a;
         }
-
         .reg-signatory-line strong {
             font-weight: 700;
             color: #0f172a;
         }
-
         .reg-signatory-line span {
+            color: #8a6510;
+            font-weight: 600;
+        }
+        .coauthor-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .coauthor-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 10px;
+            align-items: center;
+        }
+        .coauthor-remove-btn {
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid rgba(248, 113, 113, 0.4);
+            color: #fca5a5;
+            border-radius: 8px;
+            padding: 9px 11px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .coauthor-add-btn {
+            align-self: flex-start;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #bae6fd;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .notice-issuer-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 6px;
+        }
+        .notice-issuer-item {
+            font-size: 0.85rem;
+            color: #0f172a;
+            line-height: 1.4;
+        }
+        .notice-issuer-item span {
             color: #8a6510;
             font-weight: 600;
         }
@@ -556,75 +601,6 @@
             background: #0369a1;
             border-color: #0369a1;
             color: #ffffff;
-        }
-
-        .coauthor-rows {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .coauthor-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr auto;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .coauthor-remove-btn {
-            background: rgba(239, 68, 68, 0.14);
-            border: 1px solid rgba(248, 113, 113, 0.4);
-            color: #fca5a5;
-            border-radius: 8px;
-            padding: 9px 11px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .coauthor-remove-btn:hover {
-            background: #dc2626;
-            color: #ffffff;
-        }
-
-        .coauthor-add-btn {
-            align-self: flex-start;
-            background: rgba(56, 189, 248, 0.14);
-            border: 1px solid rgba(56, 189, 248, 0.45);
-            color: #bae6fd;
-            border-radius: 8px;
-            padding: 8px 14px;
-            font-size: 0.74rem;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 8px;
-        }
-
-        .coauthor-add-btn:hover {
-            background: #0284c7;
-            color: #ffffff;
-        }
-
-        .notice-issuer-list {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            margin-top: 6px;
-        }
-
-        .notice-issuer-item {
-            font-size: 0.85rem;
-            color: #0f172a;
-            line-height: 1.4;
-        }
-
-        .notice-issuer-item strong {
-            font-weight: 700;
-        }
-
-        .notice-issuer-item span {
-            color: #8a6510;
-            font-weight: 600;
         }
 
         .pagination-bar {
@@ -745,17 +721,11 @@
                 padding-left: 0 !important;
                 padding-top: 10px !important;
             }
-            body.theme-notices .reg-signatory-stack {
-                align-items: flex-start !important;
-            }
             body.theme-notices .reg-action-row {
                 width: 100% !important;
                 flex-direction: row !important;
                 justify-content: space-between !important;
                 align-items: center !important;
-            }
-            .coauthor-row {
-                grid-template-columns: 1fr !important;
             }
         }
     </style>
@@ -815,7 +785,7 @@
         <div>
             <span class="apex-ribbon-tag" id="featured-notice-tag">OPEN • LATEST CIRCULAR • 06 DEC 2026</span>
             <h2 id="featured-notice-title">Official Gala Passes Available Now — 5th Annual FEA Awards Gala 2026</h2>
-            <p id="featured-notice-desc">Issued by <strong>Vivek Singh</strong> — <span>Showcase Producer</span> • Core Committee — Click to read full circular & access portal links.</p>
+            <p id="featured-notice-desc">Issued by <strong>Vivek Singh (Event Logistics Head)</strong> • Core Committee — Click to read full circular & access portal links.</p>
         </div>
         <div class="apex-ribbon-actions">
             <div id="admin-session-info" class="admin-session-pill" style="display: none;">
@@ -953,7 +923,7 @@
 </div>
 
 <div id="post-notice-modal" class="modal-overlay">
-    <div class="modal-content" style="max-width: 640px; text-align: left;">
+    <div class="modal-content" style="max-width: 620px; text-align: left;">
         <span class="close-btn" id="close-post-notice">×</span>
         <div class="modal-header" style="text-align: center;">
             <h2 id="post-modal-heading">Publish Official Notice</h2>
@@ -1116,6 +1086,6 @@
 </footer>
 
 <script src="script.js?v=40"></script>
-<script src="notices.js?v=19"></script>
+<script src="notices.js?v=18"></script>
 </body>
 </html>

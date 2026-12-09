@@ -1,6 +1,9 @@
-// notices.js — Firebase-Driven Notice Board + Multi-Signatory Stacked Display
+// notices.js — Split-Screen White Dossier Ledger + Live Firebase Sync + Full Color-Coded Notice Types
 document.addEventListener("DOMContentLoaded", () => {
 
+    /* =========================================================
+       1. FIREBASE CONFIG (SAME DATABASE AS VOTING 2026)
+       ========================================================= */
     const USE_FIREBASE = true;
 
     const firebaseConfig = {
@@ -14,6 +17,9 @@ document.addEventListener("DOMContentLoaded", () => {
         measurementId: "G-DJ9NCS4DLC"
     };
 
+    /* =========================================================
+       2. DEFAULT NOTICES (36 OFFICIAL NOTICES)
+       ========================================================= */
     const defaultNotices = [];
 
     const LOCAL_NOTICES_KEY = "fea_2026_custom_notices_v1";
@@ -365,6 +371,9 @@ document.addEventListener("DOMContentLoaded", () => {
         return notice.adminType === currentAdmin.wing;
     }
 
+    /* =========================================================
+       4. FIREBASE + LOCAL STORAGE SYNC
+       ========================================================= */
     function loadLocalState() {
         try {
             customNotices = JSON.parse(localStorage.getItem(LOCAL_NOTICES_KEY) || "[]");
@@ -415,7 +424,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     const nextOverrides = {};
 
                     Object.entries(data).forEach(([key, val]) => {
-                        if (!val || val.deleted) return;
+                        if (!val) return;
                         if (key.startsWith("sys_")) {
                             nextOverrides[key] = val;
                         } else {
@@ -440,6 +449,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    /* =========================================================
+       5. MERGE & RENDER HORIZONTAL WHITE DOSSIER LEDGER STRIPS
+       ========================================================= */
     function getAllNotices() {
         const mergedDefaults = [];
         defaultNotices.forEach(def => {
@@ -468,19 +480,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function updateFeaturedRibbon(allNotices) {
+        if (!allNotices || allNotices.length === 0) return;
+        featuredNotice = allNotices[0];
         const tagEl = document.getElementById("featured-notice-tag");
         const titleEl = document.getElementById("featured-notice-title");
         const descEl = document.getElementById("featured-notice-desc");
 
-        if (!allNotices || allNotices.length === 0) {
-            featuredNotice = null;
-            if (tagEl) tagEl.innerText = "FIREBASE SYNC • LIVE NOTICE BOARD";
-            if (titleEl) titleEl.innerText = "No Notices Published Yet";
-            if (descEl) descEl.innerHTML = "Publish notices from Firebase or the Admin portal to display live circulars here.";
-            return;
-        }
-
-        featuredNotice = allNotices[0];
         if (tagEl) {
             tagEl.innerText = `${String(featuredNotice.badge || "CIRCULAR").toUpperCase()} • LATEST SECRETARIAT CIRCULAR • ${featuredNotice.date || ""}`;
         }
@@ -488,9 +493,8 @@ document.addEventListener("DOMContentLoaded", () => {
             titleEl.innerText = featuredNotice.title || "";
         }
         if (descEl) {
-            const sigs = getNoticeSignatories(featuredNotice);
-            const sigSummary = sigs.map(s => `<strong>${escapeHTML(s.name)}</strong>${s.role ? ` (${escapeHTML(s.role)})` : ""}`).join(", ");
-            descEl.innerHTML = `Issued by ${sigSummary} • ${escapeHTML(getWingDisplayName(featuredNotice.adminType))} — Click to read full circular & access portal links.`;
+            const roleText = featuredNotice.designation ? ` (${escapeHTML(featuredNotice.designation)})` : "";
+            descEl.innerHTML = `Issued by <strong>${escapeHTML(featuredNotice.postedBy)}${roleText}</strong> • ${escapeHTML(featuredNotice.adminType)} — Click to read full circular & access portal links.`;
         }
     }
 
@@ -512,8 +516,7 @@ document.addEventListener("DOMContentLoaded", () => {
             .filter(n => {
                 const matchWing = activeWing === "all" || n.adminType === activeWing;
                 const matchTag = activeTag === "all" || (n.badge || "").toLowerCase() === activeTag.toLowerCase();
-                const sigs = getNoticeSignatories(n).map(s => `${s.name} ${s.role}`).join(" ");
-                const hay = `${n.title} ${n.body} ${n.postedBy} ${n.designation || ""} ${sigs} ${n.adminType} ${n.badge} ${n.date}`.toLowerCase();
+                const hay = `${n.title} ${n.body} ${n.postedBy} ${n.designation || ""} ${n.adminType} ${n.badge} ${n.date}`.toLowerCase();
                 const matchSearch = !searchQuery || hay.includes(searchQuery);
                 return matchWing && matchTag && matchSearch;
             })
@@ -551,7 +554,6 @@ document.addEventListener("DOMContentLoaded", () => {
             card.setAttribute("data-default", notice.isDefault ? "1" : "0");
 
             const snippet = (notice.body || "").replace(/\s+/g, " ").trim();
-            const signatories = getNoticeSignatories(notice);
 
             const adminControlsHtml = canManageNotice(notice)
                 ? `<div class="notice-admin-btns" style="margin-top: 4px;">
@@ -567,7 +569,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
 
                 <div class="reg-center-block">
-                    <div class="reg-div-label">${escapeHTML(getWingDisplayName(notice.adminType))}</div>
+                    <div class="reg-div-label">${escapeHTML(notice.adminType)}</div>
                     <h4>${escapeHTML(notice.title)}</h4>
                     <p class="reg-sub">${escapeHTML(snippet)}</p>
                 </div>
@@ -581,48 +583,49 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
             `;
             gridEl.appendChild(card);
-
             function applyMobileVaultStack() {
-                const workspace = document.querySelector(".vault-workspace");
-                const sidebar = document.querySelector(".vault-sidebar");
-                const isMobile = window.innerWidth <= 980;
+            const workspace = document.querySelector(".vault-workspace");
+            const sidebar = document.querySelector(".vault-sidebar");
+            const isMobile = window.innerWidth <= 980;
 
-                if (workspace) {
-                    workspace.style.display = "grid";
-                    workspace.style.gridTemplateColumns = isMobile ? "1fr" : "280px 1fr";
-                    workspace.style.gap = isMobile ? "20px" : "24px";
-                }
-
-                if (sidebar) {
-                    sidebar.style.position = isMobile ? "static" : "sticky";
-                    sidebar.style.top = isMobile ? "auto" : "96px";
-                }
-
-                if (gridEl) {
-                    gridEl.style.display = "flex";
-                    gridEl.style.flexDirection = "column";
-                    gridEl.style.gap = "14px";
-                    gridEl.style.width = "100%";
-
-                    gridEl.querySelectorAll(".reg-card").forEach(c => {
-                        c.style.display = "grid";
-                        c.style.gridTemplateColumns = isMobile ? "1fr" : "165px 1fr 220px";
-                        c.style.width = "100%";
-                        c.style.minWidth = "0";
-                    });
-                }
+            if (workspace) {
+                workspace.style.display = "grid";
+                workspace.style.gridTemplateColumns = isMobile ? "1fr" : "280px 1fr";
+                workspace.style.gap = isMobile ? "20px" : "24px";
             }
 
-            applyMobileVaultStack();
-            window.addEventListener("resize", applyMobileVaultStack);
+            if (sidebar) {
+                sidebar.style.position = isMobile ? "static" : "sticky";
+                sidebar.style.top = isMobile ? "auto" : "96px";
+            }
+
+            if (gridEl) {
+                gridEl.style.display = "flex";
+                gridEl.style.flexDirection = "column";
+                gridEl.style.gap = "14px";
+                gridEl.style.width = "100%";
+
+                gridEl.querySelectorAll(".reg-card").forEach(c => {
+                    c.style.display = "grid";
+                    c.style.gridTemplateColumns = isMobile ? "1fr" : "165px 1fr 195px";
+                    c.style.width = "100%";
+                    c.style.minWidth = "0";
+                });
+            }
+        }
+
+        applyMobileVaultStack();
+        window.addEventListener("resize", applyMobileVaultStack);
         });
     }
 
+    /* =========================================================
+       6. FULL NOTICE READER MODAL (WHITE CARD)
+       ========================================================= */
     function openViewModal(notice) {
         if (!viewModal || !notice) return;
         const slug = getBadgeSlug(notice.badge);
         const noticeKey = notice.isDefault ? notice.id : (notice.firebaseKey || notice.id);
-        const signatories = getNoticeSignatories(notice);
 
         const badgeEl = document.getElementById("view-notice-badge");
         badgeEl.innerText = notice.badge || "Circular";
@@ -631,7 +634,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("view-notice-date").innerText = notice.date || "";
         document.getElementById("view-notice-title").innerText = notice.title || "";
         document.getElementById("view-notice-body").innerText = notice.body || "";
-        document.getElementById("view-notice-wing").innerText = getWingDisplayName(notice.adminType) || "";
+        document.getElementById("view-notice-wing").innerText = notice.adminType || "";
         document.getElementById("view-notice-issuer").innerHTML = `
             <div>Issued by:</div>
             <div class="notice-issuer-list">${renderSignatoryStackHTML(signatories, "notice-issuer-item")}</div>
@@ -703,15 +706,17 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    /* =========================================================
+       7. PUBLISH / EDIT MODAL HELPERS
+       ========================================================= */
     function openCreateModal() {
         if (!currentAdmin) return;
         editingNotice = null;
         postNoticeForm.reset();
-        const wingLabel = getWingDisplayName(currentAdmin.wing);
         if (postModalHeading) postModalHeading.innerText = "Publish Official Notice";
         if (postModalSubmitBtn) postModalSubmitBtn.innerText = "Publish Notice Live";
-        if (publisherWingBadge) publisherWingBadge.innerText = `Authorized Wing: ${wingLabel}`;
-        populateSignatoryRows(currentAdmin.wing, [{ name: "", role: "" }]);
+        if (publisherWingBadge) publisherWingBadge.innerText = `Authorized Wing: ${currentAdmin.wing}`;
+        populateWingRosterUI();
         postModal.classList.add("active");
         document.body.style.overflow = "hidden";
     }
@@ -719,9 +724,8 @@ document.addEventListener("DOMContentLoaded", () => {
     function openEditModal(notice) {
         if (!currentAdmin || !canManageNotice(notice)) return;
         editingNotice = notice;
-        const wingLabel = getWingDisplayName(notice.adminType);
 
-        populateSignatoryRows(notice.adminType, getNoticeSignatories(notice));
+        populateWingRosterUI(notice.adminType, notice.postedBy || "", notice.designation || "");
         document.getElementById("notice-badge-select").value = notice.badge || "Circular";
         document.getElementById("notice-title-input").value = notice.title || "";
         document.getElementById("notice-body-input").value = notice.body || "";
@@ -731,7 +735,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (postModalHeading) postModalHeading.innerText = "Edit Official Notice";
         if (postModalSubmitBtn) postModalSubmitBtn.innerText = "Save Notice Changes";
         if (publisherWingBadge) {
-            publisherWingBadge.innerText = `Editing (${wingLabel}) • Logged in as ${getWingDisplayName(currentAdmin.wing)}`;
+            publisherWingBadge.innerText = `Editing (${notice.adminType}) • Logged in as ${currentAdmin.wing}`;
         }
 
         postModal.classList.add("active");
@@ -744,14 +748,6 @@ document.addEventListener("DOMContentLoaded", () => {
         postModal.classList.remove("active");
         document.body.style.overflow = "auto";
     }
-
-    document.getElementById("add-signatory-row-btn")?.addEventListener("click", () => {
-        const container = document.getElementById("notice-signatories-container");
-        if (!container) return;
-        const wingCtx = editingNotice ? editingNotice.adminType : (currentAdmin?.wing || null);
-        container.appendChild(buildSignatoryRowElement(wingCtx, "", "", true));
-        refreshRemoveButtons();
-    });
 
     async function handleDeleteNotice(key, isDef) {
         const target = findNoticeByKey(key, isDef);
@@ -795,15 +791,17 @@ document.addEventListener("DOMContentLoaded", () => {
         showToast("Notice deleted");
     }
 
+    /* =========================================================
+       8. ADMIN AUTH, PUBLISH, EDIT & DELETE HANDLERS
+       ========================================================= */
     function updateAdminUI() {
         if (currentAdmin) {
-            const wingLabel = getWingDisplayName(currentAdmin.wing);
             if (sessionInfoEl) sessionInfoEl.style.display = "inline-flex";
-            if (sessionLabelEl) sessionLabelEl.innerText = `Logged in: ${wingLabel}`;
+            if (sessionLabelEl) sessionLabelEl.innerText = `Admin: ${currentAdmin.wing}`;
             if (openLoginBtn) openLoginBtn.style.display = "none";
             if (openPostBtn) openPostBtn.style.display = "inline-block";
             if (logoutBtn) logoutBtn.style.display = "inline-block";
-            if (publisherWingBadge) publisherWingBadge.innerText = `Authorized Wing: ${wingLabel}`;
+            if (publisherWingBadge) publisherWingBadge.innerText = `Authorized Wing: ${currentAdmin.wing}`;
         } else {
             if (sessionInfoEl) sessionInfoEl.style.display = "none";
             if (openLoginBtn) openLoginBtn.style.display = "inline-block";
@@ -870,7 +868,7 @@ document.addEventListener("DOMContentLoaded", () => {
             e.target.reset();
             loginModal.classList.remove("active");
             document.body.style.overflow = "auto";
-            showToast(`Logged in as ${getWingDisplayName(wing)} Admin`);
+            showToast(`Logged in as ${wing} Admin`);
         } catch (err) {
             loginErrorEl.innerText = "Invalid Admin ID or Passcode.";
             loginErrorEl.style.display = "block";
@@ -907,7 +905,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 role: (row.querySelector(".sig-role-select")?.value || "").trim()
             }))
             .filter(s => s.name);
-
         const badge = document.getElementById("notice-badge-select").value;
         const title = document.getElementById("notice-title-input").value.trim();
         const body = document.getElementById("notice-body-input").value.trim();
@@ -915,10 +912,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const linkLabel = document.getElementById("notice-link-label").value.trim();
 
         if (signatories.length === 0 || !title || !body) return;
+        const posterName = signatories.map(s => s.name).join(", ");
+        const posterTitle = signatories.map(s => s.role).filter(Boolean).join(" | ");
 
-        const postedBySummary = signatories.map(s => s.name).join(", ");
-        const designationSummary = signatories.map(s => s.role).filter(Boolean).join(" | ");
-
+        // EDIT EXISTING NOTICE
         if (editingNotice) {
             if (!canManageNotice(editingNotice)) {
                 showToast("You do not have permission to edit this notice");
@@ -932,8 +929,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 date: editingNotice.date,
                 title,
                 body,
-                postedBy: postedBySummary,
-                designation: designationSummary,
+                postedBy: posterName,
+                designation: posterTitle,
                 signatories,
                 adminType: editingNotice.adminType,
                 linkUrl,
@@ -975,6 +972,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        // PUBLISH NEW NOTICE
         const newNotice = {
             id: "notice_" + Date.now(),
             badge,
@@ -982,8 +980,8 @@ document.addEventListener("DOMContentLoaded", () => {
             date: formatTodayDate(),
             title,
             body,
-            postedBy: postedBySummary,
-            designation: designationSummary,
+            postedBy: posterName,
+            designation: posterTitle,
             signatories,
             adminType: currentAdmin.wing,
             linkUrl,
@@ -1007,9 +1005,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         closePostModal();
-        showToast(`Notice Published (${getWingDisplayName(currentAdmin.wing)})`);
+        showToast(`Notice Published by ${posterName} (${currentAdmin.wing})`);
     });
 
+    // Click delegation on Notice Strips (Edit, Delete, or Open Full Notice)
     gridEl.addEventListener("click", (e) => {
         const editBtn = e.target.closest(".notice-edit-btn");
         if (editBtn && currentAdmin) {
@@ -1033,6 +1032,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    // Wing Pills Filter
     document.querySelectorAll("#notices-filters .wing-pill").forEach(btn => {
         btn.addEventListener("click", () => {
             document.querySelectorAll("#notices-filters .wing-pill").forEach(b => b.classList.remove("active"));
@@ -1043,6 +1043,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    // Notice Classification Tag Filter
     const tagSelect = document.getElementById("notices-tag-select");
     if (tagSelect) {
         tagSelect.addEventListener("change", (e) => {
@@ -1052,6 +1053,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Sort Select
     const sortSelect = document.getElementById("notices-sort-select");
     if (sortSelect) {
         sortSelect.addEventListener("change", (e) => {
@@ -1061,6 +1063,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Search Input
     const searchInput = document.getElementById("notices-search");
     if (searchInput) {
         searchInput.addEventListener("input", (e) => {
@@ -1070,6 +1073,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Pagination Buttons
     prevPageBtn?.addEventListener("click", () => {
         if (currentPage > 1) {
             currentPage--;
@@ -1087,7 +1091,7 @@ document.addEventListener("DOMContentLoaded", () => {
     loadLocalState();
     updateAdminUI();
     initDatabase();
-
+    
     document.querySelectorAll(".urgent-quick-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
             const pickedTag = btn.getAttribute("data-quick-tag") || "all";

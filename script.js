@@ -411,20 +411,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5. Profiles Modal Logic (Member ID + Conferred Titles + Verified Upto 2027 Badge)
     const profileModal = document.getElementById('profile-modal');
 
-    const BOARD_DIRECTOR_ROLES = {
-        "Shivani Joshi": { boardRole: "Chairperson (Board of Directors)", boardId: "FEA-GD5786" },
-        "Sarvesh Kushwaha": { boardRole: "Managing Director (Board of Directors)", boardId: "FEA-ED2322" },
-        "Narendra Negi": { boardRole: "Founding Director & Board Member", boardId: "FEA-CC2951" },
-        "Ronish": { boardRole: "Director of Operations (Board of Directors)", boardId: "FEA-CC6234" },
-        "Sunita Dandriyal": { boardRole: "Board Director — VFX, CGI & Motion", boardId: "FEA-VX6577" },
-        "Mallika Arora": { boardRole: "Board Director — Audio & Sound", boardId: "FEA-SD2250" },
-        "Sneha Rana": { boardRole: "Board Director — Campaigns & Design Systems", boardId: "FEA-GD3190" },
-        "Sumit": { boardRole: "Board Director — Governance & Secretariat", boardId: "FEA-CC2681" },
-        "Hemchand Pandey": { boardRole: "Board Director — Regional Chapters", boardId: "FEA-CC9385" },
-        "Priya Rawat": { boardRole: "Board Director — Legal & Rights Governance", boardId: "FEA-CC9042" },
-        "Rohit Chauhan": { boardRole: "Board Director — Registry & Member Affairs", boardId: "FEA-CC8226" },
-        "Vivek Singh": { boardRole: "Board Director — Events & Gala Operations", boardId: "FEA-CC4931" },
-        "Neha Karki": { boardRole: "Board Director — Public Relations & Partnerships", boardId: "FEA-CC1041" }
+    const BACKBONE_13_ROLES = {
+        "Shivani Joshi": { backboneRole: "Chairperson (Board of Directors)", boardId: "FEA-GD5786" },
+        "Sarvesh Kushwaha": { backboneRole: "Managing Director (Board of Directors)", boardId: "FEA-ED2322" },
+        "Narendra Negi": { backboneRole: "Founding Director & Board Member", boardId: "FEA-CC2951" },
+        "Ronish": { backboneRole: "Director of Operations (Board of Directors)", boardId: "FEA-CC6234" },
+        "Sunita Dandriyal": { backboneRole: "Board Director — VFX, CGI & Motion", boardId: "FEA-VX6577" },
+        "Mallika Arora": { backboneRole: "Board Director — Audio & Sound", boardId: "FEA-SD2250" },
+        "Sneha Rana": { backboneRole: "Board Director — Campaigns & Design Systems", boardId: "FEA-GD3190" },
+        "Sumit": { backboneRole: "Board Director — Governance & Secretariat", boardId: "FEA-CC2681" },
+        "Hemchand Pandey": { backboneRole: "Board Director — Regional Chapters", boardId: "FEA-CC9385" },
+        "Priya Rawat": { backboneRole: "Board Director — Legal & Rights Governance", boardId: "FEA-CC9042" },
+        "Rohit Chauhan": { backboneRole: "Board Director — Registry & Member Affairs", boardId: "FEA-CC8226" },
+        "Vivek Singh": { backboneRole: "Board Director — Events & Gala Operations", boardId: "FEA-CC4931" },
+        "Neha Karki": { backboneRole: "Board Director — Public Relations & Partnerships", boardId: "FEA-CC1041" }
     };
 
     function openProfileForMember(memberName, sectionId = "", overrideRole = "") {
@@ -433,11 +433,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = memberProfiles[cleanName];
         if (!data) return;
 
-        const isBoardView = sectionId === "board" || Boolean(overrideRole);
-        const boardEntry = isBoardView ? BOARD_DIRECTOR_ROLES[cleanName] : null;
+        const isBackboneView = sectionId === "board" || Boolean(overrideRole);
+        const backboneEntry = isBackboneView ? BACKBONE_13_ROLES[cleanName] : null;
         const record = findMemberRecord(cleanName, sectionId);
-        const memberId = (boardEntry && boardEntry.boardId) || (record ? record.id : "FEA-MEMBER");
-        const displayRole = overrideRole || (boardEntry && boardEntry.boardRole) || data.role;
+        const memberId = (backboneEntry && backboneEntry.boardId) || (record ? record.id : "FEA-MEMBER");
+        const displayRole = isBackboneView
+            ? (overrideRole || (backboneEntry && backboneEntry.backboneRole) || data.role)
+            : ((record && record.role) || data.role);
 
         const idEl = document.getElementById('profile-modal-id');
         if (idEl) {
@@ -764,5 +766,99 @@ document.addEventListener('DOMContentLoaded', () => {
         homeDirSearch?.addEventListener('input', () => {
             applyVaultSearchAndFilter(false);
         });
+    }
+
+    // 13. Hybrid Live Traffic Counter (Persisted + Randomized Start in 14,676–35,967 + Slow Fluctuation + Real Firebase Active Users)
+    const trafficEl = document.getElementById('live-traffic-count');
+    if (trafficEl) {
+        const MIN_TRAFFIC = 14676;
+        const MAX_TRAFFIC = 35967;
+        const TRAFFIC_STATE_KEY = 'fea_2026_live_traffic_state_v1';
+        let realActiveUsers = 0;
+
+        function readPersistedBase() {
+            try {
+                const raw = localStorage.getItem(TRAFFIC_STATE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    const savedVal = Number(parsed?.value);
+                    const savedAt = Number(parsed?.updatedAt || 0);
+                    if (!Number.isNaN(savedVal) && savedVal >= MIN_TRAFFIC && savedVal <= MAX_TRAFFIC) {
+                        const elapsedSec = Math.max(0, Math.floor((Date.now() - savedAt) / 1000));
+                        const drift = Math.floor((Math.random() * 120 - 45) * Math.min(1, elapsedSec / 120));
+                        return Math.max(MIN_TRAFFIC, Math.min(MAX_TRAFFIC, savedVal + drift));
+                    }
+                }
+            } catch (e) {}
+            const span = MAX_TRAFFIC - MIN_TRAFFIC + 1;
+            const weightedRandom = Math.floor(Math.pow(Math.random(), 1.65) * span);
+            return Math.max(MIN_TRAFFIC, Math.min(MAX_TRAFFIC, MIN_TRAFFIC + weightedRandom));
+        }
+
+        function persistBase() {
+            try {
+                localStorage.setItem(TRAFFIC_STATE_KEY, JSON.stringify({
+                    value: baseTraffic,
+                    updatedAt: Date.now()
+                }));
+            } catch (e) {}
+        }
+
+        let baseTraffic = readPersistedBase();
+
+        function renderTraffic() {
+            const total = Math.min(MAX_TRAFFIC, baseTraffic + realActiveUsers);
+            trafficEl.innerText = total.toLocaleString('en-IN');
+        }
+        renderTraffic();
+        persistBase();
+
+        function scheduleNextTrafficTick() {
+            const delayMs = (Math.floor(Math.random() * 14) + 12) * 1000; // 12–25 sec slow natural pace
+            setTimeout(() => {
+                const delta = Math.floor(Math.random() * 54) - 18; // -18 to +35 gentle swing
+                baseTraffic = Math.max(MIN_TRAFFIC, Math.min(MAX_TRAFFIC, baseTraffic + delta));
+                renderTraffic();
+                persistBase();
+                scheduleNextTrafficTick();
+            }, delayMs);
+        }
+        scheduleNextTrafficTick();
+
+        (async function initLivePresence() {
+            try {
+                const { initializeApp, getApps, getApp } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
+                const { getDatabase, ref, onValue, push, set, onDisconnect, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
+
+                const firebaseConfig = {
+                    apiKey: "AIzaSyC7iCcElQL-XNuaGh6DRWVhc3phR-BYpV4",
+                    authDomain: "fea-voting2026.firebaseapp.com",
+                    databaseURL: "https://fea-voting2026-default-rtdb.asia-southeast1.firebasedatabase.app",
+                    projectId: "fea-voting2026",
+                    storageBucket: "fea-voting2026.firebasestorage.app",
+                    messagingSenderId: "509840519426",
+                    appId: "1:509840519426:web:1295c7f5f61f7afa61121b"
+                };
+
+                const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+                const db = getDatabase(app);
+                const presenceListRef = ref(db, "fea_2026_live_presence");
+                const connectedRef = ref(db, ".info/connected");
+
+                onValue(connectedRef, (snap) => {
+                    if (snap.val() === true) {
+                        const mySessionRef = push(presenceListRef);
+                        onDisconnect(mySessionRef).remove();
+                        set(mySessionRef, { onlineAt: serverTimestamp() });
+                    }
+                });
+
+                onValue(presenceListRef, (snap) => {
+                    const activeObj = snap.val() || {};
+                    realActiveUsers = Object.keys(activeObj).length;
+                    renderTraffic();
+                });
+            } catch (e) {}
+        })();
     }
 });
