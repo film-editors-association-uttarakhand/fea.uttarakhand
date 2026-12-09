@@ -536,7 +536,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
 
         if (showingCountEl) showingCountEl.innerText = filtered.length;
-        if (emptyStateEl) emptyStateEl.style.display = filtered.length === 0 ? "block" : "none";
+        if (emptyStateEl) {
+            emptyStateEl.innerText = all.length === 0
+                ? "No notices found in Firebase (fea_2026_notices) yet. Publish a notice to see it here."
+                : "No matching notices found in the FEA archive.";
+            emptyStateEl.style.display = filtered.length === 0 ? "block" : "none";
+        }
 
         if (pageIndicatorEl) pageIndicatorEl.innerText = `Page ${currentPage} of ${totalPages}`;
         if (prevPageBtn) prevPageBtn.disabled = currentPage <= 1;
@@ -584,7 +589,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
             `;
             gridEl.appendChild(card);
-            function applyMobileVaultStack() {
+        });
+
+        function applyMobileVaultStack() {
             const workspace = document.querySelector(".vault-workspace");
             const sidebar = document.querySelector(".vault-sidebar");
             const isMobile = window.innerWidth <= 980;
@@ -608,7 +615,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 gridEl.querySelectorAll(".reg-card").forEach(c => {
                     c.style.display = "grid";
-                    c.style.gridTemplateColumns = isMobile ? "1fr" : "165px 1fr 195px";
+                    c.style.gridTemplateColumns = isMobile ? "1fr" : "165px 1fr 220px";
                     c.style.width = "100%";
                     c.style.minWidth = "0";
                 });
@@ -617,7 +624,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         applyMobileVaultStack();
         window.addEventListener("resize", applyMobileVaultStack);
-        });
     }
 
     /* =========================================================
