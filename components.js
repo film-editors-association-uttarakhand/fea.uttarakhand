@@ -23,7 +23,7 @@
         <ul class="nav-links">
             <li><a href="index.html"${activeClass('index.html')}>Home</a></li>
             <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
-            <li><a href="board.html"${activeClass('board.html')}>Board of Directors</a></li>
+            <li><a href="board.html"${activeClass('board.html')}>The Backbone 13</a></li>
             <li><a href="notices.html"${activeClass('notices.html')}>Notices</a></li>
             <li><a href="voting.html"${activeClass('voting.html')}>Voting 2026</a></li>
             <li><a href="gala.html"${activeClass('gala.html')}>Gala Pass</a></li>

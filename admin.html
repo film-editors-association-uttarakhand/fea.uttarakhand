@@ -366,7 +366,7 @@
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
-            <li><a href="board.html">Board of Directors</a></li>
+            <li><a href="board.html">The Backbone 13</a></li>
             <li><a href="notices.html">Notices</a></li>
             <li><a href="voting.html">Voting 2026</a></li>
             <li><a href="gala.html">Gala Pass</a></li>
@@ -449,14 +449,14 @@
                     <div>
                         <label class="admin-field-label">Admin Wing</label>
                         <select id="admin-role-select" class="glass-input" required>
-                            <option value="" disabled selected>Select Admin Category</option>
-                            <option value="Board of Directors">0. Board of Directors (BOD)</option>
-                            <option value="Core Committee">1. Core Committee Member</option>
-                            <option value="Editorial Directorate">2. Editorial Directorate</option>
-                            <option value="Graphic Designer">3. Creative Directorate (GD)</option>
-                            <option value="Audio & Sound Directorate">4. Audio & Sound Directorate (SD)</option>
-                            <option value="VFX, CGI & Motion Directorate">5. VFX, CGI & Motion Directorate (VX)</option>
-                        </select>
+    <option value="" disabled selected>Select Admin Category</option>
+    <option value="Board of Directors">0. The Backbone 13 (BOD)</option>
+    <option value="Core Committee">1. Core Committee Member</option>
+    <option value="Editorial Directorate">2. Editorial Directorate</option>
+    <option value="Graphic Designer">3. Creative Directorate (GD)</option>
+    <option value="Audio & Sound Directorate">4. Audio & Sound Directorate (SD)</option>
+    <option value="VFX, CGI & Motion Directorate">5. VFX, CGI & Motion Directorate (VX)</option>
+</select>
                     </div>
 
                     <div>
@@ -1124,24 +1124,29 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    function getWingDisplayName(wing) {
+        return wing === "Board of Directors" ? "The Backbone 13" : wing;
+    }
+
     function renderAdminState() {
         const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
         if (session && session.wing) {
+            const wingLabel = getWingDisplayName(session.wing);
             loginSection.style.display = "none";
             dashSection.style.display = "block";
             if (topSessionBar) topSessionBar.style.display = "flex";
-            dashLabel.innerText = `Logged in: ${session.wing}`;
+            dashLabel.innerText = `Logged in: ${wingLabel}`;
             if (votePanel) votePanel.style.display = (session.wing === "Core Committee" || session.wing === "Board of Directors") ? "flex" : "none";
             startStandingsSync();
             startVerificationSync();
             if (session.wing === "Core Committee" || session.wing === "Board of Directors") {
                 permTag.innerText = "FULL ACCESS";
-                permDesc.innerText = `${session.wing} access: Publish new notices, edit or delete notices from ANY wing, and manage Voting 2026.`;
-                if (ribbonSubtitle) ribbonSubtitle.innerText = `${session.wing} Full Access Active — Notice Board, Live Vote Distributor, Defending Standings & Member ID Verification Audit.`;
+                permDesc.innerText = `${wingLabel} access: Publish new notices, edit or delete notices from ANY wing, and manage Voting 2026.`;
+                if (ribbonSubtitle) ribbonSubtitle.innerText = `${wingLabel} Full Access Active — Notice Board, Live Vote Distributor, Defending Standings & Member ID Verification Audit.`;
             } else {
-                permTag.innerText = `${session.wing.toUpperCase()} ONLY`;
-                permDesc.innerText = `${session.wing} access: Publish new notices, and edit or delete notices posted under ${session.wing}.`;
-                if (ribbonSubtitle) ribbonSubtitle.innerText = `${session.wing} Directorate Access Active — Manage wing notices, live defending standings, and Member ID verification audit.`;
+                permTag.innerText = `${wingLabel.toUpperCase()} ONLY`;
+                permDesc.innerText = `${wingLabel} access: Publish new notices, and edit or delete notices posted under ${wingLabel}.`;
+                if (ribbonSubtitle) ribbonSubtitle.innerText = `${wingLabel} Directorate Access Active — Manage wing notices, live defending standings, and Member ID verification audit.`;
             }
         } else {
             loginSection.style.display = "block";

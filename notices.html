@@ -403,7 +403,7 @@
             border-radius: 14px;
             padding: 18px 22px;
             display: grid;
-            grid-template-columns: 165px 1fr 195px;
+            grid-template-columns: 165px 1fr 220px;
             gap: 20px;
             align-items: center;
             cursor: pointer;
@@ -505,11 +505,27 @@
             border-left: 1px solid #e2e8f0;
         }
 
-        .reg-led {
-            font-size: 0.75rem;
+        .reg-signatory-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 3px;
+        }
+
+        .reg-signatory-line {
+            font-size: 0.73rem;
+            line-height: 1.35;
+            color: #0f172a;
+        }
+
+        .reg-signatory-line strong {
             font-weight: 700;
             color: #0f172a;
-            line-height: 1.35;
+        }
+
+        .reg-signatory-line span {
+            color: #8a6510;
+            font-weight: 600;
         }
 
         .reg-action-row {
@@ -540,6 +556,75 @@
             background: #0369a1;
             border-color: #0369a1;
             color: #ffffff;
+        }
+
+        .coauthor-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .coauthor-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .coauthor-remove-btn {
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid rgba(248, 113, 113, 0.4);
+            color: #fca5a5;
+            border-radius: 8px;
+            padding: 9px 11px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .coauthor-remove-btn:hover {
+            background: #dc2626;
+            color: #ffffff;
+        }
+
+        .coauthor-add-btn {
+            align-self: flex-start;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #bae6fd;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .coauthor-add-btn:hover {
+            background: #0284c7;
+            color: #ffffff;
+        }
+
+        .notice-issuer-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 6px;
+        }
+
+        .notice-issuer-item {
+            font-size: 0.85rem;
+            color: #0f172a;
+            line-height: 1.4;
+        }
+
+        .notice-issuer-item strong {
+            font-weight: 700;
+        }
+
+        .notice-issuer-item span {
+            color: #8a6510;
+            font-weight: 600;
         }
 
         .pagination-bar {
@@ -660,11 +745,17 @@
                 padding-left: 0 !important;
                 padding-top: 10px !important;
             }
+            body.theme-notices .reg-signatory-stack {
+                align-items: flex-start !important;
+            }
             body.theme-notices .reg-action-row {
                 width: 100% !important;
                 flex-direction: row !important;
                 justify-content: space-between !important;
                 align-items: center !important;
+            }
+            .coauthor-row {
+                grid-template-columns: 1fr !important;
             }
         }
     </style>
@@ -686,7 +777,7 @@
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
-            <li><a href="board.html">Board of Directors</a></li>
+            <li><a href="board.html">The Backbone 13</a></li>
             <li><a href="notices.html" class="active">Notices</a></li>
             <li><a href="voting.html">Voting 2026</a></li>
             <li><a href="certifications.html">Certifications</a></li>
@@ -724,7 +815,7 @@
         <div>
             <span class="apex-ribbon-tag" id="featured-notice-tag">OPEN • LATEST CIRCULAR • 06 DEC 2026</span>
             <h2 id="featured-notice-title">Official Gala Passes Available Now — 5th Annual FEA Awards Gala 2026</h2>
-            <p id="featured-notice-desc">Issued by <strong>Vivek Singh (Event Logistics Head)</strong> • Core Committee — Click to read full circular & access portal links.</p>
+            <p id="featured-notice-desc">Issued by <strong>Vivek Singh</strong> — <span>Showcase Producer</span> • Core Committee — Click to read full circular & access portal links.</p>
         </div>
         <div class="apex-ribbon-actions">
             <div id="admin-session-info" class="admin-session-pill" style="display: none;">
@@ -758,7 +849,7 @@
             <label>Issuing Wing</label>
             <div class="wing-pills" id="notices-filters">
                 <button class="wing-pill active" data-wing="all">All Notices (36)</button>
-                <button class="wing-pill" data-wing="Board of Directors">Board of Directors</button>
+                <button class="wing-pill" data-wing="Board of Directors">The Backbone 13</button>
                 <button class="wing-pill" data-wing="Core Committee">Core Committee</button>
                 <button class="wing-pill" data-wing="Editorial Directorate">Editorial Directorate</button>
                 <button class="wing-pill" data-wing="Graphic Designer">Creative Directorate (GD)</button>
@@ -838,7 +929,7 @@
             <label class="admin-field-label">Admin Wing</label>
             <select id="admin-role-select" class="glass-input" required>
                 <option value="" disabled selected>Select Admin Category</option>
-                <option value="Board of Directors">0. Board of Directors (BOD)</option>
+                <option value="Board of Directors">0. The Backbone 13 (BOD)</option>
                 <option value="Core Committee">1. Core Committee Member</option>
                 <option value="Editorial Directorate">2. Editorial Directorate</option>
                 <option value="Graphic Designer">3. Creative Directorate (GD)</option>
@@ -862,7 +953,7 @@
 </div>
 
 <div id="post-notice-modal" class="modal-overlay">
-    <div class="modal-content" style="max-width: 620px; text-align: left;">
+    <div class="modal-content" style="max-width: 640px; text-align: left;">
         <span class="close-btn" id="close-post-notice">×</span>
         <div class="modal-header" style="text-align: center;">
             <h2 id="post-modal-heading">Publish Official Notice</h2>
@@ -870,19 +961,10 @@
             <div class="divider" style="margin-bottom: 24px;"></div>
         </div>
         <form id="post-notice-form" style="display: flex; flex-direction: column; gap: 14px;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
-                <div>
-                    <label class="admin-field-label">Who is posting this notice? (Full Name) *</label>
-                    <select id="notice-poster-name" class="glass-input" required>
-                        <option value="" disabled selected>Select Full Name</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="admin-field-label">Designation / Post *</label>
-                    <select id="notice-poster-title" class="glass-input" required>
-                        <option value="" disabled selected>Select Designation / Post</option>
-                    </select>
-                </div>
+            <div>
+                <label class="admin-field-label">Issuing People & Designations (One Per Line After Publish) *</label>
+                <div id="notice-signatories-container" class="coauthor-rows"></div>
+                <button type="button" id="add-signatory-row-btn" class="coauthor-add-btn">+ Add Another Person</button>
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr; gap: 14px;">
@@ -1034,6 +1116,6 @@
 </footer>
 
 <script src="script.js?v=40"></script>
-<script src="notices.js?v=18"></script>
+<script src="notices.js?v=19"></script>
 </body>
 </html>
