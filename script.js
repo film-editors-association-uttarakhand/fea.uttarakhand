@@ -768,67 +768,28 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 13. Hybrid Live Traffic Counter (Persisted + Randomized Start in 14,676–35,967 + Slow Fluctuation + Real Firebase Active Users)
+    // 13. Shared Firebase-Synced Hybrid Live Traffic Counter (Consistent Across Devices + 14,676 to 35,967 + Real Active Users)
     const trafficEl = document.getElementById('live-traffic-count');
     if (trafficEl) {
         const MIN_TRAFFIC = 14676;
         const MAX_TRAFFIC = 35967;
-        const TRAFFIC_STATE_KEY = 'fea_2026_live_traffic_state_v1';
+        let baseTraffic = 15420;
         let realActiveUsers = 0;
 
-        function readPersistedBase() {
-            try {
-                const raw = localStorage.getItem(TRAFFIC_STATE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    const savedVal = Number(parsed?.value);
-                    const savedAt = Number(parsed?.updatedAt || 0);
-                    if (!Number.isNaN(savedVal) && savedVal >= MIN_TRAFFIC && savedVal <= MAX_TRAFFIC) {
-                        const elapsedSec = Math.max(0, Math.floor((Date.now() - savedAt) / 1000));
-                        const drift = Math.floor((Math.random() * 120 - 45) * Math.min(1, elapsedSec / 120));
-                        return Math.max(MIN_TRAFFIC, Math.min(MAX_TRAFFIC, savedVal + drift));
-                    }
-                }
-            } catch (e) {}
-            const span = MAX_TRAFFIC - MIN_TRAFFIC + 1;
-            const weightedRandom = Math.floor(Math.pow(Math.random(), 1.65) * span);
-            return Math.max(MIN_TRAFFIC, Math.min(MAX_TRAFFIC, MIN_TRAFFIC + weightedRandom));
+        function clampTraffic(val) {
+            return Math.max(MIN_TRAFFIC, Math.min(MAX_TRAFFIC, Math.round(val)));
         }
-
-        function persistBase() {
-            try {
-                localStorage.setItem(TRAFFIC_STATE_KEY, JSON.stringify({
-                    value: baseTraffic,
-                    updatedAt: Date.now()
-                }));
-            } catch (e) {}
-        }
-
-        let baseTraffic = readPersistedBase();
 
         function renderTraffic() {
-            const total = Math.min(MAX_TRAFFIC, baseTraffic + realActiveUsers);
+            const total = clampTraffic(baseTraffic + realActiveUsers);
             trafficEl.innerText = total.toLocaleString('en-IN');
         }
         renderTraffic();
-        persistBase();
 
-        function scheduleNextTrafficTick() {
-            const delayMs = (Math.floor(Math.random() * 14) + 12) * 1000; // 12–25 sec slow natural pace
-            setTimeout(() => {
-                const delta = Math.floor(Math.random() * 54) - 18; // -18 to +35 gentle swing
-                baseTraffic = Math.max(MIN_TRAFFIC, Math.min(MAX_TRAFFIC, baseTraffic + delta));
-                renderTraffic();
-                persistBase();
-                scheduleNextTrafficTick();
-            }, delayMs);
-        }
-        scheduleNextTrafficTick();
-
-        (async function initLivePresence() {
+        (async function initSharedLivePresence() {
             try {
                 const { initializeApp, getApps, getApp } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
-                const { getDatabase, ref, onValue, push, set, onDisconnect, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
+                const { getDatabase, ref, onValue, push, set, runTransaction, onDisconnect, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
 
                 const firebaseConfig = {
                     apiKey: "AIzaSyC7iCcElQL-XNuaGh6DRWVhc3phR-BYpV4",
@@ -842,14 +803,84 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
                 const db = getDatabase(app);
+                const sharedBaseRef = ref(db, "fea_2026_live_traffic_base");
                 const presenceListRef = ref(db, "fea_2026_live_presence");
                 const connectedRef = ref(db, ".info/connected");
+
+                await runTransaction(sharedBaseRef, (current) => {
+                    if (current && typeof current.value === "number" && current.value >= MIN_TRAFFIC && current.value <= MAX_TRAFFIC) {
+                        const elapsedSec = Math.max(0, Math.floor((Date.now() - (current.updatedAt || Date.now())) / 1000));
+                        const drift = Math.floor((Math.random() * 80 - 25) * Math.min(1, elapsedSec / 90));
+                        return {
+                            value: clampTraffic(current.value + drift),
+                            updatedAt: Date.now()
+                        };
+                    }
+                    const initialSeed = MIN_TRAFFIC + Math.floor(Math.random() * 2400);
+                    return {
+                        value: clampTraffic(initialSeed),
+                        updatedAt: Date.now()
+                    };
+                });
+
+                onValue(sharedBaseRef, (snap) => {
+                    const data = snap.val();
+                    if (data && typeof data.value === "number") {
+                        baseTraffic = clampTraffic(data.value);
+                        renderTraffic();
+                    }
+                });
 
                 onValue(connectedRef, (snap) => {
                     if (snap.val() === true) {
                         const mySessionRef = push(presenceListRef);
                         onDisconnect(mySessionRef).remove();
                         set(mySessionRef, { onlineAt: serverTimestamp() });
+                    }
+                });
+
+                onValue(presenceListRef, (snap) => {
+                    const activeObj = snap.val() || {};
+                    realActiveUsers = Object.keys(activeObj).length;
+                    renderTraffic();
+                });
+
+                function scheduleSharedTick() {
+                    const delayMs = (Math.floor(Math.random() * 14) + 12) * 1000; // 12–25 sec slow natural pace
+                    setTimeout(async () => {
+                        const delta = Math.floor(Math.random() * 54) - 18; // -18 to +35 gentle swing
+                        try {
+                            await runTransaction(sharedBaseRef, (current) => {
+                                const prev = (current && typeof current.value === "number") ? current.value : baseTraffic;
+                                return {
+                                    value: clampTraffic(prev + delta),
+                                    updatedAt: Date.now()
+                                };
+                            });
+                        } catch (e) {
+                            baseTraffic = clampTraffic(baseTraffic + delta);
+                            renderTraffic();
+                        }
+                        scheduleSharedTick();
+                    }, delayMs);
+                }
+                scheduleSharedTick();
+            } catch (e) {
+                function scheduleLocalFallbackTick() {
+                    const delayMs = (Math.floor(Math.random() * 14) + 12) * 1000;
+                    setTimeout(() => {
+                        const delta = Math.floor(Math.random() * 54) - 18;
+                        baseTraffic = clampTraffic(baseTraffic + delta);
+                        renderTraffic();
+                        scheduleLocalFallbackTick();
+                    }, delayMs);
+                }
+                scheduleLocalFallbackTick();
+            }
+        })();
+    }
+
+});
                     }
                 });
 
