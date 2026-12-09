@@ -424,7 +424,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     const nextOverrides = {};
 
                     Object.entries(data).forEach(([key, val]) => {
-                        if (!val) return;
+                        if (!val || val.deleted) return;
                         if (key.startsWith("sys_")) {
                             nextOverrides[key] = val;
                         } else {
@@ -554,6 +554,7 @@ document.addEventListener("DOMContentLoaded", () => {
             card.setAttribute("data-default", notice.isDefault ? "1" : "0");
 
             const snippet = (notice.body || "").replace(/\s+/g, " ").trim();
+            const signatories = getNoticeSignatories(notice);
 
             const adminControlsHtml = canManageNotice(notice)
                 ? `<div class="notice-admin-btns" style="margin-top: 4px;">
@@ -627,6 +628,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const slug = getBadgeSlug(notice.badge);
         const noticeKey = notice.isDefault ? notice.id : (notice.firebaseKey || notice.id);
 
+        const signatories = getNoticeSignatories(notice);
         const badgeEl = document.getElementById("view-notice-badge");
         badgeEl.innerText = notice.badge || "Circular";
         badgeEl.className = `notice-type-pill badge-${slug}`;
@@ -716,7 +718,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (postModalHeading) postModalHeading.innerText = "Publish Official Notice";
         if (postModalSubmitBtn) postModalSubmitBtn.innerText = "Publish Notice Live";
         if (publisherWingBadge) publisherWingBadge.innerText = `Authorized Wing: ${currentAdmin.wing}`;
-        populateWingRosterUI();
+        populateSignatoryRows(currentAdmin.wing, [{ name: "", role: "" }]);
         postModal.classList.add("active");
         document.body.style.overflow = "hidden";
     }
@@ -725,7 +727,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!currentAdmin || !canManageNotice(notice)) return;
         editingNotice = notice;
 
-        populateWingRosterUI(notice.adminType, notice.postedBy || "", notice.designation || "");
+        populateSignatoryRows(notice.adminType, getNoticeSignatories(notice));
         document.getElementById("notice-badge-select").value = notice.badge || "Circular";
         document.getElementById("notice-title-input").value = notice.title || "";
         document.getElementById("notice-body-input").value = notice.body || "";
