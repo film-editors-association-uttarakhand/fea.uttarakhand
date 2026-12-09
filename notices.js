@@ -46,19 +46,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const WING_OFFICIAL_ROSTER = {
         "Board of Directors": [
-            { name: "Sarvesh Kushwaha", role: "Principal Architect" },
-            { name: "Shivani Joshi", role: "Executive Chair" },
-            { name: "Sumit", role: "Chief Registrar" },
-            { name: "Nandini Nautiyal", role: "Supervising Editor" },
-            { name: "Prerna", role: "Finishing Colorist" },
-            { name: "Sneha Rana", role: "Creative Director" },
-            { name: "Mallika Arora", role: "Sound Supervisor" },
-            { name: "Sunita Dandriyal", role: "VFX Supervisor" },
-            { name: "Rohit Chauhan", role: "Credential Officer" },
-            { name: "Vivek Singh", role: "Showcase Producer" },
-            { name: "Hemchand Pandey", role: "Regional Envoy" },
-            { name: "Neha Karki", role: "Guild Concierge" },
-            { name: "Priya Rawat", role: "Treasury Steward" }
+            { name: "Shivani Joshi", role: "Chairperson (Executive Council)" },
+            { name: "Sarvesh Kushwaha", role: "Vice Chairperson (Executive Council)" },
+            { name: "Narendra Negi", role: "Director of Founding & Policy" },
+            { name: "Ronish", role: "Director of Operations" },
+            { name: "Sunita Dandriyal", role: "Director of Council Coordination" },
+            { name: "Mallika Arora", role: "Director of Member Standards" },
+            { name: "Sneha Rana", role: "Director of Outreach & Programs" },
+            { name: "Sumit", role: "Director of Governance & Secretariat" },
+            { name: "Hemchand Pandey", role: "Director of Regional Chapters" },
+            { name: "Priya Rawat", role: "Director of Legal & Rights Governance" },
+            { name: "Rohit Chauhan", role: "Director of Registry & Member Affairs" },
+            { name: "Vivek Singh", role: "Director of Events & Gala Operations" },
+            { name: "Neha Karki", role: "Director of Public Relations & Partnerships" }
         ],
         "Core Committee": [
             { name: "Narendra Negi", role: "President" },
@@ -137,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     function getWingDisplayName(wing) {
-        return wing === "Board of Directors" ? "The Backbone 13" : wing;
+        return wing === "Board of Directors" ? "Executive Council" : wing;
     }
 
     function getAllRosterEntries(wingOverride = null) {
@@ -358,11 +358,33 @@ document.addEventListener("DOMContentLoaded", () => {
         return "circular";
     }
 
+    const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+    function formatDateFromISO(isoStr) {
+        if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return formatTodayDate();
+        const [y, m, d] = isoStr.split("-").map(Number);
+        const dt = new Date(y, (m || 1) - 1, d || 1);
+        return `${String(dt.getDate()).padStart(2, "0")} ${MONTHS[dt.getMonth()]} ${dt.getFullYear()}`;
+    }
+
+    function timestampFromISO(isoStr) {
+        if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return Date.now();
+        const [y, m, d] = isoStr.split("-").map(Number);
+        return new Date(y, (m || 1) - 1, d || 1, 12, 0, 0).getTime();
+    }
+
+    function isoFromTimestamp(ts) {
+        const dt = new Date(Number(ts || Date.now()));
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, "0");
+        const d = String(dt.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+    }
+
     function formatTodayDate() {
         const now = new Date();
         const day = String(now.getDate()).padStart(2, "0");
-        const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-        return `${day} ${months[now.getMonth()]} ${now.getFullYear()}`;
+        return `${day} ${MONTHS[now.getMonth()]} ${now.getFullYear()}`;
     }
 
     function canManageNotice(notice) {
@@ -470,7 +492,7 @@ document.addEventListener("DOMContentLoaded", () => {
             isDefault: false
         }));
 
-        return [...mergedCustom, ...mergedDefaults].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        return [...mergedCustom, ...mergedDefaults].sort((a, b) => (Number(Boolean(b.pinned)) - Number(Boolean(a.pinned))) || ((b.timestamp || 0) - (a.timestamp || 0)));
     }
 
     function findNoticeByKey(key, isDef) {
@@ -494,7 +516,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         if (descEl) {
             const roleText = featuredNotice.designation ? ` (${escapeHTML(featuredNotice.designation)})` : "";
-            descEl.innerHTML = `Issued by <strong>${escapeHTML(featuredNotice.postedBy)}${roleText}</strong> • ${escapeHTML(featuredNotice.adminType)} — Click to read full circular & access portal links.`;
+            descEl.innerHTML = `Issued by <strong>${escapeHTML(featuredNotice.postedBy)}${roleText}</strong> • ${escapeHTML(getWingDisplayName(featuredNotice.adminType))} — Click to read full circular & access portal links.`;
         }
     }
 
@@ -575,7 +597,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
 
                 <div class="reg-center-block">
-                    <div class="reg-div-label">${escapeHTML(notice.adminType)}</div>
+                    <div class="reg-div-label">${escapeHTML(getWingDisplayName(notice.adminType))}</div>
                     <h4>${escapeHTML(notice.title)}</h4>
                     <p class="reg-sub">${escapeHTML(snippet)}</p>
                 </div>
@@ -642,7 +664,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("view-notice-date").innerText = notice.date || "";
         document.getElementById("view-notice-title").innerText = notice.title || "";
         document.getElementById("view-notice-body").innerText = notice.body || "";
-        document.getElementById("view-notice-wing").innerText = notice.adminType || "";
+        document.getElementById("view-notice-wing").innerText = getWingDisplayName(notice.adminType) || "";
         document.getElementById("view-notice-issuer").innerHTML = `
             <div>Issued by:</div>
             <div class="notice-issuer-list">${renderSignatoryStackHTML(signatories, "notice-issuer-item")}</div>
@@ -723,7 +745,7 @@ document.addEventListener("DOMContentLoaded", () => {
         postNoticeForm.reset();
         if (postModalHeading) postModalHeading.innerText = "Publish Official Notice";
         if (postModalSubmitBtn) postModalSubmitBtn.innerText = "Publish Notice Live";
-        if (publisherWingBadge) publisherWingBadge.innerText = `Authorized Wing: ${currentAdmin.wing}`;
+        if (publisherWingBadge) publisherWingBadge.innerText = `Authorized Wing: ${getWingDisplayName(currentAdmin.wing)}`;
         populateSignatoryRows(currentAdmin.wing, [{ name: "", role: "" }]);
         postModal.classList.add("active");
         document.body.style.overflow = "hidden";
@@ -734,6 +756,8 @@ document.addEventListener("DOMContentLoaded", () => {
         editingNotice = notice;
 
         populateSignatoryRows(notice.adminType, getNoticeSignatories(notice));
+        const schedInp = document.getElementById("notice-schedule-date-input");
+        if (schedInp) schedInp.value = isoFromTimestamp(notice.timestamp || Date.now());
         document.getElementById("notice-badge-select").value = notice.badge || "Circular";
         document.getElementById("notice-title-input").value = notice.title || "";
         document.getElementById("notice-body-input").value = notice.body || "";
@@ -743,7 +767,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (postModalHeading) postModalHeading.innerText = "Edit Official Notice";
         if (postModalSubmitBtn) postModalSubmitBtn.innerText = "Save Notice Changes";
         if (publisherWingBadge) {
-            publisherWingBadge.innerText = `Editing (${notice.adminType}) • Logged in as ${currentAdmin.wing}`;
+            publisherWingBadge.innerText = `Editing (${getWingDisplayName(notice.adminType)}) • Logged in as ${getWingDisplayName(currentAdmin.wing)}`;
         }
 
         postModal.classList.add("active");
@@ -805,11 +829,11 @@ document.addEventListener("DOMContentLoaded", () => {
     function updateAdminUI() {
         if (currentAdmin) {
             if (sessionInfoEl) sessionInfoEl.style.display = "inline-flex";
-            if (sessionLabelEl) sessionLabelEl.innerText = `Admin: ${currentAdmin.wing}`;
+            if (sessionLabelEl) sessionLabelEl.innerText = `Admin: ${getWingDisplayName(currentAdmin.wing)}`;
             if (openLoginBtn) openLoginBtn.style.display = "none";
             if (openPostBtn) openPostBtn.style.display = "inline-block";
             if (logoutBtn) logoutBtn.style.display = "inline-block";
-            if (publisherWingBadge) publisherWingBadge.innerText = `Authorized Wing: ${currentAdmin.wing}`;
+            if (publisherWingBadge) publisherWingBadge.innerText = `Authorized Wing: ${getWingDisplayName(currentAdmin.wing)}`;
         } else {
             if (sessionInfoEl) sessionInfoEl.style.display = "none";
             if (openLoginBtn) openLoginBtn.style.display = "inline-block";
@@ -894,6 +918,14 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+        document.getElementById("add-signatory-row-btn")?.addEventListener("click", () => {
+        const container = document.getElementById("notice-signatories-container");
+        if (!container) return;
+        const wingScope = editingNotice ? editingNotice.adminType : (currentAdmin ? currentAdmin.wing : null);
+        container.appendChild(buildSignatoryRowElement(wingScope, "", "", true));
+        refreshRemoveButtons();
+    });
+
     openPostBtn.addEventListener("click", openCreateModal);
     document.getElementById("close-post-notice").addEventListener("click", closePostModal);
     postModal.addEventListener("click", (e) => {
@@ -930,11 +962,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
+            const schedISO = (document.getElementById("notice-schedule-date-input")?.value || "").trim();
+            const updatedTs = schedISO ? timestampFromISO(schedISO) : editingNotice.timestamp;
+            const updatedDate = schedISO ? formatDateFromISO(schedISO) : editingNotice.date;
             const updatedNotice = {
                 id: editingNotice.id,
                 badge,
                 isLive: ["Active", "Urgent", "Mandatory", "Open"].includes(badge),
-                date: editingNotice.date,
+                date: updatedDate,
                 title,
                 body,
                 postedBy: posterName,
@@ -943,7 +978,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 adminType: editingNotice.adminType,
                 linkUrl,
                 linkLabel,
-                timestamp: editingNotice.timestamp
+                timestamp: updatedTs
             };
 
             const targetKey = editingNotice.isDefault
@@ -981,11 +1016,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // PUBLISH NEW NOTICE
+        const schedISO = (document.getElementById("notice-schedule-date-input")?.value || "").trim();
         const newNotice = {
             id: "notice_" + Date.now(),
             badge,
             isLive: ["Active", "Urgent", "Mandatory", "Open"].includes(badge),
-            date: formatTodayDate(),
+            date: schedISO ? formatDateFromISO(schedISO) : formatTodayDate(),
             title,
             body,
             postedBy: posterName,
@@ -994,7 +1030,7 @@ document.addEventListener("DOMContentLoaded", () => {
             adminType: currentAdmin.wing,
             linkUrl,
             linkLabel,
-            timestamp: Date.now()
+            timestamp: schedISO ? timestampFromISO(schedISO) : Date.now()
         };
 
         if (USE_FIREBASE && db && fbPush) {
@@ -1013,7 +1049,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         closePostModal();
-        showToast(`Notice Published by ${posterName} (${currentAdmin.wing})`);
+        showToast(`Notice Published by ${posterName} (${getWingDisplayName(currentAdmin.wing)})`);
     });
 
     // Click delegation on Notice Strips (Edit, Delete, or Open Full Notice)

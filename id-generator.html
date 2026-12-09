@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official ID Card Generator (2027) | FEA Uttarakhand</title>
+    <link rel="icon" type="image/png" href="1000021500-modified.png">
+    <meta property="og:title" content="Official ID Card Generator (2027) | FEA Uttarakhand">
+    <meta property="og:description" content="Official FEA Uttarakhand ID card & unique credential generator for all members — Verified Upto 2027.">
+    <meta property="og:image" content="1000021500-modified.png">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css?v=42">
+    <style>
+        body.theme-idgen {
+            --bg-color: #05080d;
+            --obsidian: #0a111a;
+            --obsidian-elevated: #101b29;
+            --accent-gold: #d4af37;
+            --gold-light: #f6e27a;
+            --gold-mid: #c59b27;
+            --gold-deep: #8a6510;
+            background-color: #05080d !important;
+            background-image:
+                radial-gradient(circle at 14% 8%, rgba(212, 175, 55, 0.2), transparent 44%),
+                radial-gradient(circle at 86% 16%, rgba(13, 59, 76, 0.35), transparent 48%),
+                linear-gradient(180deg, #081019 0%, #04070c 100%) !important;
+            color: #f8fafc;
+        }
+
+        .idgen-hero {
+            max-width: 1520px;
+            margin: 115px auto 28px;
+            padding: 0 2.5% 24px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 20px;
+        }
+
+        .idgen-kicker {
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 2.4px;
+            text-transform: uppercase;
+            color: #f6e27a;
+            margin-bottom: 8px;
+        }
+
+        .idgen-hero h1 {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: clamp(2rem, 3.4vw, 2.75rem);
+            margin: 0;
+            color: #ffffff;
+        }
+
+        .idgen-hero h1 span {
+            background: linear-gradient(135deg, #fef3c7 0%, #e5b869 55%, #b45309 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .idgen-hero p {
+            color: #9ca3af;
+            max-width: 680px;
+            margin: 8px 0 0;
+            font-size: 0.9rem;
+            line-height: 1.55;
+        }
+
+        .idgen-badge-pill {
+            background: rgba(22, 163, 74, 0.16);
+            border: 1px solid rgba(74, 222, 128, 0.45);
+            color: #4ade80;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .idgen-workspace {
+            max-width: 1520px;
+            margin: 0 auto 80px;
+            padding: 0 2.5%;
+            display: grid;
+            grid-template-columns: 430px 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .idgen-form-panel {
+            background: linear-gradient(180deg, #ffffff 0%, #fefcf5 100%);
+            color: #0f172a;
+            border: 1.5px solid #e6c667;
+            border-top: 4px solid #0d3b4c;
+            border-radius: 18px;
+            padding: 24px 22px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .idgen-panel-title {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0d3b4c;
+            margin: 0 0 4px;
+        }
+
+        .idgen-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .idgen-field label {
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            color: #78550a;
+        }
+
+        .idgen-input,
+        .idgen-select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 9px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a;
+            font-size: 0.84rem;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .idgen-input:focus,
+        .idgen-select:focus {
+            border-color: #0d3b4c;
+            background: #ffffff;
+        }
+
+        .idgen-btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .idgen-primary-btn {
+            flex: 1 1 auto;
+            background: #0d3b4c;
+            color: #ffffff;
+            border: 1px solid #0d3b4c;
+            padding: 11px 16px;
+            border-radius: 9px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .idgen-primary-btn:hover {
+            background: #092631;
+        }
+
+        .idgen-sec-btn {
+            background: #fef9e7;
+            color: #78550a;
+            border: 1px solid #e6c667;
+            padding: 11px 14px;
+            border-radius: 9px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .idgen-sec-btn:hover {
+            background: #fef3c7;
+        }
+
+        /* =========================================================
+           PREMIUM OFFICIAL CREDENTIAL STAGE & IVORY-GOLD-TEAL ID CARD
+           ========================================================= */
+        .idgen-preview-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            padding: 36px 28px;
+            border-radius: 22px;
+            background:
+                radial-gradient(circle at 18% 15%, rgba(212, 175, 55, 0.22), transparent 46%),
+                radial-gradient(circle at 82% 85%, rgba(13, 59, 76, 0.45), transparent 52%),
+                linear-gradient(155deg, #0b1522 0%, #08101a 100%);
+            border: 1px solid rgba(212, 175, 55, 0.32);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 22px 54px rgba(0, 0, 0, 0.52);
+        }
+
+        .fea-official-id-card {
+            width: 780px;
+            max-width: 100%;
+            height: 392px;
+            border-radius: 16px;
+            padding: 10px;
+            background: linear-gradient(135deg, #0d3b4c 0%, #144d63 50%, #092936 100%);
+            border: 2px solid #c59b27;
+            box-shadow: 0 26px 65px rgba(0, 0, 0, 0.7), 0 0 32px rgba(212, 175, 55, 0.25);
+            position: relative;
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .fea-id-inner-sheet {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-radius: 11px;
+            border: 1.5px solid #c59b27;
+            padding: 22px 28px 18px;
+            background-color: #fbf7ee;
+            background-image:
+                radial-gradient(circle at 88% 12%, rgba(197, 155, 39, 0.16), transparent 45%),
+                radial-gradient(circle at 12% 88%, rgba(13, 59, 76, 0.12), transparent 48%),
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(197, 155, 39, 0.04) 0px,
+                    rgba(197, 155, 39, 0.04) 1px,
+                    transparent 1px,
+                    transparent 10px
+                ),
+                linear-gradient(165deg, #fdfaf2 0%, #f5eedc 55%, #efe5ce 100%);
+            color: #0f172a;
+            overflow: hidden;
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+
+        /* Faded Centered FEA Emblem Watermark in Background */
+        .fea-id-watermark {
+            position: absolute;
+            top: 54%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 255px;
+            height: 255px;
+            object-fit: contain;
+            opacity: 0.11;
+            filter: grayscale(15%) contrast(1.05);
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+
+        .fea-id-layer {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Official Letterhead Header (Matches User Screenshot Style) */
+        .fea-id-letterhead {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding-bottom: 14px;
+            border-bottom: 1.8px solid #0d3b4c;
+        }
+
+        .fea-id-brand-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .fea-id-emblem {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: 2px solid #c59b27;
+            background: #092631;
+            flex-shrink: 0;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(13, 59, 76, 0.25);
+        }
+
+        .fea-id-emblem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 50%;
+        }
+
+        .fea-id-org-title {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 1.08rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            color: #0d3b4c;
+            margin: 0;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        .fea-id-org-sub {
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            color: #9a761c;
+            margin-top: 3px;
+            white-space: nowrap;
+        }
+
+        .fea-id-org-office {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #475569;
+            margin-top: 2px;
+            white-space: nowrap;
+        }
+
+        .fea-id-verified-chip {
+            background: #e6f6ec;
+            border: 1.5px solid #22c55e;
+            color: #15803d;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.62rem;
+            font-weight: 900;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* Identity Strip */
+        .fea-id-body {
+            display: grid;
+            grid-template-columns: 82px 1fr;
+            gap: 18px;
+            align-items: center;
+            margin-top: 18px;
+        }
+
+        .fea-id-monogram {
+            width: 82px;
+            height: 82px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #0d3b4c 0%, #15536b 100%);
+            border: 2px solid #c59b27;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: #f6e27a;
+            box-shadow: 0 6px 16px rgba(13, 59, 76, 0.22);
+        }
+
+        .fea-id-kicker-tag {
+            display: inline-block;
+            font-size: 0.6rem;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #0d3b4c;
+            background: rgba(13, 59, 76, 0.08);
+            border: 1px solid rgba(13, 59, 76, 0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+
+        .fea-id-name {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0;
+            line-height: 1.15;
+        }
+
+        .fea-id-post {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #8a6510;
+            margin-top: 4px;
+            letter-spacing: 0.4px;
+        }
+
+        .fea-id-wing {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #334155;
+            margin-top: 2px;
+        }
+
+        /* 3-Column Credential Metadata Grid */
+        .fea-id-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(13, 59, 76, 0.16);
+        }
+
+        .fea-id-meta-box {
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(197, 155, 39, 0.55);
+            border-radius: 9px;
+            padding: 9px 11px;
+        }
+
+        .fea-id-meta-box span {
+            display: block;
+            font-size: 0.58rem;
+            font-weight: 800;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+
+        .fea-id-meta-box strong {
+            display: block;
+            margin-top: 3px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #0f172a;
+            word-break: break-word;
+        }
+
+        .fea-id-unique-code {
+            font-family: monospace;
+            font-size: 0.92rem !important;
+            color: #0d3b4c !important;
+            letter-spacing: 0.8px;
+        }
+
+        /* Association Office Address Strip */
+        .fea-id-office-box {
+            margin-top: 12px;
+            padding: 9px 12px;
+            border-radius: 9px;
+            background: rgba(13, 59, 76, 0.07);
+            border: 1px solid rgba(13, 59, 76, 0.24);
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: #1e293b;
+            line-height: 1.4;
+        }
+
+        .fea-id-office-box span {
+            color: #0d3b4c;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            font-size: 0.6rem;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .fea-id-footer {
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(13, 59, 76, 0.28);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.66rem;
+            font-weight: 800;
+            color: #0d3b4c;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            header, footer, .idgen-hero, .idgen-form-panel, .back-to-top {
+                display: none !important;
+            }
+            body.theme-idgen {
+                background: #ffffff !important;
+            }
+            .idgen-workspace {
+                display: block !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .idgen-preview-stage {
+                background: #ffffff !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+            .fea-official-id-card {
+                max-width: 100% !important;
+                box-shadow: none !important;
+            }
+        }
+
+        @media (max-width: 980px) {
+            .idgen-workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .fea-official-id-card {
+                width: 100%;
+                height: auto;
+            }
+            .fea-id-org-title,
+            .fea-id-org-sub,
+            .fea-id-org-office {
+                white-space: normal;
+            }
+        }
+
+        @media (max-width: 580px) {
+            .fea-id-letterhead {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .fea-id-body {
+                grid-template-columns: 1fr;
+            }
+            .fea-id-meta-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="theme-idgen">
+<div id="site-header"></div>
+
+<div class="idgen-hero">
+    <div>
+        <div class="idgen-kicker">✦ From the Office of Membership Director • Film Editor's Association, Uttarakhand</div>
+        <h1>2027 Member <span>ID Generator</span></h1>
+        <p>Generate and print verified upto 2027 official FEA Member ID cards for all directorates and members. Executive Council roles use the member's existing single ID.</p>
+    </div>
+    <div class="idgen-badge-pill">✓ Verified Upto 31 DEC 2027</div>
+</div>
+
+<div class="idgen-workspace">
+    <!-- Left Input Form -->
+    <aside class="idgen-form-panel">
+        <h2 class="idgen-panel-title">Member &amp; New ID Card</h2>
+
+        <div class="idgen-field">
+            <label for="idgen-member-select">Select Any FEA Member (All Wings)</label>
+            <select id="idgen-member-select" class="idgen-select">
+                <option value="">-- Custom New Member Entry --</option>
+            </select>
+        </div>
+
+        <div class="idgen-field">
+            <label for="idgen-name">Member Full Name *</label>
+            <input type="text" id="idgen-name" class="idgen-input" placeholder="e.g. Aarav Uniyal" value="Aarav Uniyal">
+        </div>
+
+        <div class="idgen-field">
+            <label for="idgen-post">Post / Designation *</label>
+            <input type="text" id="idgen-post" class="idgen-input" placeholder="e.g. Background Score (BGM) Composer" value="Background Score (BGM) Composer">
+        </div>
+
+        <div class="idgen-field">
+            <label for="idgen-wing">Directorate / Wing *</label>
+            <select id="idgen-wing" class="idgen-select">
+                <option value="Audio & Sound Directorate (FEA-SD)" data-code="SD" selected>Audio &amp; Sound Directorate (FEA-SD)</option>
+                <option value="VFX, CGI & Motion Directorate (FEA-VX)" data-code="VX">VFX, CGI &amp; Motion Directorate (FEA-VX)</option>
+                <option value="Editorial Directorate (FEA-ED)" data-code="ED">Editorial Directorate (FEA-ED)</option>
+                <option value="Creative Directorate (FEA-GD)" data-code="GD">Creative Directorate (FEA-GD)</option>
+                <option value="Core Committee (FEA-CC)" data-code="CC">Core Committee (FEA-CC)</option>
+            </select>
+        </div>
+
+        <div class="idgen-field">
+            <label for="idgen-exp">Experience (Exp.) *</label>
+            <input type="text" id="idgen-exp" class="idgen-input" placeholder="e.g. 4 Years" value="4 Years">
+        </div>
+
+        <div class="idgen-field">
+            <label for="idgen-district">District / Chapter (Optional)</label>
+            <input type="text" id="idgen-district" class="idgen-input" placeholder="e.g. Dehradun, Uttarakhand" value="Dehradun, Uttarakhand">
+        </div>
+
+        <div class="idgen-btn-row">
+            <button type="button" id="idgen-new-code-btn" class="idgen-primary-btn">✦ Generate New Unique ID</button>
+            <button type="button" id="idgen-download-jpg-btn" class="idgen-sec-btn">⬇ Download ID (.JPG)</button>
+        </div>
+    </aside>
+
+    <!-- Right Live ID Card Preview -->
+    <main class="idgen-preview-stage">
+        <div class="fea-official-id-card" id="fea-id-card-preview">
+            <div class="fea-id-inner-sheet">
+                <!-- Faded FEA Logo Watermark in Card Background -->
+                <img id="fea-watermark-img" src="1000021500-modified.png" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='1000021500-modified.jpg';}" alt="" aria-hidden="true" class="fea-id-watermark">
+
+                <div class="fea-id-layer">
+                    <!-- Official Letterhead Header -->
+                    <div class="fea-id-letterhead">
+                        <div class="fea-id-brand-left">
+                            <div class="fea-id-emblem">
+                                <img id="fea-header-emblem-img" src="1000021500-modified.png" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='1000021500-modified.jpg';}" alt="FEA Uttarakhand Official Logo">
+                            </div>
+                            <div>
+                                <h2 class="fea-id-org-title">FILM EDITOR'S ASSOCIATION, UTTARAKHAND</h2>
+                                <div class="fea-id-org-sub">ESTD. 2021 • SAHASTRADHARA ROAD, DEHRADUN (UK)</div>
+                                <div class="fea-id-org-office">From the Office of Membership Director • fea.uttarakhand@gmail.com</div>
+                            </div>
+                        </div>
+                        <span class="fea-id-verified-chip">✓ Verified Upto 2027</span>
+                    </div>
+
+                    <!-- Member Identity Block -->
+                    <div class="fea-id-body">
+                        <div class="fea-id-monogram" id="card-monogram">AU</div>
+                        <div>
+                            <span class="fea-id-kicker-tag">Official Member Identity Card</span>
+                            <h3 class="fea-id-name" id="card-member-name">Aarav Uniyal</h3>
+                            <div class="fea-id-post" id="card-member-post">Background Score (BGM) Composer</div>
+                            <div class="fea-id-wing" id="card-member-wing">Audio &amp; Sound Directorate (FEA-SD)</div>
+                        </div>
+                    </div>
+
+                    <!-- Credential Metadata -->
+                    <div class="fea-id-meta-grid">
+                        <div class="fea-id-meta-box">
+                            <span>Unique Member ID</span>
+                            <strong class="fea-id-unique-code" id="card-unique-id">FEA-SD7425</strong>
+                        </div>
+                        <div class="fea-id-meta-box">
+                            <span>Experience</span>
+                            <strong id="card-member-exp">4 Years</strong>
+                        </div>
+                        <div class="fea-id-meta-box">
+                            <span>Validity Status</span>
+                            <strong id="card-member-validity">Verified Upto 2027</strong>
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="fea-id-footer">
+                        <span id="card-member-location">Dehradun, Uttarakhand</span>
+                        <span>Verified Membership Registry • FEA-UK</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div id="site-modals"></div>
+<div id="site-footer"></div>
+
+<script src="components.js?v=16"></script>
+<script src="script.js?v=44"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const memberSelect = document.getElementById("idgen-member-select");
+    const nameInput = document.getElementById("idgen-name");
+    const postInput = document.getElementById("idgen-post");
+    const wingSelect = document.getElementById("idgen-wing");
+    const expInput = document.getElementById("idgen-exp");
+    const districtInput = document.getElementById("idgen-district");
+    const newCodeBtn = document.getElementById("idgen-new-code-btn");
+    const downloadJpgBtn = document.getElementById("idgen-download-jpg-btn");
+
+    const cardMonogram = document.getElementById("card-monogram");
+    const cardName = document.getElementById("card-member-name");
+    const cardPost = document.getElementById("card-member-post");
+    const cardWing = document.getElementById("card-member-wing");
+    const cardUniqueId = document.getElementById("card-unique-id");
+    const cardExp = document.getElementById("card-member-exp");
+    const cardLocation = document.getElementById("card-member-location");
+
+    const COUNCIL_POSTS = {
+        "Shivani Joshi": "Chairperson (Executive Council)",
+        "Sarvesh Kushwaha": "Vice Chairperson (Executive Council)",
+        "Narendra Negi": "Director of Founding & Policy",
+        "Ronish": "Director of Operations",
+        "Sunita Dandriyal": "Director of Council Coordination",
+        "Mallika Arora": "Director of Member Standards",
+        "Sneha Rana": "Director of Outreach & Programs",
+        "Sumit": "Director of Governance & Secretariat",
+        "Hemchand Pandey": "Director of Regional Chapters",
+        "Priya Rawat": "Director of Legal & Rights Governance",
+        "Rohit Chauhan": "Director of Registry & Member Affairs",
+        "Vivek Singh": "Director of Events & Gala Operations",
+        "Neha Karki": "Director of Public Relations & Partnerships"
+    };
+
+    const registry = window.FEA_MEMBER_REGISTRY || [];
+    const CANONICAL_IDS = {
+        "Sarvesh Kushwaha": "FEA-ED2322",
+        "Shivani Joshi": "FEA-GD5786",
+        "Mallika Arora": "FEA-SD2250",
+        "Sunita Dandriyal": "FEA-VX6577"
+    };
+    const uniqueMembers = [];
+    const seenNames = new Set();
+    // First pass: ensure canonical directorate records are picked for dual-post leaders
+    registry.forEach(m => {
+        if (!m || !m.name || !m.id) return;
+        if (CANONICAL_IDS[m.name] && m.id === CANONICAL_IDS[m.name] && !seenNames.has(m.name)) {
+            seenNames.add(m.name);
+            uniqueMembers.push(m);
+        }
+    });
+    registry.forEach(m => {
+        if (!m || !m.name || !m.id || seenNames.has(m.name)) return;
+        seenNames.add(m.name);
+        uniqueMembers.push(m);
+    });
+
+    if (memberSelect) {
+        uniqueMembers.forEach((m, idx) => {
+            const opt = document.createElement("option");
+            opt.value = String(idx);
+            const councilNote = COUNCIL_POSTS[m.name] ? ` • ${COUNCIL_POSTS[m.name]}` : "";
+            opt.textContent = `${m.name} — ${m.role}${councilNote} (${m.id})`;
+            memberSelect.appendChild(opt);
+        });
+    }
+
+    let currentUniqueId = "FEA-SD7425";
+
+    function mapWingOptionFromIdOrDir(idStr, dirStr) {
+        if (!wingSelect) return;
+        const prefix = (idStr || "").slice(0, 6);
+        const matchByPrefix = [...wingSelect.options].find(o => o.value.includes(`(${prefix})`));
+        if (matchByPrefix) {
+            wingSelect.value = matchByPrefix.value;
+            return;
+        }
+        const matchByName = [...wingSelect.options].find(o => (dirStr || "").toLowerCase().includes(o.value.split(" (")[0].toLowerCase().split(" ")[0]));
+        if (matchByName) wingSelect.value = matchByName.value;
+    }
+
+    function getWingCode() {
+        const opt = wingSelect?.options[wingSelect.selectedIndex];
+        return opt?.getAttribute("data-code") || "SD";
+    }
+
+    function createUniqueCode(prefixCode) {
+        const randNum = Math.floor(1000 + Math.random() * 9000);
+        return `FEA-${prefixCode}${randNum}`;
+    }
+
+    function makeMonogram(fullName) {
+        const parts = (fullName || "").trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return "FEA";
+        return parts.slice(0, 2).map(p => p[0].toUpperCase()).join("");
+    }
+
+    function syncCardPreview() {
+        const n = (nameInput?.value || "").trim() || "Member Name";
+        const p = (postInput?.value || "").trim() || "Designated Post";
+        const w = wingSelect?.value || "Audio & Sound Directorate (FEA-SD)";
+        const e = (expInput?.value || "").trim() || "—";
+        const d = (districtInput?.value || "").trim() || "Uttarakhand";
+
+        if (cardName) cardName.innerText = n;
+        if (cardPost) cardPost.innerText = p;
+        if (cardWing) cardWing.innerText = w;
+        if (cardExp) cardExp.innerText = e;
+        if (cardLocation) cardLocation.innerText = d;
+        if (cardMonogram) cardMonogram.innerText = makeMonogram(n);
+        if (cardUniqueId) cardUniqueId.innerText = currentUniqueId;
+    }
+
+    memberSelect?.addEventListener("change", () => {
+        const idx = parseInt(memberSelect.value, 10);
+        if (isNaN(idx) || !uniqueMembers[idx]) return;
+        const m = uniqueMembers[idx];
+        if (nameInput) nameInput.value = m.name || "";
+        const councilPost = COUNCIL_POSTS[m.name];
+        if (postInput) {
+            postInput.value = councilPost ? `${m.role} • ${councilPost}` : (m.role || "");
+        }
+        if (expInput) expInput.value = m.exp || "3+ Years";
+        mapWingOptionFromIdOrDir(m.id, m.directorate);
+        currentUniqueId = m.id;
+        syncCardPreview();
+    });
+
+    wingSelect?.addEventListener("change", () => {
+        if (!memberSelect?.value) {
+            currentUniqueId = createUniqueCode(getWingCode());
+        }
+        syncCardPreview();
+    });
+
+    newCodeBtn?.addEventListener("click", () => {
+        currentUniqueId = createUniqueCode(getWingCode());
+        syncCardPreview();
+    });
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+    }
+
+    function drawVectorFeaCrest(ctx, cx, cy, r) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = "#092631";
+        ctx.fill();
+        ctx.lineWidth = Math.max(2, r * 0.06);
+        ctx.strokeStyle = "#c59b27";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 0.78, 0, Math.PI * 2);
+        ctx.lineWidth = Math.max(1.5, r * 0.03);
+        ctx.strokeStyle = "#f6e27a";
+        ctx.stroke();
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.beginPath();
+        ctx.moveTo(cx - r * 0.52, cy + r * 0.25);
+        ctx.lineTo(cx - r * 0.14, cy - r * 0.34);
+        ctx.lineTo(cx + r * 0.08, cy + r * 0.02);
+        ctx.lineTo(cx + r * 0.24, cy - r * 0.24);
+        ctx.lineTo(cx + r * 0.54, cy + r * 0.25);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#f6e27a";
+        ctx.font = `800 ${Math.round(r * 0.32)}px Cinzel, Georgia, serif`;
+        ctx.textAlign = "center";
+        ctx.fillText("FEA", cx, cy + r * 0.56);
+        ctx.restore();
+    }
+
+    async function getLoadedLogoElement(forceVector = false) {
+        if (forceVector) return null;
+        const candidates = [];
+        const domEmblem = document.getElementById("fea-header-emblem-img");
+        const domWm = document.getElementById("fea-watermark-img");
+        if (domEmblem && domEmblem.currentSrc) candidates.push(domEmblem.currentSrc);
+        if (domWm && domWm.currentSrc) candidates.push(domWm.currentSrc);
+        candidates.push("1000021500-modified.png", "./1000021500-modified.png", "1000021500-modified.jpg", "./1000021500-modified.jpg");
+
+        for (const src of candidates) {
+            if (!src || src.startsWith("file:") || src.startsWith("blob:")) continue;
+            try {
+                const resp = await fetch(src, { cache: "force-cache" });
+                if (resp.ok) {
+                    const blob = await resp.blob();
+                    const objUrl = URL.createObjectURL(blob);
+                    const loaded = await new Promise((res) => {
+                        const im = new Image();
+                        im.onload = () => res({ img: im, objUrl });
+                        im.onerror = () => {
+                            URL.revokeObjectURL(objUrl);
+                            res(null);
+                        };
+                        im.src = objUrl;
+                    });
+                    if (loaded && loaded.img.naturalWidth > 0) return loaded;
+                }
+            } catch (e) {}
+        }
+
+        for (const src of candidates) {
+            if (!src) continue;
+            const loaded = await new Promise((res) => {
+                const im = new Image();
+                im.onload = () => res(im.naturalWidth > 0 ? { img: im, objUrl: null } : null);
+                im.onerror = () => res(null);
+                im.src = src;
+            });
+            if (loaded) return loaded;
+        }
+
+        if (domEmblem && domEmblem.complete && domEmblem.naturalWidth > 0) {
+            return { img: domEmblem, objUrl: null };
+        }
+        return null;
+    }
+
+    async function renderExactIdCardJpgCanvas(forceVector = false) {
+        if (document.fonts && document.fonts.ready) {
+            try { await document.fonts.ready; } catch (e) {}
+        }
+        const logoAsset = await getLoadedLogoElement(forceVector);
+        const logoImg = logoAsset ? logoAsset.img : null;
+
+        // 32K-class ultra-high-resolution master canvas (7680 x 3859)
+        const W = 7680;
+        const H = Math.round(W * (392 / 780));
+        const S = W / 780;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+
+        const outerGrad = ctx.createLinearGradient(0, 0, W, H);
+        outerGrad.addColorStop(0, "#0d3b4c");
+        outerGrad.addColorStop(0.5, "#144d63");
+        outerGrad.addColorStop(1, "#092936");
+        roundRectPath(ctx, 0, 0, W, H, 16 * S);
+        ctx.fillStyle = outerGrad;
+        ctx.fill();
+        ctx.lineWidth = 2 * S;
+        ctx.strokeStyle = "#c59b27";
+        ctx.stroke();
+
+        const ix = 10 * S, iy = 10 * S, iw = W - 20 * S, ih = H - 20 * S;
+        const sheetGrad = ctx.createLinearGradient(ix, iy, ix + iw * 0.4, iy + ih);
+        sheetGrad.addColorStop(0, "#fdfaf2");
+        sheetGrad.addColorStop(0.55, "#f5eedc");
+        sheetGrad.addColorStop(1, "#efe5ce");
+        roundRectPath(ctx, ix, iy, iw, ih, 11 * S);
+        ctx.fillStyle = sheetGrad;
+        ctx.fill();
+
+        ctx.save();
+        roundRectPath(ctx, ix, iy, iw, ih, 11 * S);
+        ctx.clip();
+
+        const radGold = ctx.createRadialGradient(ix + iw * 0.88, iy + ih * 0.12, 4 * S, ix + iw * 0.88, iy + ih * 0.12, iw * 0.48);
+        radGold.addColorStop(0, "rgba(197, 155, 39, 0.16)");
+        radGold.addColorStop(1, "rgba(197, 155, 39, 0)");
+        ctx.fillStyle = radGold;
+        ctx.fillRect(ix, iy, iw, ih);
+
+        const radTeal = ctx.createRadialGradient(ix + iw * 0.12, iy + ih * 0.88, 4 * S, ix + iw * 0.12, iy + ih * 0.88, iw * 0.5);
+        radTeal.addColorStop(0, "rgba(13, 59, 76, 0.12)");
+        radTeal.addColorStop(1, "rgba(13, 59, 76, 0)");
+        ctx.fillStyle = radTeal;
+        ctx.fillRect(ix, iy, iw, ih);
+
+        ctx.strokeStyle = "rgba(197, 155, 39, 0.05)";
+        ctx.lineWidth = 1 * S;
+        for (let d = -ih; d < iw + ih; d += 14 * S) {
+            ctx.beginPath();
+            ctx.moveTo(ix + d, iy);
+            ctx.lineTo(ix + d - ih, iy + ih);
+            ctx.stroke();
+        }
+
+        // Faded Centered FEA Emblem Watermark
+        ctx.save();
+        ctx.globalAlpha = 0.13;
+        const wmSize = 245 * S;
+        if (logoImg) {
+            ctx.drawImage(logoImg, (W - wmSize) / 2, H * 0.55 - wmSize / 2, wmSize, wmSize);
+        } else {
+            drawVectorFeaCrest(ctx, W / 2, H * 0.55, wmSize / 2);
+        }
+        ctx.restore();
+        ctx.restore();
+
+        roundRectPath(ctx, ix, iy, iw, ih, 11 * S);
+        ctx.lineWidth = 1.5 * S;
+        ctx.strokeStyle = "#c59b27";
+        ctx.stroke();
+
+        const px = ix + 28 * S;
+        const pw = iw - 56 * S;
+
+        // Letterhead Header with Circular FEA Logo
+        const embX = px, embY = iy + 18 * S, embR = 29 * S;
+        if (logoImg) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(embX + embR, embY + embR, embR, 0, Math.PI * 2);
+            ctx.closePath();
+            ctx.fillStyle = "#092631";
+            ctx.fill();
+            ctx.clip();
+            ctx.drawImage(logoImg, embX, embY, embR * 2, embR * 2);
+            ctx.restore();
+            ctx.beginPath();
+            ctx.arc(embX + embR, embY + embR, embR, 0, Math.PI * 2);
+            ctx.lineWidth = 2 * S;
+            ctx.strokeStyle = "#c59b27";
+            ctx.stroke();
+        } else {
+            drawVectorFeaCrest(ctx, embX + embR, embY + embR, embR);
+        }
+
+        const textStartX = embX + embR * 2 + 14 * S;
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#0d3b4c";
+        ctx.font = `800 ${Math.round(17.2 * S)}px Cinzel, Georgia, serif`;
+        ctx.fillText("FILM EDITOR'S ASSOCIATION, UTTARAKHAND", textStartX, embY + 19 * S);
+
+        ctx.fillStyle = "#9a761c";
+        ctx.font = `800 ${Math.round(10.5 * S)}px Inter, sans-serif`;
+        ctx.fillText("ESTD. 2021 • SAHASTRADHARA ROAD, DEHRADUN (UK)", textStartX, embY + 36 * S);
+
+        ctx.fillStyle = "#475569";
+        ctx.font = `600 ${Math.round(11 * S)}px Inter, sans-serif`;
+        ctx.fillText("From the Office of Membership Director • fea.uttarakhand@gmail.com", textStartX, embY + 52 * S);
+
+        const chipW = 142 * S, chipH = 27 * S;
+        const chipX = px + pw - chipW, chipY = embY + 15 * S;
+        roundRectPath(ctx, chipX, chipY, chipW, chipH, 13.5 * S);
+        ctx.fillStyle = "#e6f6ec";
+        ctx.fill();
+        ctx.lineWidth = 1.5 * S;
+        ctx.strokeStyle = "#22c55e";
+        ctx.stroke();
+        ctx.fillStyle = "#15803d";
+        ctx.font = `900 ${Math.round(9.5 * S)}px Inter, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.fillText("✓ VERIFIED UPTO 2027", chipX + chipW / 2, chipY + 17 * S);
+        ctx.textAlign = "left";
+
+        const divY = embY + 72 * S;
+        ctx.beginPath();
+        ctx.moveTo(px, divY);
+        ctx.lineTo(px + pw, divY);
+        ctx.lineWidth = 1.8 * S;
+        ctx.strokeStyle = "#0d3b4c";
+        ctx.stroke();
+
+        const bodyY = divY + 18 * S;
+        const monoSize = 82 * S;
+        const monoGrad = ctx.createLinearGradient(px, bodyY, px + monoSize, bodyY + monoSize);
+        monoGrad.addColorStop(0, "#0d3b4c");
+        monoGrad.addColorStop(1, "#15536b");
+        roundRectPath(ctx, px, bodyY, monoSize, monoSize, 16 * S);
+        ctx.fillStyle = monoGrad;
+        ctx.fill();
+        ctx.lineWidth = 2 * S;
+        ctx.strokeStyle = "#c59b27";
+        ctx.stroke();
+
+        ctx.fillStyle = "#f6e27a";
+        ctx.font = `800 ${Math.round(26 * S)}px Cinzel, Georgia, serif`;
+        ctx.textAlign = "center";
+        ctx.fillText(cardMonogram?.innerText || "FEA", px + monoSize / 2, bodyY + 50 * S);
+        ctx.textAlign = "left";
+
+        const idInfoX = px + monoSize + 18 * S;
+        roundRectPath(ctx, idInfoX, bodyY + 2 * S, 198 * S, 18 * S, 4 * S);
+        ctx.fillStyle = "rgba(13, 59, 76, 0.08)";
+        ctx.fill();
+        ctx.lineWidth = 1 * S;
+        ctx.strokeStyle = "rgba(13, 59, 76, 0.22)";
+        ctx.stroke();
+        ctx.fillStyle = "#0d3b4c";
+        ctx.font = `800 ${Math.round(9 * S)}px Inter, sans-serif`;
+        ctx.fillText("OFFICIAL MEMBER IDENTITY CARD", idInfoX + 8 * S, bodyY + 14 * S);
+
+        const rawName = (cardName?.innerText || "MEMBER NAME").toUpperCase();
+        ctx.fillStyle = "#0f172a";
+        ctx.font = `800 ${Math.round(24 * S)}px Cinzel, Georgia, serif`;
+        ctx.fillText(rawName, idInfoX, bodyY + 46 * S);
+
+        ctx.fillStyle = "#8a6510";
+        ctx.font = `800 ${Math.round(13 * S)}px Inter, sans-serif`;
+        ctx.fillText(cardPost?.innerText || "", idInfoX, bodyY + 65 * S);
+
+        ctx.fillStyle = "#334155";
+        ctx.font = `600 ${Math.round(11.5 * S)}px Inter, sans-serif`;
+        ctx.fillText(cardWing?.innerText || "", idInfoX, bodyY + 82 * S);
+
+        const metaTopDivY = bodyY + monoSize + 18 * S;
+        ctx.beginPath();
+        ctx.moveTo(px, metaTopDivY);
+        ctx.lineTo(px + pw, metaTopDivY);
+        ctx.lineWidth = 1 * S;
+        ctx.strokeStyle = "rgba(13, 59, 76, 0.16)";
+        ctx.stroke();
+
+        const boxY = metaTopDivY + 14 * S;
+        const boxGap = 10 * S;
+        const boxW = (pw - boxGap * 2) / 3;
+        const boxH = 58 * S;
+        const metaItems = [
+            { label: "UNIQUE MEMBER ID", val: cardUniqueId?.innerText || "", isId: true },
+            { label: "EXPERIENCE", val: cardExp?.innerText || "", isId: false },
+            { label: "VALIDITY STATUS", val: "Verified Upto 2027", isId: false }
+        ];
+
+        metaItems.forEach((item, idx) => {
+            const bx = px + idx * (boxW + boxGap);
+            roundRectPath(ctx, bx, boxY, boxW, boxH, 9 * S);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.84)";
+            ctx.fill();
+            ctx.lineWidth = 1 * S;
+            ctx.strokeStyle = "rgba(197, 155, 39, 0.55)";
+            ctx.stroke();
+
+            ctx.fillStyle = "#64748b";
+            ctx.font = `800 ${Math.round(9 * S)}px Inter, sans-serif`;
+            ctx.fillText(item.label, bx + 11 * S, boxY + 21 * S);
+
+            ctx.fillStyle = item.isId ? "#0d3b4c" : "#0f172a";
+            ctx.font = item.isId ? `800 ${Math.round(14.5 * S)}px monospace` : `800 ${Math.round(12.5 * S)}px Inter, sans-serif`;
+            ctx.fillText(item.val, bx + 11 * S, boxY + 44 * S);
+        });
+
+        const footDivY = boxY + boxH + 14 * S;
+        ctx.save();
+        ctx.setLineDash([5 * S, 4 * S]);
+        ctx.beginPath();
+        ctx.moveTo(px, footDivY);
+        ctx.lineTo(px + pw, footDivY);
+        ctx.lineWidth = 1 * S;
+        ctx.strokeStyle = "rgba(13, 59, 76, 0.28)";
+        ctx.stroke();
+        ctx.restore();
+
+        const footTextY = footDivY + 17 * S;
+        ctx.fillStyle = "#0d3b4c";
+        ctx.font = `800 ${Math.round(10 * S)}px Inter, sans-serif`;
+        ctx.textAlign = "left";
+        ctx.fillText((cardLocation?.innerText || "DEHRADUN, UTTARAKHAND").toUpperCase(), px, footTextY);
+
+        ctx.textAlign = "right";
+        ctx.fillText("VERIFIED MEMBERSHIP REGISTRY • FEA-UK", px + pw, footTextY);
+        ctx.textAlign = "left";
+
+        if (logoAsset && logoAsset.objUrl) {
+            URL.revokeObjectURL(logoAsset.objUrl);
+        }
+        return canvas;
+    }
+
+    function triggerJpgCanvasDownload(canvas, filename) {
+        return new Promise((resolve, reject) => {
+            try {
+                if (typeof canvas.toBlob === "function") {
+                    canvas.toBlob((blob) => {
+                        if (!blob) {
+                            reject(new Error("Empty JPG blob"));
+                            return;
+                        }
+                        const url = URL.createObjectURL(blob);
+                        const link = document.createElement("a");
+                        link.download = filename;
+                        link.href = url;
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        setTimeout(() => URL.revokeObjectURL(url), 5000);
+                        resolve();
+                    }, "image/jpeg", 0.99);
+                } else {
+                    const dataUrl = canvas.toDataURL("image/jpeg", 0.99);
+                    const link = document.createElement("a");
+                    link.download = filename;
+                    link.href = dataUrl;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    resolve();
+                }
+            } catch (err) {
+                reject(err);
+            }
+        });
+    }
+
+    downloadJpgBtn?.addEventListener("click", async () => {
+        const origLabel = downloadJpgBtn.innerText;
+        downloadJpgBtn.disabled = true;
+        downloadJpgBtn.innerText = "Generating 32K .JPG...";
+
+        const safeName = (cardName?.innerText || "FEA-Member").trim().replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
+        const safeId = (cardUniqueId?.innerText || "ID").trim().replace(/[^a-z0-9-]+/gi, "");
+        const filename = `${safeId}-${safeName}-32K.jpg`;
+
+        try {
+            const canvas = await renderExactIdCardJpgCanvas(false);
+            await triggerJpgCanvasDownload(canvas, filename);
+        } catch (err) {
+            try {
+                const cleanCanvas = await renderExactIdCardJpgCanvas(true);
+                await triggerJpgCanvasDownload(cleanCanvas, filename);
+            } catch (err2) {
+                alert("Could not export JPG: " + err2.message);
+            }
+        } finally {
+            downloadJpgBtn.disabled = false;
+            downloadJpgBtn.innerText = origLabel;
+        }
+    });
+
+    [nameInput, postInput, expInput, districtInput].forEach(el => {
+        el?.addEventListener("input", syncCardPreview);
+    });
+
+    syncCardPreview();
+});
+</script>
+</body>
+</html>

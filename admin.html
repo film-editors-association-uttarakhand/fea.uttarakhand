@@ -343,6 +343,83 @@
             font-weight: 700 !important;
         }
 
+
+        .admin-tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .admin-mini-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: #0f172a;
+        }
+        .admin-mini-card h4 {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #92400e;
+            margin: 0 0 6px;
+        }
+        .admin-mini-card p {
+            font-size: 0.78rem;
+            color: #475569;
+            margin: 0;
+        }
+        .admin-log-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 260px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+        .admin-log-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 3px solid #d97706;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 0.78rem;
+            color: #1e293b;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .admin-log-meta {
+            font-size: 0.7rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .admin-shift-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .admin-shift-btn {
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+            color: #92400e;
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .admin-shift-btn:hover {
+            background: #f59e0b;
+            color: #090603;
+        }
+
         @media (max-width: 980px) {
             .vault-workspace { grid-template-columns: 1fr; }
             .vault-sidebar { position: static; }
@@ -366,11 +443,12 @@
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
-            <li><a href="board.html">The Backbone 13</a></li>
+            <li><a href="board.html">Executive Council</a></li>
             <li><a href="notices.html">Notices</a></li>
             <li><a href="voting.html">Voting 2026</a></li>
             <li><a href="gala.html">Gala Pass</a></li>
             <li><a href="certifications.html">Certifications</a></li>
+            <li><a href="id-generator.html">ID Generator</a></li>
             <li><a href="admin.html" class="active">Admin</a></li>
             <li><a href="#" class="join-trigger">Join FEA</a></li>
         </ul>
@@ -382,7 +460,7 @@
     <div>
         <div class="archive-kicker">✦ Command Center • Firebase Live Sync</div>
         <h1>FEA <span>Admin Portal</span></h1>
-        <p class="archive-hero-sub">Authorized FEA Uttarakhand officials — manage official circulars, monitor defending directorate ballot standings, and audit 2026–27 Member ID verifications.</p>
+        <p class="archive-hero-sub">Authorized FEA Uttarakhand officials — publish, edit, and manage official circulars on the Notice Board.</p>
     </div>
     <div class="archive-kpi-strip">
         <div class="archive-kpi">
@@ -404,7 +482,7 @@
 <div class="apex-ribbon-wrap">
     <div class="apex-ribbon">
         <div>
-            <span class="apex-ribbon-tag">Role-Based Wing Access • Board of Directors, Core Committee & 4 Directorates</span>
+            <span class="apex-ribbon-tag">Role-Based Wing Access • Executive Council, Core Committee & 4 Directorates</span>
             <h2>Secretariat Governance, Ballot Audit & Registry Controls</h2>
             <p id="admin-ribbon-subtitle">Sign in using your authorized wing credentials (bod, cc, ed, gd, sd, or vx) to unlock controls.</p>
         </div>
@@ -433,7 +511,7 @@
 
         <div class="vault-note-box">
             <strong>Wing Access Scope</strong>
-            Core Committee has full cross-wing access, ballot distribution controls, and offline ID verification. Directorate admins manage circulars and standings for their respective wings.
+            Executive Council and Core Committee have full cross-wing notice management access; Directorate admins manage notices for their respective wings.
         </div>
     </aside>
 
@@ -450,7 +528,7 @@
                         <label class="admin-field-label">Admin Wing</label>
                         <select id="admin-role-select" class="glass-input" required>
                             <option value="" disabled selected>Select Admin Category</option>
-                            <option value="Board of Directors">0. The Backbone 13 (BOD)</option>
+                            <option value="Board of Directors">0. Executive Council</option>
                             <option value="Core Committee">1. Core Committee Member</option>
                             <option value="Editorial Directorate">2. Editorial Directorate</option>
                             <option value="Graphic Designer">3. Creative Directorate (GD)</option>
@@ -481,96 +559,65 @@
         <!-- DASHBOARD VIEW (SHOWN AFTER LOGIN) -->
         <section id="admin-dashboard-section" style="display: none;">
             <div class="admin-dashboard-grid">
+                <!-- 1. NOTICE BOARD & SCHEDULE / SHIFT CONTROLS -->
                 <div class="notice-card">
                     <div class="notice-meta">
                         <span class="notice-badge live">Active</span>
                         <span class="notice-date" id="admin-perm-tag">WING ACCESS</span>
                     </div>
-                    <h3>Manage Official Notices</h3>
-                    <p id="admin-perm-desc">Publish, edit, and delete official notices directly on the Notice Board.</p>
-                    <a href="notices.html" class="glass-btn" style="text-align: center; text-decoration: none; margin-top: 8px; align-self: flex-start;">Open Notice Board ↗</a>
-                </div>
-
-                <!-- VOTE MANAGEMENT PANEL (CORE COMMITTEE) -->
-                <div class="notice-card" id="admin-vote-panel" style="display: none;">
-                    <div class="notice-meta">
-                        <span class="notice-badge live">Live Sync</span>
-                        <span class="notice-date">VOTING 2026</span>
-                    </div>
-                    <h3>Instant Vote Distributor & Add Votes</h3>
-                    <p style="margin-bottom: 14px;">Add votes to a specific nominee or distribute instant random votes directly to Firebase.</p>
-
-                    <!-- A. Add Votes to Specific Nominee -->
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 14px;">
-                        <select id="vote-cat-select" class="glass-input"></select>
-                        <select id="vote-nom-select" class="glass-input"></select>
-                        <input type="number" id="vote-add-amount" class="glass-input" min="1" value="10" placeholder="Votes to add">
-                        <button type="button" id="btn-add-votes" class="glass-btn" style="min-width: auto;">+ Add Votes</button>
+                    <h3>Manage Official Notices &amp; Schedule Dates</h3>
+                    <p id="admin-perm-desc">Publish, edit, schedule dates, shift notices forward/backward, and delete official notices.</p>
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+                        <a href="notices.html" class="glass-btn" style="text-align: center; text-decoration: none;">Open Notice Board ↗</a>
                     </div>
 
-                    <div class="divider" style="width: 100%; opacity: 0.15; margin: 14px 0;"></div>
-
-                    <!-- B. Distribute Instant Random Votes -->
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; align-items: center;">
-                        <input type="number" id="dist-min" class="glass-input" min="1" value="5" placeholder="Min votes">
-                        <input type="number" id="dist-max" class="glass-input" min="1" value="25" placeholder="Max votes">
-                        <button type="button" id="btn-dist-cat" class="share-ballot-btn">Distribute (Selected Cat)</button>
-                        <button type="button" id="btn-dist-all" class="glass-btn" style="min-width: auto;">Distribute (All 35 Cats)</button>
-                    </div>
-
-                    <p id="admin-vote-status" style="margin-top: 12px; font-size: 0.85rem;"></p>
-                </div>
-
-                <!-- DEFENDING DIRECTORATES LIVE RESULTS MONITOR -->
-                <div class="notice-card" id="admin-standings-panel">
-                    <div class="notice-meta">
-                        <span class="notice-badge live">Live Results</span>
-                        <span class="notice-date">DEFENDING DIRECTORATES</span>
-                    </div>
-                    <h3>Defending Directorates — Live Standings</h3>
-                    <p style="margin-bottom: 12px;">Real-time status of every defending lead across all 35 categories (updates automatically as votes arrive).</p>
-
-                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
-                        <span class="admin-session-pill" style="padding: 6px 14px; font-size: 0.72rem;">✓ Winning: <strong id="standings-win-count" style="margin-left: 4px;">0</strong></span>
-                        <span class="admin-session-pill" style="padding: 6px 14px; font-size: 0.72rem; background: #fef2f2; border-color: #fca5a5; color: #b91c1c;">✕ Losing: <strong id="standings-lose-count" style="margin-left: 4px;">0</strong></span>
-                        <span class="admin-session-pill" style="padding: 6px 14px; font-size: 0.72rem; background: #fffbeb; border-color: #fcd34d; color: #92400e;">• Tied / Pending: <strong id="standings-tie-count" style="margin-left: 4px;">0</strong></span>
-                    </div>
-
-                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;" id="standings-filters">
-                        <button type="button" class="share-ballot-btn standings-filter-btn active" data-filter="all" style="padding: 7px 14px; font-size: 0.68rem;">All</button>
-                        <button type="button" class="share-ballot-btn standings-filter-btn" data-filter="winning" style="padding: 7px 14px; font-size: 0.68rem;">Winning</button>
-                        <button type="button" class="share-ballot-btn standings-filter-btn" data-filter="losing" style="padding: 7px 14px; font-size: 0.68rem;">Losing</button>
-                        <button type="button" class="share-ballot-btn standings-filter-btn" data-filter="tied" style="padding: 7px 14px; font-size: 0.68rem;">Tied / Pending</button>
-                    </div>
-
-                    <div id="defending-standings-list" style="display: flex; flex-direction: column; gap: 10px; max-height: 460px; overflow-y: auto; padding-right: 4px;">
-                        <p style="color: #64748b; font-size: 0.85rem;">Loading live standings from Firebase...</p>
+                    <div class="admin-mini-card" style="margin-top: 16px;">
+                        <h4>Quick Schedule &amp; Shift Notice Date (Aage / Peeche)</h4>
+                        <p>Kisi bhi notice ki publish date set karein ya aage/peeche (days) shift karein — turant Firebase &amp; Notice Board par update hoga.</p>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 12px;">
+                            <select id="sched-notice-select" class="glass-input"></select>
+                            <input type="date" id="sched-notice-date-input" class="glass-input">
+                            <button type="button" id="btn-apply-exact-date" class="glass-btn" style="min-width: auto;">Set Date</button>
+                        </div>
+                        <div class="admin-shift-row">
+                            <input type="number" id="sched-shift-days-input" class="glass-input" value="2" min="1" max="365" style="max-width: 110px;">
+                            <button type="button" id="btn-shift-backward" class="admin-shift-btn">← Peeche Shift (Earlier)</button>
+                            <button type="button" id="btn-shift-forward" class="admin-shift-btn">Aage Shift (Later) →</button>
+                            <button type="button" id="btn-pin-toggle" class="admin-shift-btn">📌 Pin / Unpin Top</button>
+                        </div>
+                        <p id="sched-notice-status" style="margin-top: 10px; font-size: 0.8rem; color: #92400e; font-weight: 700;"></p>
                     </div>
                 </div>
 
-                <!-- MEMBER ID VERIFICATION RESULTS -->
-                <div class="notice-card" id="admin-verified-panel">
+                <!-- 2. QUICK MEMBER DIRECTORY & JOIN APPLICATION TRACKER -->
+                <div class="notice-card">
                     <div class="notice-meta">
-                        <span class="notice-badge live">Live Audit</span>
-                        <span class="notice-date">VALID UPTO 2027</span>
+                        <span class="notice-badge live">Registry</span>
+                        <span class="notice-date">MEMBERS &amp; JOINS</span>
                     </div>
-                    <h3>Member ID Verification Results</h3>
-                    <p style="margin-bottom: 12px;">Real-time audit of FEA Member IDs. New FEA-SD & FEA-VX wings are pre-verified upto 2027.</p>
+                    <h3>Member Lookup &amp; Join Applications</h3>
+                    <p>Search verified members by Name, FEA ID, or Wing, and review incoming Join FEA application records.</p>
+                    <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 12px;">
+                        <input type="text" id="admin-member-lookup-input" class="glass-input" placeholder="Search member name, role, or ID (e.g. FEA-ED2322)...">
+                        <button type="button" id="btn-clear-member-lookup" class="admin-shift-btn">Reset</button>
+                    </div>
+                    <div id="admin-member-lookup-results" class="admin-log-list"></div>
 
-                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
-                        <span class="admin-session-pill" style="padding: 6px 14px; font-size: 0.72rem;">✓ Verified: <strong id="ver-done-count" style="margin-left: 4px;">0</strong></span>
-                        <span class="admin-session-pill" style="padding: 6px 14px; font-size: 0.72rem; background: #fef2f2; border-color: #fca5a5; color: #b91c1c;">✕ Pending: <strong id="ver-pending-count" style="margin-left: 4px;">0</strong></span>
+                    <div class="admin-mini-card" style="margin-top: 16px;">
+                        <h4>Recent Join FEA Applications (Local / Synced)</h4>
+                        <div id="admin-join-apps-list" class="admin-log-list"></div>
                     </div>
+                </div>
 
-                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
-                        <button type="button" class="share-ballot-btn ver-filter-btn active" data-vfilter="all" style="padding: 7px 14px; font-size: 0.68rem;">All</button>
-                        <button type="button" class="share-ballot-btn ver-filter-btn" data-vfilter="verified" style="padding: 7px 14px; font-size: 0.68rem;">Verified</button>
-                        <button type="button" class="share-ballot-btn ver-filter-btn" data-vfilter="pending" style="padding: 7px 14px; font-size: 0.68rem;">Pending</button>
+                <!-- 3. NOTICE ACTIVITY & AUDIT LOG -->
+                <div class="notice-card">
+                    <div class="notice-meta">
+                        <span class="notice-badge live">Audit Log</span>
+                        <span class="notice-date">ACTIVITY TRAIL</span>
                     </div>
-
-                    <div id="verified-members-list" style="display: flex; flex-direction: column; gap: 10px; max-height: 440px; overflow-y: auto; padding-right: 4px;">
-                        <p style="color: #64748b; font-size: 0.85rem;">Loading verification records from Firebase...</p>
-                    </div>
+                    <h3>Notice Publish, Edit &amp; Schedule Log</h3>
+                    <p>Track recent notice updates, date schedules/shifts, and wing actions across FEA Uttarakhand.</p>
+                    <div id="admin-activity-log-list" class="admin-log-list"></div>
                 </div>
             </div>
         </section>
@@ -692,6 +739,9 @@
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const ADMIN_SESSION_KEY = "fea_2026_admin_session";
+    const AUDIT_LOG_KEY = "fea_2026_admin_audit_log_v1";
+    const JOIN_APPS_KEY = "fea_2026_join_applications_v1";
+
     const WING_EMAILS = {
         "Board of Directors": "bod@fea.in",
         "Core Committee": "cc@fea.in",
@@ -721,11 +771,26 @@ document.addEventListener("DOMContentLoaded", () => {
     const permTag = document.getElementById("admin-perm-tag");
     const permDesc = document.getElementById("admin-perm-desc");
     const logoutBtn = document.getElementById("admin-dash-logout");
-    const votePanel = document.getElementById("admin-vote-panel");
-    const catSelect = document.getElementById("vote-cat-select");
-    const nomSelect = document.getElementById("vote-nom-select");
-    const statusEl = document.getElementById("admin-vote-status");
     const toastEl = document.getElementById("vote-toast");
+
+    const schedSelect = document.getElementById("sched-notice-select");
+    const schedDateInput = document.getElementById("sched-notice-date-input");
+    const schedShiftDaysInput = document.getElementById("sched-shift-days-input");
+    const schedStatusEl = document.getElementById("sched-notice-status");
+    const memberLookupInput = document.getElementById("admin-member-lookup-input");
+    const memberLookupResults = document.getElementById("admin-member-lookup-results");
+    const joinAppsListEl = document.getElementById("admin-join-apps-list");
+    const auditLogListEl = document.getElementById("admin-activity-log-list");
+
+    const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    let syncedNoticesCache = [];
+    let fbAppInstance = null, fbDbInstance = null, fbAuthInstance = null;
+    let fbMods = {};
+    let noticesSubscribed = false;
+
+    function getWingDisplayName(wing) {
+        return wing === "Board of Directors" ? "Executive Council" : wing;
+    }
 
     function showToast(msg) {
         if (!toastEl) return;
@@ -734,68 +799,12 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(() => toastEl.classList.remove("show"), 3200);
     }
 
-    const voteCategories = [
-        { id: "exec_director", title: "Executive Director", lead: "Sarvesh Kushwaha", members: ["Aditya Bisht", "Gaurav Rawat", "Himani Negi", "Rishabh Pant"] },
-        { id: "post_prod_sup", title: "Post-Production Supervisor", lead: "Deepak", members: ["Pankaj Joshi", "Nitin Rawat", "Sakshi Bhatt", "Mayank Negi"] },
-        { id: "lead_editor", title: "Lead Narrative Assembly Editor", lead: "Ankit Khanduri", members: ["Harshvardhan Bisht", "Komal Pandey", "Tarun Chauhan", "Dheeraj Rana"] },
-        { id: "trailer_sup", title: "Trailer & Promo Supervisor", lead: "Anurag Shukla", members: ["Shubham Karki", "Aayushi Joshi", "Vikram Singh", "Lalit Bora"] },
-        { id: "doc_editor", title: "Archival & Documentary Editor", lead: "Meenakshi Bhatt", members: ["Pooja Rawat", "Naveen Tiwari", "Sonal Bisht", "Hemant Pant"] },
-        { id: "finishing_sup", title: "Master Conform & Finishing Supervisor", lead: "Abhishek Yadav", members: ["Rajat Negi", "Prateek Joshi", "Anjali Rautela", "Karan Mehra"] },
-        { id: "multicam_lead", title: "Multi-Cam Editorial Lead", lead: "Saurabh Panwar", members: ["Mohit Bisht", "Deeksha Rawat", "Ashish Kandpal", "Yashwant Rana"] },
-        { id: "qc_sup", title: "QC & Delivery Supervisor", lead: "Ritu Srivastava", members: ["Swati Pandey", "Gagan Negi", "Bhaskar Joshi", "Tanuja Karki"] },
-        { id: "assoc_editor", title: "Associate Editor", lead: "Niharika", members: ["Riya Bisht", "Kunal Rawat", "Nikhil Bhatt", "Shruti Tiwari"] },
-        { id: "post_producer", title: "Post-Producer", lead: "Payal Rawat", members: ["Manisha Negi", "Sumit Joshi", "Aakash Pant", "Kavya Bora"] },
-        { id: "proj_coord", title: "Project Coordinator", lead: "Varun", members: ["Hitesh Bisht", "Priyanka Rawat", "Sandeep Rana", "Jatin Pandey"] },
-        { id: "resource_editorial", title: "Resource Person (Editorial)", lead: "Pranit Bisht", members: ["Alok Joshi", "Neha Negi", "Rohan Karki", "Vikas Tiwari"] },
-        { id: "colorist_di", title: "Colorist / DI", lead: "Prerna", members: ["Divya Bhatt", "Siddharth Rawat", "Aarti Bisht", "Chetan Pant"] },
-        { id: "cinematics_sup", title: "Cinematics Supervisor", lead: "Sarthak", members: ["Aman Negi", "Kritika Joshi", "Piyush Rana", "Sagar Bisht"] },
-        { id: "gfx_sup", title: "GFX Supervisor", lead: "Aryan", members: ["Tushar Rawat", "Megha Pandey", "Yash Bisht", "Anmol Karki"] },
-        { id: "sfx_sup", wing: "Audio & Sound Directorate", title: "SFX Supervisor / Audio Lead", lead: "Mallika Arora", members: ["Shreya Negi", "Raghav Joshi", "Deepanshu Bhatt", "Kiran Bora"] },
-        { id: "vfx_sup", wing: "VFX, CGI & Motion Directorate", title: "VFX Supervisor / VFX Lead", lead: "Sunita Dandriyal", members: ["Akshay Rawat", "Nandini Bisht", "Prashant Pant", "Harshit Tiwari"] },
-        { id: "supervising_editor", title: "Supervising Editor", lead: "Nandini Nautiyal", members: ["Gauri Joshi", "Vivek Negi", "Arpit Rana", "Preeti Karki"] },
-        { id: "asst_editor", title: "Assistant Editor", lead: "Neha Sharma", members: ["Muskan Rawat", "Sahil Bisht", "Chirag Pandey", "Ankita Bhatt"] },
-        { id: "creative_dir", title: "Creative Director", lead: "Shivani Joshi", members: ["Meenakshi Chauhan", "Rishabh Rawat", "Tanya Bisht", "Aarav Negi"] },
-        { id: "deputy_creative_dir", title: "Deputy Creative Director", directorate: "Creative Directorate", lead: "Sneha Rana", members: ["Bhavna Joshi", "Kartik Pant", "Ishita Negi", "Rohan Bisht"] },
-        { id: "motion_designer", wing: "VFX, CGI & Motion Directorate", title: "Motion Graphic Designer", lead: "Prashant", members: ["Lakshya Rawat", "Palak Joshi", "Ankur Negi", "Surbhi Bhatt"] },
-        { id: "prod_artist", title: "Production Artist", lead: "Sachin", members: ["Dinesh Bisht", "Roshni Pandey", "Keshav Rana", "Aanchal Karki"] },
-        { id: "post_prod_designer", title: "Post-Production Designer", lead: "Devika Bora", members: ["Mansi Rawat", "Ujjwal Joshi", "Shweta Negi", "Naman Pant"] },
-        { id: "3d_motion", wing: "VFX, CGI & Motion Directorate", title: "3D Motion Artist", lead: "Arjun Bisht", members: ["Ayush Rawat", "Khushi Bhatt", "Pranav Tiwari", "Gaurang Negi"] },
-        { id: "concept_artist", title: "Concept Artist", lead: "Priyanshi Joshi", members: ["Aditi Rawat", "Mayur Bisht", "Srishti Pandey", "Devendra Rana"] },
-        { id: "post_concept", title: "Post-Concept Artist", lead: "Udit Sharma", members: ["Vanshika Negi", "Ritik Joshi", "Bhumika Karki", "Tejas Pant"] },
-        { id: "visualizer", title: "Visualizer", lead: "Divyansh", members: ["Parth Bisht", "Simran Rawat", "Kshitij Bhatt", "Nidhi Tiwari"] },
-        { id: "assoc_designer", title: "Associate Graphic Designer", lead: "Sanyam", members: ["Garima Negi", "Hardik Joshi", "Poonam Rana", "Utkarsh Bisht"] },
-        { id: "asst_designer", title: "Assistant Graphic Designer", lead: "Shailendra Singh", members: ["Tanvi Rawat", "Aryan Pandey", "Deepali Karki", "Rakesh Bora"] },
-        { id: "matte_painter", title: "Lead Matte Painter", lead: "Rohan Mishra", members: ["Saurav Negi", "Ananya Bisht", "Kailash Joshi", "Vidhi Pant"] },
-        { id: "uiux_screen", title: "UI/UX Screen Designer", lead: "Simran Bisht", members: ["Jhanvi Rawat", "Prakhar Tiwari", "Shalini Bhatt", "Abhinav Rana"] },
-        { id: "calligrapher", title: "Cinematic Calligrapher", lead: "Kunal Pandey", members: ["Madhuri Joshi", "Sushant Negi", "Chitra Bisht", "Vaibhav Karki"] },
-        { id: "storyboard", title: "Storyboard Illustrator", lead: "Kavita Rautela", members: ["Niharika Pant", "Himanshu Rawat", "Radhika Joshi", "Anuj Bora"] },
-        { id: "texture_lookdev", title: "Texture & LookDev Artist", lead: "Amit Rajput", members: ["Karanveer Negi", "Shivani Bisht", "Pradeep Pandey", "Tanya Rawat"] }
-    ];
+    async function initFirebaseSDK() {
+        if (fbAuthInstance && fbDbInstance) return true;
+        const appMod = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
+        const dbMod = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
+        const authMod = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js");
 
-    function populateNominees(catId) {
-        const cat = voteCategories.find(c => c.id === catId);
-        if (!cat || !nomSelect) return;
-        nomSelect.innerHTML = `<option value="${cat.id}__lead">${cat.lead} (Defending Lead)</option>` +
-            cat.members.map((m, i) => `<option value="${cat.id}__m${i + 1}">${m}</option>`).join("");
-    }
-
-    if (catSelect) {
-        catSelect.innerHTML = voteCategories.map(c => `<option value="${c.id}">${c.title}</option>`).join("");
-        populateNominees(voteCategories[0].id);
-        catSelect.addEventListener("change", () => populateNominees(catSelect.value));
-    }
-
-    let fbDb = null, fbRefFn = null, fbUpdateFn = null, fbIncFn = null, fbOnValueFn = null, fbSetFn = null;
-    let fbAuth = null, fbSignIn = null, fbSignOut = null, fbOnAuth = null;
-    let standingsListenerAttached = false;
-    let liveVoteData = {};
-    let standingsFilter = "all";
-
-    async function ensureFirebase() {
-        if (fbDb && fbAuth) return true;
-        const { initializeApp, getApps, getApp } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
-        const { getDatabase, ref, update, increment, onValue, set } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
-        const { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js");
         const firebaseConfig = {
             apiKey: "AIzaSyC7iCcElQL-XNuaGh6DRWVhc3phR-BYpV4",
             authDomain: "fea-voting2026.firebaseapp.com",
@@ -805,328 +814,238 @@ document.addEventListener("DOMContentLoaded", () => {
             messagingSenderId: "509840519426",
             appId: "1:509840519426:web:1295c7f5f61f7afa61121b"
         };
-        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-        fbDb = getDatabase(app);
-        fbRefFn = ref;
-        fbUpdateFn = update;
-        fbIncFn = increment;
-        fbOnValueFn = onValue;
-        fbSetFn = set;
-        fbAuth = getAuth(app);
-        fbSignIn = signInWithEmailAndPassword;
-        fbSignOut = signOut;
-        fbOnAuth = onAuthStateChanged;
+
+        fbAppInstance = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(firebaseConfig);
+        fbDbInstance = dbMod.getDatabase(fbAppInstance);
+        fbAuthInstance = authMod.getAuth(fbAppInstance);
+        fbMods = { ...appMod, ...dbMod, ...authMod };
         return true;
     }
 
-    function randInt(min, max) {
-        return Math.floor(Math.random() * (max - min + 1)) + min;
+    function formatDisplayDate(ts) {
+        const dt = new Date(Number(ts || Date.now()));
+        return `${String(dt.getDate()).padStart(2, "0")} ${MONTHS_SHORT[dt.getMonth()]} ${dt.getFullYear()}`;
     }
 
-    document.getElementById("btn-add-votes")?.addEventListener("click", async () => {
-        const nomId = nomSelect.value;
-        const amt = parseInt(document.getElementById("vote-add-amount").value, 10);
-        if (!nomId || isNaN(amt) || amt < 1) return;
-        statusEl.innerText = "Updating Firebase...";
-        try {
-            await ensureFirebase();
-            await fbUpdateFn(fbRefFn(fbDb, "fea_2026_cat_votes"), { [nomId]: fbIncFn(amt) });
-            const msg = `✓ Added +${amt} votes to ${nomSelect.options[nomSelect.selectedIndex].text}`;
-            statusEl.innerText = msg;
-            showToast(msg);
-        } catch (err) {
-            statusEl.innerText = "Error: " + err.message;
-        }
-    });
+    function toISOInputDate(ts) {
+        const dt = new Date(Number(ts || Date.now()));
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    }
 
-    async function distributeVotes(targetCats) {
-        const min = Math.max(1, parseInt(document.getElementById("dist-min").value, 10) || 5);
-        const max = Math.max(min, parseInt(document.getElementById("dist-max").value, 10) || 25);
-        statusEl.innerText = "Distributing votes...";
+    function appendAuditLog(actionText, wingName) {
         try {
-            await ensureFirebase();
-            const updates = {};
-            let totalAdded = 0;
-            targetCats.forEach(cat => {
-                const ids = [`${cat.id}__lead`, `${cat.id}__m1`, `${cat.id}__m2`, `${cat.id}__m3`, `${cat.id}__m4`];
-                ids.forEach(id => {
-                    const v = randInt(min, max);
-                    updates[id] = fbIncFn(v);
-                    totalAdded += v;
-                });
+            const logs = JSON.parse(localStorage.getItem(AUDIT_LOG_KEY) || "[]");
+            logs.unshift({
+                action: actionText,
+                wing: wingName || "Admin",
+                at: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
             });
-            await fbUpdateFn(fbRefFn(fbDb, "fea_2026_cat_votes"), updates);
-            const msg = `✓ Distributed ${totalAdded.toLocaleString("en-IN")} votes across ${targetCats.length} categor${targetCats.length === 1 ? "y" : "ies"}!`;
-            statusEl.innerText = msg;
-            showToast(msg);
-        } catch (err) {
-            statusEl.innerText = "Error: " + err.message;
-        }
-    }
-
-    document.getElementById("btn-dist-cat")?.addEventListener("click", () => {
-        const cat = voteCategories.find(c => c.id === catSelect.value);
-        if (cat) distributeVotes([cat]);
-    });
-
-    document.getElementById("btn-dist-all")?.addEventListener("click", () => {
-        if (confirm("Distribute instant random votes across ALL 35 categories?")) {
-            distributeVotes(voteCategories);
-        }
-    });
-
-    const standingsListEl = document.getElementById("defending-standings-list");
-    const winCountEl = document.getElementById("standings-win-count");
-    const loseCountEl = document.getElementById("standings-lose-count");
-    const tieCountEl = document.getElementById("standings-tie-count");
-
-    function renderDefendingStandings() {
-        if (!standingsListEl) return;
-        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
-        if (!session) return;
-
-        const visibleCats = voteCategories.filter((cat, idx) => {
-            if (session.wing === "Core Committee" || session.wing === "Board of Directors") return true;
-            const catWing = cat.wing || (idx < 19 ? "Editorial Directorate" : "Graphic Designer");
-            return catWing === session.wing;
-        });
-
-        let wins = 0, losses = 0, ties = 0;
-        const rows = visibleCats.map(cat => {
-            const leadVotes = liveVoteData[`${cat.id}__lead`] || 0;
-            let topChalVotes = -1;
-            let topChalName = "";
-            cat.members.forEach((mName, i) => {
-                const v = liveVoteData[`${cat.id}__m${i + 1}`] || 0;
-                if (v > topChalVotes) {
-                    topChalVotes = v;
-                    topChalName = mName;
-                }
-            });
-
-            let status = "tied", statusText = "NO VOTES", statusColor = "#92400e";
-            let statusBg = "#fffbeb", statusBorder = "#fcd34d";
-
-            if (leadVotes === 0 && topChalVotes === 0) {
-                ties++;
-            } else if (leadVotes > topChalVotes) {
-                wins++;
-                status = "winning";
-                statusText = `WINNING (+${leadVotes - topChalVotes})`;
-                statusColor = "#15803d";
-                statusBg = "#f0fdf4";
-                statusBorder = "#86efac";
-            } else if (leadVotes < topChalVotes) {
-                losses++;
-                status = "losing";
-                statusText = `LOSING (-${topChalVotes - leadVotes})`;
-                statusColor = "#b91c1c";
-                statusBg = "#fef2f2";
-                statusBorder = "#fca5a5";
-            } else {
-                ties++;
-                status = "tied";
-                statusText = "TIED";
-            }
-
-            return { cat, leadVotes, topChalName, topChalVotes, status, statusText, statusColor, statusBg, statusBorder };
-        });
-
-        if (winCountEl) winCountEl.innerText = wins;
-        if (loseCountEl) loseCountEl.innerText = losses;
-        if (tieCountEl) tieCountEl.innerText = ties;
-
-        const filtered = rows.filter(r => standingsFilter === "all" || r.status === standingsFilter);
-        if (filtered.length === 0) {
-            standingsListEl.innerHTML = `<p style="color: #64748b; font-size: 0.85rem; text-align: center; padding: 18px 0;">No categories match this filter.</p>`;
-            return;
-        }
-
-        standingsListEl.innerHTML = filtered.map(r => `
-            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 8px;">
-                <div style="flex: 1 1 240px;">
-                    <div style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 3px;">${r.cat.title}</div>
-                    <div style="font-size: 0.92rem;">
-                        <strong>${r.cat.lead}</strong> <span>(${r.leadVotes} votes)</span>
-                    </div>
-                    <div style="font-size: 0.76rem; margin-top: 2px;">
-                        Top Challenger: <strong>${r.topChalName}</strong> (${r.topChalVotes} votes)
-                    </div>
-                </div>
-                <span style="padding: 5px 12px; border-radius: 4px; font-size: 0.7rem; font-weight: 800; letter-spacing: 1.5px; color: ${r.statusColor}; background: ${r.statusBg}; border: 1px solid ${r.statusBorder};">
-                    ${r.statusText}
-                </span>
-            </div>
-        `).join("");
-    }
-
-    async function startStandingsSync() {
-        if (standingsListenerAttached) {
-            renderDefendingStandings();
-            return;
-        }
-        try {
-            await ensureFirebase();
-            standingsListenerAttached = true;
-            fbOnValueFn(fbRefFn(fbDb, "fea_2026_cat_votes"), (snapshot) => {
-                liveVoteData = snapshot.val() || {};
-                renderDefendingStandings();
-            });
-        } catch (err) {
-            if (standingsListEl) standingsListEl.innerText = "Unable to load live standings: " + err.message;
-        }
-    }
-
-    document.querySelectorAll(".standings-filter-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-            document.querySelectorAll(".standings-filter-btn").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            standingsFilter = btn.getAttribute("data-filter");
-            renderDefendingStandings();
-        });
-    });
-
-    const LOCAL_VERIFIED_KEY = "fea_2026_verified_members_local";
-    let verifiedData = {};
-    let verFilter = "all";
-    let verListenerAttached = false;
-
-    function getMergedVerifiedMap() {
-        let localMap = {};
-        try {
-            localMap = JSON.parse(localStorage.getItem(LOCAL_VERIFIED_KEY) || "{}");
+            localStorage.setItem(AUDIT_LOG_KEY, JSON.stringify(logs.slice(0, 40)));
         } catch (e) {}
-        return { ...localMap, ...verifiedData };
+        renderAuditLog();
     }
 
-    function renderVerifiedMembers() {
-        const listEl = document.getElementById("verified-members-list");
-        const doneEl = document.getElementById("ver-done-count");
-        const pendingEl = document.getElementById("ver-pending-count");
-        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
-        const registry = window.FEA_MEMBER_REGISTRY || [];
-        if (!listEl || !session) return;
-
-        const scopedRegistry = registry.filter(m => {
-            if (session.wing === "Core Committee" || session.wing === "Board of Directors") return true;
-            if (session.wing === "Editorial Directorate") return m.id.startsWith("FEA-ED");
-            if (session.wing === "Graphic Designer") return m.id.startsWith("FEA-GD");
-            if (session.wing === "Audio & Sound Directorate") return m.id.startsWith("FEA-SD");
-            if (session.wing === "VFX, CGI & Motion Directorate") return m.id.startsWith("FEA-VX");
-            return true;
-        });
-
-        const mergedMap = getMergedVerifiedMap();
-        let doneCount = 0, pendingCount = 0;
-
-        const rows = scopedRegistry.map(m => {
-            const rec = mergedMap[m.id];
-            const isVerified = Boolean(rec) || Boolean(m.preVerified2027);
-            if (isVerified) doneCount++;
-            else pendingCount++;
-            const verifiedAt = rec?.verifiedAt || (m.preVerified2027 ? "Pre-Verified Upto 31 DEC 2027 (New Wing)" : "");
-            return { ...m, isVerified, verifiedAt };
-        });
-
-        if (doneEl) doneEl.innerText = doneCount;
-        if (pendingEl) pendingEl.innerText = pendingCount;
-
-        const filtered = rows.filter(r =>
-            verFilter === "all" ||
-            (verFilter === "verified" && r.isVerified) ||
-            (verFilter === "pending" && !r.isVerified)
-        );
-
-        if (filtered.length === 0) {
-            listEl.innerHTML = `<p style="color: #64748b; font-size: 0.85rem; text-align: center; padding: 18px 0;">No members match this filter.</p>`;
+    function renderAuditLog() {
+        if (!auditLogListEl) return;
+        let logs = [];
+        try {
+            logs = JSON.parse(localStorage.getItem(AUDIT_LOG_KEY) || "[]");
+        } catch (e) {}
+        if (!logs.length) {
+            auditLogListEl.innerHTML = `<div class="admin-log-item"><span>No recent notice schedule/audit actions recorded yet.</span><span class="admin-log-meta">Ready</span></div>`;
             return;
         }
-
-        listEl.innerHTML = filtered.map(r => `
-            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px;">
-                <div>
-                    <span class="member-id-pill" style="margin-bottom: 4px;">${r.id}</span>
-                    <div style="font-size: 0.92rem;"><strong>${r.name}</strong> <span>— ${r.role}</span></div>
-                    <div style="font-size: 0.74rem;">${r.directorate}${r.isVerified ? ` • Verified on ${r.verifiedAt}` : ""}</div>
-                </div>
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    ${!r.isVerified ? `<button type="button" class="share-ballot-btn btn-offline-verify" data-id="${r.id}" style="padding: 6px 12px; font-size: 0.68rem;">✓ Verify Offline</button>` : ""}
-                    <span style="padding: 5px 12px; border-radius: 4px; font-size: 0.7rem; font-weight: 800; letter-spacing: 1.5px; color: ${r.isVerified ? "#15803d" : "#b91c1c"}; background: ${r.isVerified ? "#f0fdf4" : "#fef2f2"}; border: 1px solid ${r.isVerified ? "#86efac" : "#fca5a5"};">
-                        ${r.isVerified ? "✓ VERIFIED 2027" : "PENDING"}
-                    </span>
-                </div>
+        auditLogListEl.innerHTML = logs.map(item => `
+            <div class="admin-log-item">
+                <div><strong>${item.wing}:</strong> ${item.action}</div>
+                <div class="admin-log-meta">${item.at}</div>
             </div>
         `).join("");
     }
 
-    document.getElementById("verified-members-list")?.addEventListener("click", async (e) => {
-        const btn = e.target.closest(".btn-offline-verify");
-        if (!btn) return;
+    function renderJoinApplications() {
+        if (!joinAppsListEl) return;
+        let apps = [];
+        try {
+            apps = JSON.parse(localStorage.getItem(JOIN_APPS_KEY) || "[]");
+        } catch (e) {}
+        if (!apps.length) {
+            joinAppsListEl.innerHTML = `<div class="admin-log-item"><span>No local join applications cached on this browser yet.</span><span class="admin-log-meta">Formspree Active</span></div>`;
+            return;
+        }
+        joinAppsListEl.innerHTML = apps.slice(0, 15).map(a => `
+            <div class="admin-log-item">
+                <div><strong>${a.name || "Applicant"}</strong> — ${a.district || "Uttarakhand"} (${a.experience || ""})</div>
+                <div class="admin-log-meta">${a.submittedAt || ""}</div>
+            </div>
+        `).join("");
+    }
 
-        const memberId = btn.getAttribute("data-id");
-        const member = (window.FEA_MEMBER_REGISTRY || []).find(m => m.id === memberId);
+    function renderMemberLookup() {
+        if (!memberLookupResults) return;
+        const q = (memberLookupInput?.value || "").trim().toLowerCase();
+        const registry = window.FEA_MEMBER_REGISTRY || [];
+        const matches = registry.filter(m =>
+            !q ||
+            m.name.toLowerCase().includes(q) ||
+            m.id.toLowerCase().includes(q) ||
+            m.role.toLowerCase().includes(q) ||
+            m.directorate.toLowerCase().includes(q)
+        ).slice(0, 12);
+
+        if (!matches.length) {
+            memberLookupResults.innerHTML = `<div class="admin-log-item"><span>No matching member found for "${q}".</span></div>`;
+            return;
+        }
+        memberLookupResults.innerHTML = matches.map(m => `
+            <div class="admin-log-item">
+                <div><strong>${m.name}</strong> — ${m.role} <span class="admin-log-meta">(${m.directorate})</span></div>
+                <div class="admin-log-meta">${m.id} • ${m.exp}</div>
+            </div>
+        `).join("");
+    }
+
+    function canManageNoticeItem(notice, session) {
+        if (!session || !session.wing) return false;
+        if (session.wing === "Core Committee" || session.wing === "Board of Directors") return true;
+        return notice.adminType === session.wing;
+    }
+
+    function populateScheduleSelect() {
+        if (!schedSelect) return;
         const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
-        if (!member || !session) return;
+        const manageable = syncedNoticesCache.filter(n => canManageNoticeItem(n, session));
+        const prevVal = schedSelect.value;
 
-        btn.disabled = true;
-        btn.innerText = "Verifying...";
-
-        const record = {
-            id: member.id,
-            name: member.name,
-            role: member.role,
-            directorate: member.directorate,
-            verifiedFor2027: true,
-            validUntil: "31 DEC 2027",
-            verifiedAt: `Offline (${session.wing}) • ${new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}`,
-            timestamp: Date.now()
-        };
-
-        try {
-            const localMap = JSON.parse(localStorage.getItem(LOCAL_VERIFIED_KEY) || "{}");
-            localMap[member.id] = record;
-            localStorage.setItem(LOCAL_VERIFIED_KEY, JSON.stringify(localMap));
-        } catch (err) {}
-
-        try {
-            await ensureFirebase();
-            await fbSetFn(fbRefFn(fbDb, `fea_2026_verified_members/${member.id}`), record);
-            verifiedData[member.id] = record;
-            renderVerifiedMembers();
-            showToast(`✓ ${member.name} (${member.id}) verified offline`);
-        } catch (err) {
-            renderVerifiedMembers();
-            showToast(`Saved locally (Firebase sync error: ${err.message})`);
+        if (!manageable.length) {
+            schedSelect.innerHTML = `<option value="">No manageable notices found</option>`;
+            return;
         }
-    });
 
-    async function startVerificationSync() {
-        renderVerifiedMembers();
-        if (verListenerAttached) return;
-        try {
-            await ensureFirebase();
-            verListenerAttached = true;
-            fbOnValueFn(fbRefFn(fbDb, "fea_2026_verified_members"), (snapshot) => {
-                verifiedData = snapshot.val() || {};
-                renderVerifiedMembers();
-            });
-        } catch (err) {
-            console.error("Verification sync error:", err);
+        schedSelect.innerHTML = manageable.map(n => {
+            const pinMark = n.pinned ? "📌 " : "";
+            return `<option value="${n.key}">${pinMark}${n.title} (${n.date})</option>`;
+        }).join("");
+
+        if (prevVal && manageable.some(n => n.key === prevVal)) {
+            schedSelect.value = prevVal;
+        }
+
+        const selected = manageable.find(n => n.key === schedSelect.value) || manageable[0];
+        if (selected && schedDateInput) {
+            schedDateInput.value = toISOInputDate(selected.timestamp || Date.now());
         }
     }
 
-    document.querySelectorAll(".ver-filter-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-            document.querySelectorAll(".ver-filter-btn").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            verFilter = btn.getAttribute("data-vfilter");
-            renderVerifiedMembers();
+    async function subscribeNoticesFeed() {
+        await initFirebaseSDK();
+        if (noticesSubscribed) {
+            populateScheduleSelect();
+            return;
+        }
+        noticesSubscribed = true;
+        const noticesRef = fbMods.ref(fbDbInstance, "fea_2026_notices");
+        fbMods.onValue(noticesRef, (snap) => {
+            const raw = snap.val() || {};
+            syncedNoticesCache = Object.entries(raw)
+                .filter(([, v]) => v && !v.deleted && v.title)
+                .map(([key, v]) => ({ ...v, key }))
+                .sort((a, b) => (Number(Boolean(b.pinned)) - Number(Boolean(a.pinned))) || ((b.timestamp || 0) - (a.timestamp || 0)));
+            populateScheduleSelect();
         });
+    }
+
+    async function commitNoticeSchedule(targetTs, pinToggle = false) {
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (!session || !session.wing) {
+            showToast("Please login first");
+            return;
+        }
+        const key = schedSelect?.value;
+        const notice = syncedNoticesCache.find(n => n.key === key);
+        if (!notice || !canManageNoticeItem(notice, session)) {
+            if (schedStatusEl) schedStatusEl.innerText = "Permission denied or notice not selected.";
+            return;
+        }
+
+        const nextTs = Number(targetTs || notice.timestamp || Date.now());
+        const nextDateStr = formatDisplayDate(nextTs);
+        const nextPinned = pinToggle ? !Boolean(notice.pinned) : Boolean(notice.pinned);
+
+        try {
+            await initFirebaseSDK();
+            await fbMods.update(fbMods.ref(fbDbInstance, `fea_2026_notices/${notice.key}`), {
+                timestamp: nextTs,
+                date: nextDateStr,
+                pinned: nextPinned
+            });
+            const msg = pinToggle
+                ? `Notice "${notice.title}" ${nextPinned ? "pinned to top" : "unpinned"}.`
+                : `Notice "${notice.title}" scheduled for ${nextDateStr}.`;
+            if (schedStatusEl) schedStatusEl.innerText = "✓ " + msg;
+            appendAuditLog(msg, getWingDisplayName(session.wing));
+            showToast(msg);
+        } catch (err) {
+            if (schedStatusEl) schedStatusEl.innerText = "Error: " + err.message;
+        }
+    }
+
+    schedSelect?.addEventListener("change", () => {
+        const notice = syncedNoticesCache.find(n => n.key === schedSelect.value);
+        if (notice && schedDateInput) {
+            schedDateInput.value = toISOInputDate(notice.timestamp || Date.now());
+        }
     });
 
-    function getWingDisplayName(wing) {
-        return wing === "Board of Directors" ? "The Backbone 13" : wing;
-    }
+    document.getElementById("btn-apply-exact-date")?.addEventListener("click", () => {
+        const iso = (schedDateInput?.value || "").trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+            if (schedStatusEl) schedStatusEl.innerText = "Please pick a valid date first.";
+            return;
+        }
+        const [y, m, d] = iso.split("-").map(Number);
+        const pickedTs = new Date(y, m - 1, d, 12, 0, 0).getTime();
+        commitNoticeSchedule(pickedTs, false);
+    });
+
+    document.getElementById("btn-shift-backward")?.addEventListener("click", () => {
+        const days = Math.max(1, parseInt(schedShiftDaysInput?.value, 10) || 1);
+        const notice = syncedNoticesCache.find(n => n.key === schedSelect?.value);
+        const baseTs = Number(notice?.timestamp || Date.now());
+        commitNoticeSchedule(baseTs - days * 86400000, false);
+    });
+
+    document.getElementById("btn-shift-forward")?.addEventListener("click", () => {
+        const days = Math.max(1, parseInt(schedShiftDaysInput?.value, 10) || 1);
+        const notice = syncedNoticesCache.find(n => n.key === schedSelect?.value);
+        const baseTs = Number(notice?.timestamp || Date.now());
+        commitNoticeSchedule(baseTs + days * 86400000, false);
+    });
+
+    document.getElementById("btn-pin-toggle")?.addEventListener("click", () => {
+        const notice = syncedNoticesCache.find(n => n.key === schedSelect?.value);
+        commitNoticeSchedule(notice?.timestamp || Date.now(), true);
+    });
+
+    memberLookupInput?.addEventListener("input", renderMemberLookup);
+    document.getElementById("btn-clear-member-lookup")?.addEventListener("click", () => {
+        if (memberLookupInput) memberLookupInput.value = "";
+        renderMemberLookup();
+    });
+
+    document.getElementById("join-form")?.addEventListener("submit", (e) => {
+        const fd = new FormData(e.target);
+        try {
+            const apps = JSON.parse(localStorage.getItem(JOIN_APPS_KEY) || "[]");
+            apps.unshift({
+                name: fd.get("name") || "",
+                district: fd.get("district") || "",
+                experience: fd.get("experience") || "",
+                submittedAt: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
+            });
+            localStorage.setItem(JOIN_APPS_KEY, JSON.stringify(apps.slice(0, 30)));
+        } catch (err) {}
+    });
 
     function renderAdminState() {
         const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
@@ -1136,17 +1055,18 @@ document.addEventListener("DOMContentLoaded", () => {
             dashSection.style.display = "block";
             if (topSessionBar) topSessionBar.style.display = "flex";
             dashLabel.innerText = `Logged in: ${wingLabel}`;
-            if (votePanel) votePanel.style.display = (session.wing === "Core Committee" || session.wing === "Board of Directors") ? "flex" : "none";
-            startStandingsSync();
-            startVerificationSync();
+            subscribeNoticesFeed();
+            renderMemberLookup();
+            renderJoinApplications();
+            renderAuditLog();
             if (session.wing === "Core Committee" || session.wing === "Board of Directors") {
                 permTag.innerText = "FULL ACCESS";
-                permDesc.innerText = `${wingLabel} access: Publish new notices, edit or delete notices from ANY wing, and manage Voting 2026.`;
-                if (ribbonSubtitle) ribbonSubtitle.innerText = `${wingLabel} Full Access Active — Notice Board, Live Vote Distributor, Defending Standings & Member ID Verification Audit.`;
+                permDesc.innerText = `${wingLabel} access: Publish new notices, schedule/shift dates, and edit or delete notices from ANY wing.`;
+                if (ribbonSubtitle) ribbonSubtitle.innerText = `${wingLabel} Full Access Active — Notice Board, Date Scheduling/Shifting, Member Lookup & Audit Trail.`;
             } else {
                 permTag.innerText = `${wingLabel.toUpperCase()} ONLY`;
-                permDesc.innerText = `${wingLabel} access: Publish new notices, and edit or delete notices posted under ${wingLabel}.`;
-                if (ribbonSubtitle) ribbonSubtitle.innerText = `${wingLabel} Directorate Access Active — Manage wing notices, live defending standings, and Member ID verification audit.`;
+                permDesc.innerText = `${wingLabel} access: Publish new notices, schedule/shift dates, and edit or delete notices posted under ${wingLabel}.`;
+                if (ribbonSubtitle) ribbonSubtitle.innerText = `${wingLabel} Directorate Access Active — Manage wing notices, schedule dates, and inspect records.`;
             }
         } else {
             loginSection.style.display = "block";
@@ -1156,13 +1076,13 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    togglePassBtn.addEventListener("click", () => {
+    togglePassBtn?.addEventListener("click", () => {
         const isHidden = passInput.type === "password";
         passInput.type = isHidden ? "text" : "password";
         togglePassBtn.innerText = isHidden ? "Hide" : "Show";
     });
 
-    loginForm.addEventListener("submit", async (e) => {
+    loginForm?.addEventListener("submit", async (e) => {
         e.preventDefault();
         loginError.style.display = "none";
         const wing = document.getElementById("admin-role-select").value;
@@ -1172,44 +1092,51 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!enteredId.includes("@")) enteredId += "@fea.in";
 
         if (WING_EMAILS[wing] !== enteredId) {
-            loginError.innerText = "Admin ID does not match the selected wing.";
+            loginError.innerText = `Admin ID (${enteredId}) does not match ${wing}.`;
             loginError.style.display = "block";
             return;
         }
 
         try {
-            await ensureFirebase();
-            await fbSignIn(fbAuth, enteredId, enteredPass);
+            await initFirebaseSDK();
+            const cred = await fbMods.signInWithEmailAndPassword(fbAuthInstance, enteredId, enteredPass);
+            const email = cred?.user?.email || enteredId;
+            const resolvedWing = EMAIL_TO_WING[email] || wing;
+            localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ wing: resolvedWing, id: email }));
             loginForm.reset();
             passInput.type = "password";
-            togglePassBtn.innerText = "Show";
-            showToast(`Logged in as ${wing} Admin`);
+            if (togglePassBtn) togglePassBtn.innerText = "Show";
+            renderAdminState();
+            showToast(`Logged in as ${getWingDisplayName(resolvedWing)} Admin`);
         } catch (err) {
-            loginError.innerText = "Invalid Admin ID or Passcode.";
+            const code = err?.code ? ` (${err.code})` : "";
+            loginError.innerText = `Login failed${code}: Check Admin ID or Passcode.`;
             loginError.style.display = "block";
         }
     });
 
-    logoutBtn.addEventListener("click", async () => {
-        await ensureFirebase();
-        await fbSignOut(fbAuth);
+    logoutBtn?.addEventListener("click", async () => {
+        try {
+            await initFirebaseSDK();
+            await fbMods.signOut(fbAuthInstance);
+        } catch (e) {}
         localStorage.removeItem(ADMIN_SESSION_KEY);
+        renderAdminState();
         showToast("Admin logged out");
     });
 
     (async function initAdminAuth() {
-        await ensureFirebase();
-        fbOnAuth(fbAuth, (user) => {
-            if (user && EMAIL_TO_WING[user.email]) {
-                localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({
-                    wing: EMAIL_TO_WING[user.email],
-                    id: user.email
-                }));
-            } else {
-                localStorage.removeItem(ADMIN_SESSION_KEY);
-            }
-            renderAdminState();
-        });
+        renderAdminState();
+        try {
+            await initFirebaseSDK();
+            fbMods.onAuthStateChanged(fbAuthInstance, (user) => {
+                if (user && user.email && EMAIL_TO_WING[user.email.toLowerCase()]) {
+                    const w = EMAIL_TO_WING[user.email.toLowerCase()];
+                    localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ wing: w, id: user.email }));
+                }
+                renderAdminState();
+            });
+        } catch (err) {}
     })();
 });
 </script>

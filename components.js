@@ -23,11 +23,12 @@
         <ul class="nav-links">
             <li><a href="index.html"${activeClass('index.html')}>Home</a></li>
             <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
-            <li><a href="board.html"${activeClass('board.html')}>The Backbone 13</a></li>
+            <li><a href="board.html"${activeClass('board.html')}>Executive Council</a></li>
             <li><a href="notices.html"${activeClass('notices.html')}>Notices</a></li>
             <li><a href="voting.html"${activeClass('voting.html')}>Voting 2026</a></li>
             <li><a href="gala.html"${activeClass('gala.html')}>Gala Pass</a></li>
             <li><a href="certifications.html"${activeClass('certifications.html')}>Certifications</a></li>
+            <li><a href="id-generator.html"${activeClass('id-generator.html')}>ID Generator</a></li>
             <li><a href="admin.html"${activeClass('admin.html')}>Admin</a></li>
             <li><a href="#" class="join-trigger">Join FEA</a></li>
         </ul>

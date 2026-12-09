@@ -747,10 +747,11 @@
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
-            <li><a href="board.html">The Backbone 13</a></li>
+            <li><a href="board.html">Executive Council</a></li>
             <li><a href="notices.html" class="active">Notices</a></li>
             <li><a href="voting.html">Voting 2026</a></li>
             <li><a href="certifications.html">Certifications</a></li>
+            <li><a href="id-generator.html">ID Generator</a></li>
             <li><a href="gala.html">Gala Pass</a></li>
             <li><a href="admin.html">Admin</a></li>
             <li><a href="#" class="join-trigger">Join FEA</a></li>
@@ -819,7 +820,7 @@
             <label>Issuing Wing</label>
             <div class="wing-pills" id="notices-filters">
                 <button class="wing-pill active" data-wing="all">All Notices (36)</button>
-                <button class="wing-pill" data-wing="Board of Directors">The Backbone 13</button>
+                <button class="wing-pill" data-wing="Board of Directors">Executive Council</button>
                 <button class="wing-pill" data-wing="Core Committee">Core Committee</button>
                 <button class="wing-pill" data-wing="Editorial Directorate">Editorial Directorate</button>
                 <button class="wing-pill" data-wing="Graphic Designer">Creative Directorate (GD)</button>
@@ -899,7 +900,7 @@
             <label class="admin-field-label">Admin Wing</label>
             <select id="admin-role-select" class="glass-input" required>
                 <option value="" disabled selected>Select Admin Category</option>
-                <option value="Board of Directors">0. The Backbone 13 (BOD)</option>
+                <option value="Board of Directors">0. Executive Council</option>
                 <option value="Core Committee">1. Core Committee Member</option>
                 <option value="Editorial Directorate">2. Editorial Directorate</option>
                 <option value="Graphic Designer">3. Creative Directorate (GD)</option>
@@ -949,6 +950,11 @@
                         <option value="Open">Open</option>
                     </select>
                 </div>
+            </div>
+
+            <div>
+                <label class="admin-field-label">Publish / Schedule Date (Optional — Default Today)</label>
+                <input type="date" id="notice-schedule-date-input" class="glass-input">
             </div>
 
             <div>
