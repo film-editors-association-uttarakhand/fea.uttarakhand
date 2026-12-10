@@ -307,6 +307,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let currentAdmin = null;
     let editingNotice = null;
     let featuredNotice = null;
+    let activeViewedNotice = null;
 
     let db = null, fbRef = null, fbPush = null, fbSet = null, fbRemove = null;
     let fbAuth = null, fbSignIn = null, fbSignOut = null;
@@ -574,7 +575,7 @@ document.addEventListener("DOMContentLoaded", () => {
         pageItems.forEach(notice => {
             const slug = getBadgeSlug(notice.badge);
             const card = document.createElement("div");
-            card.className = `reg-card type-${slug}`;
+            card.className = `reg-card type-${slug}${notice.pinned ? " is-pinned" : ""}`;
 
             const noticeKey = notice.isDefault ? notice.id : (notice.firebaseKey || notice.id);
             card.setAttribute("data-key", noticeKey);
@@ -582,6 +583,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const snippet = (notice.body || "").replace(/\s+/g, " ").trim();
             const signatories = getNoticeSignatories(notice);
+            const pinPillHtml = notice.pinned ? `<span class="pin-badge-pill">📌 Pinned</span>` : "";
+            const deadlinePillHtml = notice.deadline ? `<span class="deadline-pill">Deadline: ${escapeHTML(notice.deadline)}</span>` : "";
 
             const adminControlsHtml = canManageNotice(notice)
                 ? `<div class="notice-admin-btns" style="margin-top: 4px;">
@@ -592,8 +595,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             card.innerHTML = `
                 <div class="reg-top">
-                    <span class="notice-type-pill badge-${slug}">${escapeHTML(notice.badge || "Circular")}</span>
+                    <div style="display: flex; flex-wrap: wrap; gap: 5px; align-items: center;">
+                        <span class="notice-type-pill badge-${slug}">${escapeHTML(notice.badge || "Circular")}</span>
+                        ${pinPillHtml}
+                    </div>
                     <span class="reg-year-tag">${escapeHTML(notice.date)}</span>
+                    ${deadlinePillHtml}
                 </div>
 
                 <div class="reg-center-block">
@@ -653,6 +660,7 @@ document.addEventListener("DOMContentLoaded", () => {
        ========================================================= */
     function openViewModal(notice) {
         if (!viewModal || !notice) return;
+        activeViewedNotice = notice;
         const slug = getBadgeSlug(notice.badge);
         const noticeKey = notice.isDefault ? notice.id : (notice.firebaseKey || notice.id);
 
@@ -662,6 +670,17 @@ document.addEventListener("DOMContentLoaded", () => {
         badgeEl.className = `notice-type-pill badge-${slug}`;
 
         document.getElementById("view-notice-date").innerText = notice.date || "";
+        const pinPillEl = document.getElementById("view-notice-pin-pill");
+        if (pinPillEl) pinPillEl.style.display = notice.pinned ? "inline-block" : "none";
+        const deadlinePillEl = document.getElementById("view-notice-deadline-pill");
+        if (deadlinePillEl) {
+            if (notice.deadline) {
+                deadlinePillEl.innerText = `Deadline: ${notice.deadline}`;
+                deadlinePillEl.style.display = "inline-block";
+            } else {
+                deadlinePillEl.style.display = "none";
+            }
+        }
         document.getElementById("view-notice-title").innerText = notice.title || "";
         document.getElementById("view-notice-body").innerText = notice.body || "";
         document.getElementById("view-notice-wing").innerText = getWingDisplayName(notice.adminType) || "";
@@ -758,6 +777,8 @@ document.addEventListener("DOMContentLoaded", () => {
         populateSignatoryRows(notice.adminType, getNoticeSignatories(notice));
         const schedInp = document.getElementById("notice-schedule-date-input");
         if (schedInp) schedInp.value = isoFromTimestamp(notice.timestamp || Date.now());
+        const deadInp = document.getElementById("notice-deadline-date-input");
+        if (deadInp) deadInp.value = notice.deadlineISO || "";
         document.getElementById("notice-badge-select").value = notice.badge || "Circular";
         document.getElementById("notice-title-input").value = notice.title || "";
         document.getElementById("notice-body-input").value = notice.body || "";
@@ -963,6 +984,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             const schedISO = (document.getElementById("notice-schedule-date-input")?.value || "").trim();
+            const deadISO = (document.getElementById("notice-deadline-date-input")?.value || "").trim();
             const updatedTs = schedISO ? timestampFromISO(schedISO) : editingNotice.timestamp;
             const updatedDate = schedISO ? formatDateFromISO(schedISO) : editingNotice.date;
             const updatedNotice = {
@@ -970,6 +992,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 badge,
                 isLive: ["Active", "Urgent", "Mandatory", "Open"].includes(badge),
                 date: updatedDate,
+                deadlineISO: deadISO || "",
+                deadline: deadISO ? formatDateFromISO(deadISO) : "",
+                pinned: Boolean(editingNotice.pinned),
                 title,
                 body,
                 postedBy: posterName,
@@ -1017,11 +1042,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // PUBLISH NEW NOTICE
         const schedISO = (document.getElementById("notice-schedule-date-input")?.value || "").trim();
+        const deadISO = (document.getElementById("notice-deadline-date-input")?.value || "").trim();
         const newNotice = {
             id: "notice_" + Date.now(),
             badge,
             isLive: ["Active", "Urgent", "Mandatory", "Open"].includes(badge),
             date: schedISO ? formatDateFromISO(schedISO) : formatTodayDate(),
+            deadlineISO: deadISO || "",
+            deadline: deadISO ? formatDateFromISO(deadISO) : "",
+            pinned: false,
             title,
             body,
             postedBy: posterName,
@@ -1158,5 +1187,50 @@ document.addEventListener("DOMContentLoaded", () => {
             if (urlInput) urlInput.value = chip.getAttribute("data-preset-url") || "";
             if (labelInput) labelInput.value = chip.getAttribute("data-preset-label") || "";
         });
+    });
+
+    document.querySelectorAll("#notice-template-presets [data-tpl-title]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const badgeSel = document.getElementById("notice-badge-select");
+            const titleInp = document.getElementById("notice-title-input");
+            const bodyInp = document.getElementById("notice-body-input");
+            if (badgeSel) badgeSel.value = btn.getAttribute("data-tpl-badge") || "Circular";
+            if (titleInp) titleInp.value = btn.getAttribute("data-tpl-title") || "";
+            if (bodyInp) bodyInp.value = btn.getAttribute("data-tpl-body") || "";
+        });
+    });
+
+    document.getElementById("print-circular-btn")?.addEventListener("click", () => {
+        const n = activeViewedNotice;
+        if (!n) return;
+        const wingTitle = getWingDisplayName(n.adminType || "Core Committee");
+        const refCode = String(n.id || "CIR-2026").replace(/^notice_/i, "FEA-UK/");
+        const setTxt = (id, val) => {
+            const el = document.getElementById(id);
+            if (el) el.innerText = val;
+        };
+
+        setTxt("print-letter-office", `From the Office of ${wingTitle} • fea.uttarakhand@gmail.com`);
+        setTxt("print-letter-ref", `Ref. No.: ${refCode.toUpperCase()} (${String(n.badge || "CIRCULAR").toUpperCase()})`);
+        setTxt("print-letter-date", `Date: ${n.date || ""}`);
+        setTxt("print-letter-wing", `${wingTitle.toUpperCase()} • FEA UTTARAKHAND`);
+        setTxt("print-letter-deadline", n.deadline ? `Deadline / Valid Till: ${n.deadline}` : "");
+        setTxt("print-letter-subject", `SUBJECT: ${n.title || "OFFICIAL CIRCULAR"}`);
+        setTxt("print-letter-body", n.body || "");
+
+        const sigBox = document.getElementById("print-letter-signatories");
+        if (sigBox) {
+            sigBox.innerHTML = renderSignatoryStackHTML(getNoticeSignatories(n), "notice-issuer-item");
+        }
+
+        const prevDocTitle = document.title;
+        const safeFileTitle = (n.title || "FEA-Official-Notice").trim().replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
+        document.title = `${safeFileTitle}-FEA-Uttarakhand`;
+
+        window.print();
+
+        setTimeout(() => {
+            document.title = prevDocTitle;
+        }, 800);
     });
 });

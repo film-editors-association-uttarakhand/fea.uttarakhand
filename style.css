@@ -2728,3 +2728,333 @@ body.theme-notices .fea-float-btn:hover {
         font-size: 0.68rem;
     }
 }
+
+
+/* =========================================================
+   100% ZOOM DESKTOP FIT + FULL MOBILE RESPONSIVE OVERRIDES
+   ========================================================= */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+header {
+    padding: 12px 2.5% !important;
+    gap: 12px !important;
+}
+
+.logo-link {
+    gap: 9px !important;
+    flex-shrink: 0 !important;
+}
+
+.header-logo-img {
+    height: 38px !important;
+    width: 38px !important;
+}
+
+.logo {
+    font-size: 1.08rem !important;
+    letter-spacing: 1.6px !important;
+    white-space: nowrap !important;
+}
+
+.nav-links {
+    gap: 11px !important;
+    flex-wrap: nowrap !important;
+}
+
+.nav-links a {
+    font-size: 0.63rem !important;
+    letter-spacing: 1px !important;
+    padding: 7px 2px !important;
+    white-space: nowrap !important;
+}
+
+.nav-links a.join-trigger {
+    padding: 7px 12px !important;
+    font-size: 0.63rem !important;
+    letter-spacing: 1.1px !important;
+}
+
+/* Compact split-screen & container spacing so 100% zoom shows full page cleanly */
+.archive-hero,
+.home-archive-hero {
+    margin-top: 96px !important;
+    margin-bottom: 22px !important;
+    padding-bottom: 18px !important;
+}
+
+.archive-hero h1,
+.home-archive-hero h2 {
+    font-size: clamp(1.65rem, 2.7vw, 2.35rem) !important;
+}
+
+.apex-ribbon-wrap {
+    margin-bottom: 22px !important;
+}
+
+.apex-ribbon {
+    padding: 16px 22px !important;
+}
+
+.vault-workspace {
+    gap: 20px !important;
+    margin-bottom: 56px !important;
+}
+
+.vault-sidebar {
+    top: 82px !important;
+    padding: 18px 16px !important;
+    gap: 14px !important;
+}
+
+/* Switch to clean scrollable mobile drawer below 1240px so header never clips at 100% zoom */
+@media (max-width: 1240px) {
+    .menu-toggle {
+        display: flex !important;
+    }
+
+    .nav-container {
+        position: fixed !important;
+        top: 64px !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-height: calc(100vh - 64px) !important;
+        overflow-y: auto !important;
+        background: rgba(7, 8, 13, 0.98) !important;
+        border-bottom: 1px solid rgba(var(--theme-rgb), 0.32) !important;
+        padding: 18px 5% 26px !important;
+        display: none !important;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85) !important;
+    }
+
+    .nav-container.active {
+        display: block !important;
+    }
+
+    .nav-links {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+    }
+
+    .nav-links li {
+        width: 100% !important;
+    }
+
+    .nav-links a {
+        display: block !important;
+        width: 100% !important;
+        font-size: 0.78rem !important;
+        letter-spacing: 1.5px !important;
+        padding: 10px 12px !important;
+        border-radius: 8px !important;
+        background: rgba(255, 255, 255, 0.03) !important;
+    }
+
+    .nav-links a.join-trigger {
+        text-align: center !important;
+        margin-top: 6px !important;
+        padding: 11px 14px !important;
+    }
+}
+
+/* Phone & Small Tablet Layout Refinements */
+@media (max-width: 768px) {
+    .hero {
+        min-height: 78vh !important;
+        padding: 104px 16px 48px !important;
+    }
+
+    .hero h1 {
+        font-size: clamp(2rem, 8.2vw, 2.8rem) !important;
+    }
+
+    .hero h2 {
+        letter-spacing: 2.5px !important;
+        font-size: 0.82rem !important;
+    }
+
+    .hero-estd-badge {
+        padding: 9px 16px !important;
+        letter-spacing: 2px !important;
+        font-size: 0.66rem !important;
+    }
+
+    .hero-cta-group {
+        width: 100% !important;
+        flex-direction: column !important;
+    }
+
+    .hero-primary-btn,
+    .hero-secondary-btn {
+        width: 100% !important;
+    }
+
+    .archive-hero,
+    .home-archive-hero {
+        margin-top: 84px !important;
+        padding: 0 4% 18px !important;
+    }
+
+    .modal-content {
+        padding: 24px 18px !important;
+        max-height: 90vh !important;
+    }
+
+    .coauthor-row {
+        grid-template-columns: 1fr !important;
+    }
+
+    .reg-card,
+    .verify-result-card,
+    .charter-card,
+    .board-card {
+        padding: 16px !important;
+    }
+}
+
+
+/* =========================================================
+   MULTI-TIER INSTITUTIONAL HEADER (SDSUV-INSPIRED CLEAN LAYOUT)
+   ========================================================= */
+.fea-top-utility-bar {
+    width: 100%;
+    background: rgba(9, 38, 49, 0.96);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+    padding: 5px 3%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.66rem;
+}
+
+.fea-utility-left {
+    color: #cbd5e1;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+.fea-utility-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.fea-util-pill {
+    text-decoration: none;
+    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.fea-util-pill:hover,
+.fea-util-pill.active {
+    background: #d4af37;
+    color: #090d16;
+    border-color: #f6e27a;
+}
+
+.fea-main-nav-row {
+    width: 100%;
+    padding: 10px 3%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+
+.fea-nav-dropdown {
+    position: relative;
+}
+
+.fea-drop-btn {
+    background: transparent;
+    border: none;
+    color: rgba(248, 250, 252, 0.84);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    padding: 7px 4px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.fea-drop-btn:hover {
+    color: #ffffff;
+}
+
+.fea-drop-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 220px;
+    background: #0b1322;
+    border: 1.5px solid rgba(212, 175, 55, 0.45);
+    border-radius: 10px;
+    padding: 8px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+    z-index: 1200;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.fea-nav-dropdown.open .fea-drop-menu,
+.fea-nav-dropdown:hover .fea-drop-menu {
+    display: flex;
+}
+
+.fea-drop-menu a {
+    text-decoration: none;
+    color: #e2e8f0 !important;
+    padding: 8px 12px !important;
+    border-radius: 7px;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.8px !important;
+    white-space: nowrap;
+}
+
+.fea-drop-menu a:hover {
+    background: rgba(212, 175, 55, 0.16);
+    color: #f6e27a !important;
+}
+
+header {
+    padding: 0 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+}
+
+@media (max-width: 1120px) {
+    .fea-top-utility-bar {
+        display: none !important;
+    }
+    .fea-main-nav-row {
+        padding: 11px 4% !important;
+    }
+    .fea-drop-menu {
+        position: static !important;
+        box-shadow: none !important;
+        background: rgba(255, 255, 255, 0.04) !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        margin-top: 6px !important;
+    }
+}

@@ -9,7 +9,7 @@
     <meta property="og:description" content="Official FEA Uttarakhand Admin Portal for managing notices, member ID verifications, and live voting controls.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css?v=40">
+    <link rel="stylesheet" href="style.css?v=57">
     <style>
         /* =========================================================
            WARM AMBER-GOLD & OBSIDIAN ADMIN COMMAND VAULT THEME
@@ -428,31 +428,61 @@
 </head>
 <body class="theme-admin">
 <header>
-    <a href="index.html" class="logo-link">
-        <img src="1000021500-modified.png" alt="FEA Logo" class="header-logo-img">
-        <div class="logo">FEA <span>Uttarakhand</span></div>
-    </a>
-
-    <div class="menu-toggle" id="mobile-menu">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
+    <div class="fea-top-utility-bar">
+        <div class="fea-utility-left">Film Editor's Association, Uttarakhand (Estd. 2021) • Dehradun, UK</div>
+        <div class="fea-utility-pills">
+            <a href="verify.html" class="fea-util-pill">Verify ID</a>
+            <a href="id-generator.html" class="fea-util-pill">ID Generator</a>
+            <a href="charter.html" class="fea-util-pill">Rules &amp; Charter</a>
+            <a href="voting.html" class="fea-util-pill">Voting 2026</a>
+            <a href="certifications.html" class="fea-util-pill">Certifications</a>
+        </div>
     </div>
 
-    <nav class="nav-container">
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
-            <li><a href="board.html">Executive Council</a></li>
-            <li><a href="notices.html">Notices</a></li>
-            <li><a href="voting.html">Voting 2026</a></li>
-            <li><a href="gala.html">Gala Pass</a></li>
-            <li><a href="certifications.html">Certifications</a></li>
-            <li><a href="id-generator.html">ID Generator</a></li>
-            <li><a href="admin.html" class="active">Admin</a></li>
-            <li><a href="#" class="join-trigger">Join FEA</a></li>
-        </ul>
-    </nav>
+    <div class="fea-main-nav-row">
+        <a href="index.html" class="logo-link">
+            <img src="1000021500-modified.png" alt="FEA Logo" class="header-logo-img">
+            <div class="logo">FEA <span>Uttarakhand</span></div>
+        </a>
+
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
+        <nav class="nav-container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
+                <li><a href="board.html">Executive Council</a></li>
+                <li><a href="notices.html">Notices</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="#" class="join-trigger">Join FEA</a></li>
+                <li class="fea-nav-dropdown">
+                    <button type="button" class="fea-drop-btn">Wings &amp; Registry ▾</button>
+                    <div class="fea-drop-menu">
+                        <a href="index.html#committee">Core Committee (FEA-CC)</a>
+                        <a href="index.html#video-editing">Editorial Wing (FEA-ED)</a>
+                        <a href="index.html#graphic-design">Creative Wing (FEA-GD)</a>
+                        <a href="index.html#audio-sound">Audio &amp; Sound (FEA-SD)</a>
+                        <a href="index.html#vfx-motion">VFX &amp; CGI (FEA-VX)</a>
+                        <a href="verify.html">Public ID Verification</a>
+                        <a href="charter.html">Rules &amp; Charter</a>
+                    </div>
+                </li>
+                <li class="fea-nav-dropdown">
+                    <button type="button" class="fea-drop-btn">Portals ▾</button>
+                    <div class="fea-drop-menu">
+                        <a href="admin.html" class="active">Admin Portal</a>
+                        <a href="voting.html">Voting 2026 Results</a>
+                        <a href="certifications.html">650 Certifications</a>
+                        <a href="id-generator.html">2027 ID Generator</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </div>
 </header>
 
 <!-- Editorial Archive Header -->
@@ -464,8 +494,8 @@
     </div>
     <div class="archive-kpi-strip">
         <div class="archive-kpi">
-            <strong>6</strong>
-            <span>Admin Wings</span>
+            <strong>5 + 1</strong>
+            <span>5 Wings + 1 Council</span>
         </div>
         <div class="archive-kpi">
             <strong>35</strong>
@@ -482,7 +512,7 @@
 <div class="apex-ribbon-wrap">
     <div class="apex-ribbon">
         <div>
-            <span class="apex-ribbon-tag">Role-Based Wing Access • Executive Council, Core Committee & 4 Directorates</span>
+            <span class="apex-ribbon-tag">Role-Based Wing Access • 5 Wings + 1 Council (Executive Council, Core Committee & 4 Directorates)</span>
             <h2>Secretariat Governance, Ballot Audit & Registry Controls</h2>
             <p id="admin-ribbon-subtitle">Sign in using your authorized wing credentials (bod, cc, ed, gd, sd, or vx) to unlock controls.</p>
         </div>
@@ -573,7 +603,7 @@
 
                     <div class="admin-mini-card" style="margin-top: 16px;">
                         <h4>Quick Schedule &amp; Shift Notice Date (Aage / Peeche)</h4>
-                        <p>Kisi bhi notice ki publish date set karein ya aage/peeche (days) shift karein — turant Firebase &amp; Notice Board par update hoga.</p>
+                        <p>Set an exact publish date or shift any notice forward or backward by days with live Firebase and Notice Board sync.</p>
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 12px;">
                             <select id="sched-notice-select" class="glass-input"></select>
                             <input type="date" id="sched-notice-date-input" class="glass-input">
@@ -581,31 +611,24 @@
                         </div>
                         <div class="admin-shift-row">
                             <input type="number" id="sched-shift-days-input" class="glass-input" value="2" min="1" max="365" style="max-width: 110px;">
-                            <button type="button" id="btn-shift-backward" class="admin-shift-btn">← Peeche Shift (Earlier)</button>
-                            <button type="button" id="btn-shift-forward" class="admin-shift-btn">Aage Shift (Later) →</button>
+                            <button type="button" id="btn-shift-backward" class="admin-shift-btn">← Shift Earlier</button>
+                            <button type="button" id="btn-shift-forward" class="admin-shift-btn">Shift Later →</button>
                             <button type="button" id="btn-pin-toggle" class="admin-shift-btn">📌 Pin / Unpin Top</button>
                         </div>
+                        <div class="admin-shift-row" style="padding-top: 10px; border-top: 1px dashed #cbd5e1;">
+                            <select id="bulk-shift-wing-select" class="glass-input" style="max-width: 240px;">
+                                <option value="all">Bulk Scope: All Manageable Notices</option>
+                                <option value="Board of Directors">Executive Council Notices</option>
+                                <option value="Core Committee">Core Committee Notices</option>
+                                <option value="Editorial Directorate">Editorial Directorate Notices</option>
+                                <option value="Graphic Designer">Creative Directorate (GD) Notices</option>
+                                <option value="Audio & Sound Directorate">Audio &amp; Sound (SD) Notices</option>
+                                <option value="VFX, CGI & Motion Directorate">VFX, CGI &amp; Motion (VX) Notices</option>
+                            </select>
+                            <button type="button" id="btn-bulk-shift-backward" class="admin-shift-btn">⇐ Bulk Shift Earlier</button>
+                            <button type="button" id="btn-bulk-shift-forward" class="admin-shift-btn">Bulk Shift Later ⇒</button>
+                        </div>
                         <p id="sched-notice-status" style="margin-top: 10px; font-size: 0.8rem; color: #92400e; font-weight: 700;"></p>
-                    </div>
-                </div>
-
-                <!-- 2. QUICK MEMBER DIRECTORY & JOIN APPLICATION TRACKER -->
-                <div class="notice-card">
-                    <div class="notice-meta">
-                        <span class="notice-badge live">Registry</span>
-                        <span class="notice-date">MEMBERS &amp; JOINS</span>
-                    </div>
-                    <h3>Member Lookup &amp; Join Applications</h3>
-                    <p>Search verified members by Name, FEA ID, or Wing, and review incoming Join FEA application records.</p>
-                    <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 12px;">
-                        <input type="text" id="admin-member-lookup-input" class="glass-input" placeholder="Search member name, role, or ID (e.g. FEA-ED2322)...">
-                        <button type="button" id="btn-clear-member-lookup" class="admin-shift-btn">Reset</button>
-                    </div>
-                    <div id="admin-member-lookup-results" class="admin-log-list"></div>
-
-                    <div class="admin-mini-card" style="margin-top: 16px;">
-                        <h4>Recent Join FEA Applications (Local / Synced)</h4>
-                        <div id="admin-join-apps-list" class="admin-log-list"></div>
                     </div>
                 </div>
 
@@ -735,7 +758,7 @@
     <div class="divider" style="width: 100%; opacity: 0.2; margin-bottom: 20px;"></div>
     <p>© 2021-2026 Film Editor's Association. All Rights Reserved.</p>
 </footer>
-<script src="script.js?v=40"></script>
+<script src="script.js?v=55"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const ADMIN_SESSION_KEY = "fea_2026_admin_session";
@@ -777,9 +800,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const schedDateInput = document.getElementById("sched-notice-date-input");
     const schedShiftDaysInput = document.getElementById("sched-shift-days-input");
     const schedStatusEl = document.getElementById("sched-notice-status");
-    const memberLookupInput = document.getElementById("admin-member-lookup-input");
-    const memberLookupResults = document.getElementById("admin-member-lookup-results");
-    const joinAppsListEl = document.getElementById("admin-join-apps-list");
     const auditLogListEl = document.getElementById("admin-activity-log-list");
 
     const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
@@ -859,48 +879,6 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="admin-log-item">
                 <div><strong>${item.wing}:</strong> ${item.action}</div>
                 <div class="admin-log-meta">${item.at}</div>
-            </div>
-        `).join("");
-    }
-
-    function renderJoinApplications() {
-        if (!joinAppsListEl) return;
-        let apps = [];
-        try {
-            apps = JSON.parse(localStorage.getItem(JOIN_APPS_KEY) || "[]");
-        } catch (e) {}
-        if (!apps.length) {
-            joinAppsListEl.innerHTML = `<div class="admin-log-item"><span>No local join applications cached on this browser yet.</span><span class="admin-log-meta">Formspree Active</span></div>`;
-            return;
-        }
-        joinAppsListEl.innerHTML = apps.slice(0, 15).map(a => `
-            <div class="admin-log-item">
-                <div><strong>${a.name || "Applicant"}</strong> — ${a.district || "Uttarakhand"} (${a.experience || ""})</div>
-                <div class="admin-log-meta">${a.submittedAt || ""}</div>
-            </div>
-        `).join("");
-    }
-
-    function renderMemberLookup() {
-        if (!memberLookupResults) return;
-        const q = (memberLookupInput?.value || "").trim().toLowerCase();
-        const registry = window.FEA_MEMBER_REGISTRY || [];
-        const matches = registry.filter(m =>
-            !q ||
-            m.name.toLowerCase().includes(q) ||
-            m.id.toLowerCase().includes(q) ||
-            m.role.toLowerCase().includes(q) ||
-            m.directorate.toLowerCase().includes(q)
-        ).slice(0, 12);
-
-        if (!matches.length) {
-            memberLookupResults.innerHTML = `<div class="admin-log-item"><span>No matching member found for "${q}".</span></div>`;
-            return;
-        }
-        memberLookupResults.innerHTML = matches.map(m => `
-            <div class="admin-log-item">
-                <div><strong>${m.name}</strong> — ${m.role} <span class="admin-log-meta">(${m.directorate})</span></div>
-                <div class="admin-log-meta">${m.id} • ${m.exp}</div>
             </div>
         `).join("");
     }
@@ -1022,15 +1000,54 @@ document.addEventListener("DOMContentLoaded", () => {
         commitNoticeSchedule(baseTs + days * 86400000, false);
     });
 
+    async function commitBulkNoticeShift(deltaDays) {
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (!session || !session.wing) {
+            showToast("Please login first");
+            return;
+        }
+        const scopeWing = document.getElementById("bulk-shift-wing-select")?.value || "all";
+        const targets = syncedNoticesCache.filter(n =>
+            canManageNoticeItem(n, session) &&
+            (scopeWing === "all" || n.adminType === scopeWing)
+        );
+        if (!targets.length) {
+            if (schedStatusEl) schedStatusEl.innerText = "No matching notices found for bulk shift.";
+            return;
+        }
+        try {
+            await initFirebaseSDK();
+            const updatesObj = {};
+            targets.forEach(n => {
+                const nextTs = Number(n.timestamp || Date.now()) + deltaDays * 86400000;
+                updatesObj[`fea_2026_notices/${n.key}/timestamp`] = nextTs;
+                updatesObj[`fea_2026_notices/${n.key}/date`] = formatDisplayDate(nextTs);
+            });
+            await fbMods.update(fbMods.ref(fbDbInstance), updatesObj);
+            const dirLabel = deltaDays > 0 ? `+${deltaDays}` : `${deltaDays}`;
+            const scopeLabel = scopeWing === "all" ? "All Manageable Wings" : getWingDisplayName(scopeWing);
+            const msg = `Bulk shifted ${targets.length} notice(s) (${scopeLabel}) by ${dirLabel} day(s).`;
+            if (schedStatusEl) schedStatusEl.innerText = "✓ " + msg;
+            appendAuditLog(msg, getWingDisplayName(session.wing));
+            showToast(msg);
+        } catch (err) {
+            if (schedStatusEl) schedStatusEl.innerText = "Bulk shift error: " + err.message;
+        }
+    }
+
+    document.getElementById("btn-bulk-shift-backward")?.addEventListener("click", () => {
+        const days = Math.max(1, parseInt(schedShiftDaysInput?.value, 10) || 1);
+        commitBulkNoticeShift(-days);
+    });
+
+    document.getElementById("btn-bulk-shift-forward")?.addEventListener("click", () => {
+        const days = Math.max(1, parseInt(schedShiftDaysInput?.value, 10) || 1);
+        commitBulkNoticeShift(days);
+    });
+
     document.getElementById("btn-pin-toggle")?.addEventListener("click", () => {
         const notice = syncedNoticesCache.find(n => n.key === schedSelect?.value);
         commitNoticeSchedule(notice?.timestamp || Date.now(), true);
-    });
-
-    memberLookupInput?.addEventListener("input", renderMemberLookup);
-    document.getElementById("btn-clear-member-lookup")?.addEventListener("click", () => {
-        if (memberLookupInput) memberLookupInput.value = "";
-        renderMemberLookup();
     });
 
     document.getElementById("join-form")?.addEventListener("submit", (e) => {
@@ -1056,8 +1073,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (topSessionBar) topSessionBar.style.display = "flex";
             dashLabel.innerText = `Logged in: ${wingLabel}`;
             subscribeNoticesFeed();
-            renderMemberLookup();
-            renderJoinApplications();
             renderAuditLog();
             if (session.wing === "Core Committee" || session.wing === "Board of Directors") {
                 permTag.innerText = "FULL ACCESS";
@@ -1109,8 +1124,9 @@ document.addEventListener("DOMContentLoaded", () => {
             renderAdminState();
             showToast(`Logged in as ${getWingDisplayName(resolvedWing)} Admin`);
         } catch (err) {
-            const code = err?.code ? ` (${err.code})` : "";
-            loginError.innerText = `Login failed${code}: Check Admin ID or Passcode.`;
+            const code = err?.code || "auth-error";
+            const msg = err?.message || "Invalid Admin ID or Passcode.";
+            loginError.innerText = `${msg} [${code}]`;
             loginError.style.display = "block";
         }
     });

@@ -5,34 +5,67 @@
     function activeClass(page) {
         return currentPage === page ? ' class="active"' : '';
     }
+    function utilActiveClass(page) {
+        return currentPage === page ? ' fea-util-pill active' : ' fea-util-pill';
+    }
 
     const headerHTML = `
 <header>
-    <a href="index.html" class="logo-link">
-        <img src="1000021500-modified.png" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='1000021500-modified.jpg';}" alt="FEA Logo" class="header-logo-img">
-        <div class="logo">FEA <span>Uttarakhand</span></div>
-    </a>
-
-    <div class="menu-toggle" id="mobile-menu">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
+    <div class="fea-top-utility-bar">
+        <div class="fea-utility-left">Film Editor's Association, Uttarakhand (Estd. 2021) • Dehradun, UK</div>
+        <div class="fea-utility-pills">
+            <a href="verify.html" class="${utilActiveClass('verify.html')}">Verify ID</a>
+            <a href="id-generator.html" class="${utilActiveClass('id-generator.html')}">ID Generator</a>
+            <a href="charter.html" class="${utilActiveClass('charter.html')}">Rules &amp; Charter</a>
+            <a href="voting.html" class="${utilActiveClass('voting.html')}">Voting 2026</a>
+            <a href="certifications.html" class="${utilActiveClass('certifications.html')}">Certifications</a>
+        </div>
     </div>
 
-    <nav class="nav-container">
-        <ul class="nav-links">
-            <li><a href="index.html"${activeClass('index.html')}>Home</a></li>
-            <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
-            <li><a href="board.html"${activeClass('board.html')}>Executive Council</a></li>
-            <li><a href="notices.html"${activeClass('notices.html')}>Notices</a></li>
-            <li><a href="voting.html"${activeClass('voting.html')}>Voting 2026</a></li>
-            <li><a href="gala.html"${activeClass('gala.html')}>Gala Pass</a></li>
-            <li><a href="certifications.html"${activeClass('certifications.html')}>Certifications</a></li>
-            <li><a href="id-generator.html"${activeClass('id-generator.html')}>ID Generator</a></li>
-            <li><a href="admin.html"${activeClass('admin.html')}>Admin</a></li>
-            <li><a href="#" class="join-trigger">Join FEA</a></li>
-        </ul>
-    </nav>
+    <div class="fea-main-nav-row">
+        <a href="index.html" class="logo-link">
+            <img src="1000021500-modified.png" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='1000021500-modified.jpg';}" alt="FEA Logo" class="header-logo-img">
+            <div class="logo">FEA <span>Uttarakhand</span></div>
+        </a>
+
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
+        <nav class="nav-container">
+            <ul class="nav-links">
+                <li><a href="index.html"${activeClass('index.html')}>Home</a></li>
+                <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
+                <li><a href="board.html"${activeClass('board.html')}>Executive Council</a></li>
+                <li><a href="notices.html"${activeClass('notices.html')}>Notices</a></li>
+                <li><a href="events.html"${activeClass('events.html')}>Events</a></li>
+                <li><a href="#" class="join-trigger">Join FEA</a></li>
+                <li class="fea-nav-dropdown">
+                    <button type="button" class="fea-drop-btn">Wings &amp; Registry ▾</button>
+                    <div class="fea-drop-menu">
+                        <a href="index.html#committee">Core Committee (FEA-CC)</a>
+                        <a href="index.html#video-editing">Editorial Wing (FEA-ED)</a>
+                        <a href="index.html#graphic-design">Creative Wing (FEA-GD)</a>
+                        <a href="index.html#audio-sound">Audio &amp; Sound (FEA-SD)</a>
+                        <a href="index.html#vfx-motion">VFX &amp; CGI (FEA-VX)</a>
+                        <a href="verify.html">Public ID Verification</a>
+                        <a href="charter.html">Rules &amp; Charter</a>
+                    </div>
+                </li>
+                <li class="fea-nav-dropdown">
+                    <button type="button" class="fea-drop-btn">Portals ▾</button>
+                    <div class="fea-drop-menu">
+                        <a href="admin.html"${activeClass('admin.html')}>Admin Portal</a>
+                        <a href="voting.html">Voting 2026 Results</a>
+                        <a href="certifications.html">650 Certifications</a>
+                        <a href="id-generator.html">2027 ID Generator</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </div>
 </header>`;
 
     const modalsHTML = `

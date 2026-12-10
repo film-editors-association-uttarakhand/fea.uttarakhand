@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "Narendra Negi & Ronish"
         ],
         sarveshOnly: [
-            "Sarvesh Kushwaha (Managing Director & Executive Director)"
+            "Sarvesh Kushwaha"
         ],
         audioOnly: [
             "Mallika Arora & Raghavendra Joshi",
@@ -71,73 +71,73 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const singleMembersPool = {
         core: [
-            "Sarvesh Kushwaha (Managing Director & Executive Director)",
-            "Narendra Negi (President)",
-            "Ronish (Vice President)",
-            "Sumit (General Secretary)",
-            "Hemchand Pandey (Joint Secretary)",
-            "Karanveer Rawat (Secretary)",
-            "Priya Rawat (Chief Legal Advisor)",
-            "Rohit Chauhan (Membership Director)",
-            "Vivek Singh (Event Logistics Head)",
-            "Neha Karki (PR & Communications Head)"
+            "Sarvesh Kushwaha",
+            "Narendra Negi",
+            "Ronish",
+            "Sumit",
+            "Hemchand Pandey",
+            "Karanveer Rawat",
+            "Priya Rawat",
+            "Rohit Chauhan",
+            "Vivek Singh",
+            "Neha Karki"
         ],
         editorial: [
-            "Sarvesh Kushwaha (Executive Director)",
-            "Deepak (Post-Production Supervisor)",
-            "Ankit Khanduri (Lead Narrative Assembly Editor)",
-            "Anurag Shukla (Trailer & Promo Supervisor)",
-            "Meenakshi Bhatt (Archival & Documentary Editor)",
-            "Abhishek Yadav (Master Conform & Finishing Supervisor)",
-            "Saurabh Panwar (Multi-Cam Editorial Lead)",
-            "Ritu Srivastava (QC & Delivery Supervisor)",
-            "Niharika (Associate Editor)",
-            "Payal Rawat (Post-Producer)",
-            "Varun (Project Coordinator)",
-            "Pranit Bisht (Resource Person)",
-            "Prerna (Colorist / DI)",
-            "Sarthak (Cinematics Supervisor)",
-            "Aryan (GFX Supervisor)",
-            "Nandini Nautiyal (Supervising Editor)",
-            "Neha Sharma (Assistant Editor)"
+            "Sarvesh Kushwaha",
+            "Deepak",
+            "Ankit Khanduri",
+            "Anurag Shukla",
+            "Meenakshi Bhatt",
+            "Abhishek Yadav",
+            "Saurabh Panwar",
+            "Ritu Srivastava",
+            "Niharika",
+            "Payal Rawat",
+            "Varun",
+            "Pranit Bisht",
+            "Prerna",
+            "Sarthak",
+            "Aryan",
+            "Nandini Nautiyal",
+            "Neha Sharma"
         ],
         creative: [
-            "Shivani Joshi (Creative Director)",
-            "Sneha Rana (Deputy Creative Director)",
-            "Sachin (Production Artist)",
-            "Devika Bora (Post-Production Designer)",
-            "Priyanshi Joshi (Concept Artist)",
-            "Udit Sharma (Post-Concept Artist)",
-            "Divyansh (Visualizer)",
-            "Sanyam (Associate Graphic Designer)",
-            "Shailendra Singh (Assistant Graphic Designer)",
-            "Rohan Mishra (Lead Matte Painter)",
-            "Simran Bisht (UI/UX Screen Designer)",
-            "Kunal Pandey (Cinematic Calligrapher)",
-            "Kavita Rautela (Storyboard Illustrator)",
-            "Amit Rajput (Texture & LookDev Artist)"
+            "Shivani Joshi",
+            "Sneha Rana",
+            "Sachin",
+            "Devika Bora",
+            "Priyanshi Joshi",
+            "Udit Sharma",
+            "Divyansh",
+            "Sanyam",
+            "Shailendra Singh",
+            "Rohan Mishra",
+            "Simran Bisht",
+            "Kunal Pandey",
+            "Kavita Rautela",
+            "Amit Rajput"
         ],
         audio: [
-            "Mallika Arora (Director of Audio & Sound)",
-            "Raghavendra Joshi (Lead Sound Designer)",
-            "Devansh Nautiyal (Senior Foley Artist)",
-            "Shreya Semwal (Dialogue & ADR Editor)",
-            "Manish Kandari (Re-Recording & Surround Mixer)",
-            "Aarav Uniyal (Background Score Composer)",
-            "Kanika Bahuguna (Audio Mastering Engineer)",
-            "Siddharth Gairola (Spatial & Dolby Atmos Specialist)",
-            "Yashika Dobhal (Sync & Location Sound Lead)"
+            "Mallika Arora",
+            "Raghavendra Joshi",
+            "Devansh Nautiyal",
+            "Shreya Semwal",
+            "Manish Kandari",
+            "Aarav Uniyal",
+            "Kanika Bahuguna",
+            "Siddharth Gairola",
+            "Yashika Dobhal"
         ],
         vfx: [
-            "Sunita Dandriyal (Director of VFX & CGI)",
-            "Prashant (Lead Motion & Title Animator)",
-            "Arjun Bisht (Lead 3D & CGI Generalist)",
-            "Keshav Rawat (Camera Matchmove & Tracking Lead)",
-            "Vikrant Rawat (Senior Nuke Compositor)",
-            "Tanya Bisht (Rotoscoping & Clean-Up Lead)",
-            "Harshita Negi (AI Visual Workflow Specialist)",
-            "Nitin Bhatt (FX & Houdini Simulation Artist)",
-            "Saurav Joshi (CG Lighting & LookDev Lead)"
+            "Sunita Dandriyal",
+            "Prashant",
+            "Arjun Bisht",
+            "Keshav Rawat",
+            "Vikrant Rawat",
+            "Tanya Bisht",
+            "Harshita Negi",
+            "Nitin Bhatt",
+            "Saurav Joshi"
         ]
     };
 
@@ -147,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 key: "community15k",
                 label: "15,000+ Community & Network Expansion",
                 duoDomain: "sarveshOnly",
-                exclusiveLeader: "Sarvesh Kushwaha (Managing Director & Executive Director)",
+                exclusiveLeader: "Sarvesh Kushwaha",
                 topics: [
                     "15,000+ Post-Production Artist Network Unification Honor"
                 ],
@@ -182,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 key: "outreach",
                 label: "Regional Chapters & Outreach",
                 duoDomain: "sarveshOnly",
-                exclusiveLeader: "Sarvesh Kushwaha (Managing Director & Executive Director)",
+                exclusiveLeader: "Sarvesh Kushwaha",
                 topics: [
                     "13-District Garhwal & Kumaon Chapter Expansion Honor",
                     "Verified Secretariat Registry & ID Audit Compliance",
@@ -486,7 +486,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     fullDate: "05 DEC 2026",
                     sortStamp: 20261205,
                     title: milestone15k.topics[0],
-                    ledBy: "Sarvesh Kushwaha (Managing Director & Executive Director)",
+                    ledBy: "Sarvesh Kushwaha",
                     why: milestone15k.why,
                     purpose: milestone15k.purpose
                 };

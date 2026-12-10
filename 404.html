@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FEA Uttarakhand — Redirecting...</title>
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=57">
     <script>
         (function () {
             const path = window.location.pathname.toLowerCase();
@@ -12,7 +12,7 @@
             const memberId = params.get("id");
 
             if (path.includes("verify") && memberId) {
-                window.location.replace("index.html?member=" + encodeURIComponent(memberId.trim().toUpperCase()));
+                window.location.replace("verify.html?id=" + encodeURIComponent(memberId.trim().toUpperCase()));
             }
         })();
     </script>

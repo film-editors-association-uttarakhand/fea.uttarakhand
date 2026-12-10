@@ -9,7 +9,7 @@
     <meta property="og:description" content="Official circulars, directives, and announcements from the Film Editor's Association, Uttarakhand.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css?v=36">
+    <link rel="stylesheet" href="style.css?v=57">
     <style>
         .archive-hero,
         .apex-ribbon-wrap,
@@ -676,6 +676,80 @@
             font-size: 0.68rem;
         }
 
+        .reg-card.is-pinned {
+            border: 1.5px solid #c59b27;
+            border-left: 5px solid #c59b27;
+            background: linear-gradient(135deg, #ffffff 0%, #fefcf3 100%);
+        }
+
+        .pin-badge-pill {
+            display: inline-block;
+            font-size: 0.62rem;
+            font-weight: 900;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: #78550a;
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+
+        .deadline-pill {
+            display: inline-block;
+            font-size: 0.64rem;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            color: #b91c1c;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+
+        /* Isolated Official A4 Letterhead Print/PDF Sheet */
+        #official-circular-print-sheet {
+            display: none;
+        }
+
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 14mm;
+            }
+            html, body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body > *:not(#official-circular-print-sheet) {
+                display: none !important;
+            }
+            #official-circular-print-sheet {
+                display: block !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+                background: #fdfbf6 !important;
+                border: 2px solid #0d3b4c !important;
+                border-radius: 8px !important;
+                padding: 10px !important;
+                color: #0f172a !important;
+            }
+            #official-circular-print-sheet .letter-inner-border {
+                border: 1.5px solid #c59b27 !important;
+                border-radius: 5px !important;
+                padding: 24px 28px !important;
+                background: #fdfbf6 !important;
+                min-height: 252mm !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+            }
+        }
+
         @media (max-width: 980px) {
             body.theme-notices .vault-workspace {
                 display: grid !important;
@@ -732,31 +806,61 @@
 </head>
 <body class="theme-notices">
 <header>
-    <a href="index.html" class="logo-link">
-        <img src="1000021500-modified.png" alt="FEA Logo" class="header-logo-img">
-        <div class="logo">FEA <span>Uttarakhand</span></div>
-    </a>
-
-    <div class="menu-toggle" id="mobile-menu">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
+    <div class="fea-top-utility-bar">
+        <div class="fea-utility-left">Film Editor's Association, Uttarakhand (Estd. 2021) • Dehradun, UK</div>
+        <div class="fea-utility-pills">
+            <a href="verify.html" class="fea-util-pill">Verify ID</a>
+            <a href="id-generator.html" class="fea-util-pill">ID Generator</a>
+            <a href="charter.html" class="fea-util-pill">Rules &amp; Charter</a>
+            <a href="voting.html" class="fea-util-pill">Voting 2026</a>
+            <a href="certifications.html" class="fea-util-pill">Certifications</a>
+        </div>
     </div>
 
-    <nav class="nav-container">
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
-            <li><a href="board.html">Executive Council</a></li>
-            <li><a href="notices.html" class="active">Notices</a></li>
-            <li><a href="voting.html">Voting 2026</a></li>
-            <li><a href="certifications.html">Certifications</a></li>
-            <li><a href="id-generator.html">ID Generator</a></li>
-            <li><a href="gala.html">Gala Pass</a></li>
-            <li><a href="admin.html">Admin</a></li>
-            <li><a href="#" class="join-trigger">Join FEA</a></li>
-        </ul>
-    </nav>
+    <div class="fea-main-nav-row">
+        <a href="index.html" class="logo-link">
+            <img src="1000021500-modified.png" alt="FEA Logo" class="header-logo-img">
+            <div class="logo">FEA <span>Uttarakhand</span></div>
+        </a>
+
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
+        <nav class="nav-container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
+                <li><a href="board.html">Executive Council</a></li>
+                <li><a href="notices.html" class="active">Notices</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="#" class="join-trigger">Join FEA</a></li>
+                <li class="fea-nav-dropdown">
+                    <button type="button" class="fea-drop-btn">Wings &amp; Registry ▾</button>
+                    <div class="fea-drop-menu">
+                        <a href="index.html#committee">Core Committee (FEA-CC)</a>
+                        <a href="index.html#video-editing">Editorial Wing (FEA-ED)</a>
+                        <a href="index.html#graphic-design">Creative Wing (FEA-GD)</a>
+                        <a href="index.html#audio-sound">Audio &amp; Sound (FEA-SD)</a>
+                        <a href="index.html#vfx-motion">VFX &amp; CGI (FEA-VX)</a>
+                        <a href="verify.html">Public ID Verification</a>
+                        <a href="charter.html">Rules &amp; Charter</a>
+                    </div>
+                </li>
+                <li class="fea-nav-dropdown">
+                    <button type="button" class="fea-drop-btn">Portals ▾</button>
+                    <div class="fea-drop-menu">
+                        <a href="admin.html">Admin Portal</a>
+                        <a href="voting.html">Voting 2026 Results</a>
+                        <a href="certifications.html">650 Certifications</a>
+                        <a href="id-generator.html">2027 ID Generator</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </div>
 </header>
 
 <div class="archive-hero">
@@ -775,8 +879,8 @@
             <span>Active Directives</span>
         </div>
         <div class="archive-kpi">
-            <strong>6</strong>
-            <span>Issuing Wings</span>
+            <strong>5 + 1</strong>
+            <span>5 Wings + 1 Council</span>
         </div>
     </div>
 </div>
@@ -870,9 +974,11 @@
 <div id="view-notice-modal" class="modal-overlay">
     <div class="modal-content" style="max-width: 740px; text-align: left;">
         <span class="close-btn" id="close-view-notice">×</span>
-        <div class="notice-modal-meta">
+        <div class="notice-modal-meta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
             <span id="view-notice-badge" class="notice-type-pill badge-circular">Circular</span>
+            <span id="view-notice-pin-pill" class="pin-badge-pill" style="display: none;">📌 Pinned</span>
             <span id="view-notice-date" class="notice-date">DATE</span>
+            <span id="view-notice-deadline-pill" class="deadline-pill" style="display: none;"></span>
         </div>
         <h2 id="view-notice-title" style="font-size: 1.65rem; color: #0f172a; line-height: 1.3;">Notice Title</h2>
         <div class="divider" style="margin: 16px 0 0;"></div>
@@ -881,9 +987,12 @@
             <span id="view-notice-wing" class="notice-wing-tag">Wing</span>
             <div id="view-notice-issuer" class="notice-issuer-name"></div>
         </div>
-        <div class="notice-modal-footer">
+        <div class="notice-modal-footer" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
             <div id="view-notice-link-wrap"></div>
-            <div id="view-notice-admin-wrap" class="notice-admin-btns"></div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                <button type="button" id="print-circular-btn" class="apex-ribbon-btn" style="background: #0d3b4c; border-color: #0d3b4c;">📄 Download Official PDF</button>
+                <div id="view-notice-admin-wrap" class="notice-admin-btns"></div>
+            </div>
         </div>
     </div>
 </div>
@@ -953,8 +1062,24 @@
             </div>
 
             <div>
-                <label class="admin-field-label">Publish / Schedule Date (Optional — Default Today)</label>
-                <input type="date" id="notice-schedule-date-input" class="glass-input">
+                <label class="admin-field-label">Quick Notice Template Presets</label>
+                <div class="notice-link-presets" id="notice-template-presets">
+                    <button type="button" class="wing-pill" data-tpl-badge="Mandatory" data-tpl-title="Mandatory 2027 Member ID & Registry Verification Drive" data-tpl-body="All active members across Uttarakhand are directed to verify their 2027 FEA Member ID credentials through the official ID Generator portal before the stated deadline. Unverified credentials will be placed on administrative hold.">Verification Drive</button>
+                    <button type="button" class="wing-pill" data-tpl-badge="Circular" data-tpl-title="Executive Council & Directorate Coordination Circular" data-tpl-body="An official coordination review has been scheduled for all directorate heads and committee leads to finalize upcoming production calendars, archive updates, and district chapter workflows.">Meeting Circular</button>
+                    <button type="button" class="wing-pill" data-tpl-badge="Workshop" data-tpl-title="State-Wide Technical Post-Production & Pipeline Workshop" data-tpl-body="FEA Uttarakhand is hosting a hands-on technical clinic covering ACES color pipelines, sound mastering standards, and VFX compositing workflows. Registered members may confirm attendance via the Secretariat.">Technical Workshop</button>
+                    <button type="button" class="wing-pill" data-tpl-badge="Open" data-tpl-title="Annual FEA Uttarakhand Gala & Screening Pass Window" data-tpl-body="Official entry and guest pass allocation is now open for verified FEA members. Present your Verified Upto 2027 digital ID card at the venue registration desk.">Gala Update</button>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                <div>
+                    <label class="admin-field-label">Publish / Schedule Date (Default Today)</label>
+                    <input type="date" id="notice-schedule-date-input" class="glass-input">
+                </div>
+                <div>
+                    <label class="admin-field-label">Expiry / Deadline Date (Optional)</label>
+                    <input type="date" id="notice-deadline-date-input" class="glass-input">
+                </div>
             </div>
 
             <div>
@@ -1091,7 +1216,55 @@
     <p>© 2021-2026 Film Editor's Association. All Rights Reserved.</p>
 </footer>
 
-<script src="script.js?v=40"></script>
+<script src="script.js?v=55"></script>
 <script src="notices.js?v=18"></script>
+
+
+<!-- Isolated Official Letterhead Print / Save as PDF Sheet (Single Notice Only) -->
+<div id="official-circular-print-sheet">
+    <div class="letter-inner-border">
+        <div>
+            <div style="display: flex; align-items: center; gap: 14px; padding-bottom: 12px; border-bottom: 1.8px solid #0d3b4c;">
+                <div style="width: 58px; height: 58px; border-radius: 50%; border: 2px solid #c59b27; background: #092631; overflow: hidden; flex-shrink: 0;">
+                    <img src="1000021500-modified.png" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='1000021500-modified.jpg';}" alt="FEA Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                </div>
+                <div>
+                    <div style="font-family: 'Cinzel', Georgia, serif; font-size: 1.05rem; font-weight: 800; color: #0d3b4c; line-height: 1.25;">FILM EDITOR'S ASSOCIATION, UTTARAKHAND</div>
+                    <div style="font-size: 0.64rem; font-weight: 800; color: #9a761c; letter-spacing: 1px; margin-top: 2px;">ESTD. 2021 • SAHASTRADHARA ROAD, DEHRADUN (UK)</div>
+                    <div style="font-size: 0.68rem; color: #475569; margin-top: 2px;" id="print-letter-office">Secretariat Circular Archive • fea.uttarakhand@gmail.com</div>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 0.74rem; font-weight: 700; color: #334155; margin-top: 12px;">
+                <span id="print-letter-ref">Ref. No.: FEA-UK/CIR-2026</span>
+                <span id="print-letter-date">Date: 10 DEC 2026</span>
+            </div>
+
+            <div style="margin-top: 12px;">
+                <div style="font-size: 0.68rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.8px;">Issued By Wing,</div>
+                <div style="font-family: 'Cinzel', Georgia, serif; font-size: 1rem; font-weight: 700; color: #0f172a; margin-top: 2px;" id="print-letter-wing">EXECUTIVE COUNCIL • FEA UTTARAKHAND</div>
+                <div style="font-size: 0.74rem; font-weight: 700; color: #9a761c; margin-top: 2px;" id="print-letter-deadline"></div>
+            </div>
+
+            <div style="margin: 14px 0; padding: 9px 12px; background: #eef5f7; border: 1px solid #0d3b4c; font-size: 0.78rem; font-weight: 800; color: #0d3b4c; text-transform: uppercase; letter-spacing: 0.4px; line-height: 1.4;" id="print-letter-subject">
+                SUBJECT: OFFICIAL CIRCULAR
+            </div>
+
+            <div style="font-size: 0.88rem; line-height: 1.68; color: #1e293b; white-space: pre-line; margin-top: 10px;" id="print-letter-body"></div>
+        </div>
+
+        <div style="margin-top: 28px;">
+            <div style="padding: 12px 14px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 14px;">
+                <div style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #0d3b4c; margin-bottom: 6px;">Authorized Signatories</div>
+                <div id="print-letter-signatories" style="display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; color: #0f172a;"></div>
+            </div>
+
+            <div style="padding-top: 10px; border-top: 1px dashed #94a3b8; display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #0d3b4c;">
+                <span>Verified Official Circular • FEA Uttarakhand</span>
+                <span>Dehradun, Uttarakhand</span>
+            </div>
+        </div>
+    </div>
+</div>
 </body>
 </html>

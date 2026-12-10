@@ -9,7 +9,7 @@ Your Admin Portal (`admin.html`), Notice Board (`notices.html` / `notices.js`), 
 
 ## Step 2: Create Your 6 Short Admin Accounts
 Go to **Authentication -> Users -> Add user** and create these 6 accounts with your private passwords:
-1. `bod@fea.in` — **Board of Directors (BOD)** (type `bod` to log in — full access across all wings)
+1. `bod@fea.in` — **Executive Council (BOD)** (type `bod` to log in — full access across all wings)
 2. `cc@fea.in` — **Core Committee** (type `cc` to log in — full access across all wings)
 3. `ed@fea.in` — **Editorial Directorate** (type `ed` to log in)
 4. `gd@fea.in` — **Creative Directorate** (type `gd` to log in)

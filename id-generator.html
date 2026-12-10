@@ -9,7 +9,7 @@
     <meta property="og:description" content="Official FEA Uttarakhand ID card & unique credential generator for all members — Verified Upto 2027.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css?v=42">
+    <link rel="stylesheet" href="style.css?v=57">
     <style>
         body.theme-idgen {
             --bg-color: #05080d;
@@ -87,8 +87,8 @@
             margin: 0 auto 80px;
             padding: 0 2.5%;
             display: grid;
-            grid-template-columns: 430px 1fr;
-            gap: 32px;
+            grid-template-columns: minmax(320px, 390px) minmax(0, 1fr);
+            gap: 24px;
             align-items: start;
         }
 
@@ -519,7 +519,7 @@
             }
         }
 
-        @media (max-width: 980px) {
+        @media (max-width: 1260px) {
             .idgen-workspace {
                 grid-template-columns: 1fr;
             }
@@ -569,9 +569,31 @@
         <h2 class="idgen-panel-title">Member &amp; New ID Card</h2>
 
         <div class="idgen-field">
-            <label for="idgen-member-select">Select Any FEA Member (All Wings)</label>
-            <select id="idgen-member-select" class="idgen-select">
-                <option value="">-- Custom New Member Entry --</option>
+            <label for="idgen-quick-verify">Instant ID / Member Lookup &amp; Verify</label>
+            <div style="display: flex; gap: 8px;">
+                <input type="text" id="idgen-quick-verify" class="idgen-input" placeholder="Enter ID (e.g. FEA-ED2322) or Name...">
+                <button type="button" id="idgen-verify-btn" class="idgen-sec-btn" style="padding: 9px 12px; white-space: nowrap;">Verify</button>
+            </div>
+            <div id="idgen-verify-card" style="display: none; margin-top: 8px; padding: 11px 13px; border-radius: 10px; background: #f0fdf4; border: 1.5px solid #86efac; color: #0f172a;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px;">
+                    <span id="idgen-vcard-status" style="font-size: 0.65rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.9px; color: #15803d;">✓ Verified Upto 2027</span>
+                    <span id="idgen-vcard-id" style="font-family: monospace; font-size: 0.78rem; font-weight: 800; color: #0d3b4c; background: #ffffff; border: 1px solid #cbd5e1; padding: 2px 7px; border-radius: 5px;">FEA-ID</span>
+                </div>
+                <div id="idgen-vcard-name" style="font-family: 'Cinzel', Georgia, serif; font-size: 0.95rem; font-weight: 800; color: #0f172a;">Member Name</div>
+                <div id="idgen-vcard-post" style="font-size: 0.76rem; font-weight: 700; color: #8a6510; margin-top: 2px;">Post / Designation</div>
+                <div id="idgen-vcard-wing" style="font-size: 0.72rem; font-weight: 600; color: #334155; margin-top: 2px;">Directorate • Experience</div>
+            </div>
+        </div>
+
+        <div class="idgen-field">
+            <label for="idgen-wing-filter">Filter Member List by Wing</label>
+            <select id="idgen-wing-filter" class="idgen-select">
+                <option value="all" selected>All Directorates &amp; Wings</option>
+                <option value="FEA-CC">Core Committee (FEA-CC)</option>
+                <option value="FEA-ED">Editorial Directorate (FEA-ED)</option>
+                <option value="FEA-GD">Creative Directorate (FEA-GD)</option>
+                <option value="FEA-SD">Audio &amp; Sound Directorate (FEA-SD)</option>
+                <option value="FEA-VX">VFX, CGI &amp; Motion Directorate (FEA-VX)</option>
             </select>
         </div>
 
@@ -670,14 +692,19 @@
                 </div>
             </div>
         </div>
+
+        <div style="width: 780px; max-width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 14px; background: rgba(13, 59, 76, 0.35); border: 1px solid rgba(212, 175, 55, 0.32);">
+            <span id="idgen-export-status" style="font-size: 0.78rem; font-weight: 700; color: #f6e27a;">Ready • High-Resolution 32K Master Card (7680 × 3859 px)</span>
+            <button type="button" id="idgen-stage-export-btn" class="idgen-primary-btn" style="flex: 0 0 auto; background: #c59b27; border-color: #c59b27; color: #090d16;">⬇ Export Card as .JPG</button>
+        </div>
     </main>
 </div>
 
 <div id="site-modals"></div>
 <div id="site-footer"></div>
 
-<script src="components.js?v=16"></script>
-<script src="script.js?v=44"></script>
+<script src="components.js?v=27"></script>
+<script src="script.js?v=55"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const memberSelect = document.getElementById("idgen-member-select");
@@ -736,8 +763,13 @@ document.addEventListener("DOMContentLoaded", () => {
         uniqueMembers.push(m);
     });
 
-    if (memberSelect) {
+    const wingFilterSelect = document.getElementById("idgen-wing-filter");
+
+    function populateMemberDropdown(wingPrefix = "all") {
+        if (!memberSelect) return;
+        memberSelect.innerHTML = `<option value="">-- Custom New Member Entry --</option>`;
         uniqueMembers.forEach((m, idx) => {
+            if (wingPrefix !== "all" && !m.id.startsWith(wingPrefix)) return;
             const opt = document.createElement("option");
             opt.value = String(idx);
             const councilNote = COUNCIL_POSTS[m.name] ? ` • ${COUNCIL_POSTS[m.name]}` : "";
@@ -745,6 +777,11 @@ document.addEventListener("DOMContentLoaded", () => {
             memberSelect.appendChild(opt);
         });
     }
+
+    populateMemberDropdown("all");
+    wingFilterSelect?.addEventListener("change", () => {
+        populateMemberDropdown(wingFilterSelect.value || "all");
+    });
 
     let currentUniqueId = "FEA-SD7425";
 
@@ -804,7 +841,78 @@ document.addEventListener("DOMContentLoaded", () => {
         if (expInput) expInput.value = m.exp || "3+ Years";
         mapWingOptionFromIdOrDir(m.id, m.directorate);
         currentUniqueId = m.id;
-        syncCardPreview();
+        const quickVerifyInput = document.getElementById("idgen-quick-verify");
+        const verifyBtn = document.getElementById("idgen-verify-btn");
+        const verifyCardEl = document.getElementById("idgen-verify-card");
+        const vcardStatusEl = document.getElementById("idgen-vcard-status");
+        const vcardIdEl = document.getElementById("idgen-vcard-id");
+        const vcardNameEl = document.getElementById("idgen-vcard-name");
+        const vcardPostEl = document.getElementById("idgen-vcard-post");
+        const vcardWingEl = document.getElementById("idgen-vcard-wing");
+
+        function showVerificationCard(match, queryRaw) {
+            if (!verifyCardEl) return;
+            verifyCardEl.style.display = "block";
+            if (!match) {
+                verifyCardEl.style.background = "#fef2f2";
+                verifyCardEl.style.borderColor = "#fca5a5";
+                if (vcardStatusEl) {
+                    vcardStatusEl.style.color = "#b91c1c";
+                    vcardStatusEl.innerText = "✕ Unverified / Not Found";
+                }
+                if (vcardIdEl) vcardIdEl.innerText = queryRaw.toUpperCase();
+                if (vcardNameEl) vcardNameEl.innerText = "No Matching Registry Record";
+                if (vcardPostEl) vcardPostEl.innerText = "Check Member ID format (e.g. FEA-ED2322)";
+                if (vcardWingEl) vcardWingEl.innerText = "Film Editor's Association, Uttarakhand";
+                return;
+            }
+            verifyCardEl.style.background = "#f0fdf4";
+            verifyCardEl.style.borderColor = "#86efac";
+            if (vcardStatusEl) {
+                vcardStatusEl.style.color = "#15803d";
+                vcardStatusEl.innerText = "✓ Verified Upto 2027 • Active Credential";
+            }
+            const councilNote = COUNCIL_POSTS[match.name] ? ` • ${COUNCIL_POSTS[match.name]}` : "";
+            if (vcardIdEl) vcardIdEl.innerText = match.id;
+            if (vcardNameEl) vcardNameEl.innerText = match.name;
+            if (vcardPostEl) vcardPostEl.innerText = `${match.role}${councilNote}`;
+            if (vcardWingEl) vcardWingEl.innerText = `${match.directorate} • Exp: ${match.exp || "3+ Years"}`;
+        }
+
+        function runQuickIdVerification() {
+            const raw = (quickVerifyInput?.value || "").trim();
+            const q = raw.toLowerCase();
+            if (!q) {
+                showVerificationCard(null, "EMPTY");
+                if (vcardNameEl) vcardNameEl.innerText = "Enter a Member ID or Name to Verify";
+                return;
+            }
+            const match = uniqueMembers.find(m =>
+                m.id.toLowerCase() === q ||
+                m.id.toLowerCase().includes(q) ||
+                m.name.toLowerCase().includes(q)
+            );
+            showVerificationCard(match || null, raw);
+            if (!match) return;
+            if (wingFilterSelect && wingFilterSelect.value !== "all" && !match.id.startsWith(wingFilterSelect.value)) {
+                wingFilterSelect.value = "all";
+                populateMemberDropdown("all");
+            }
+            const idx = uniqueMembers.indexOf(match);
+            if (memberSelect && idx >= 0) {
+                memberSelect.value = String(idx);
+                memberSelect.dispatchEvent(new Event("change"));
+            }
+        }
+
+        verifyBtn?.addEventListener("click", runQuickIdVerification);
+        quickVerifyInput?.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                runQuickIdVerification();
+            }
+        });
+    syncCardPreview();
     });
 
     wingSelect?.addEventListener("change", () => {
@@ -1191,10 +1299,19 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    const stageExportBtn = document.getElementById("idgen-stage-export-btn");
+    const exportStatusEl = document.getElementById("idgen-export-status");
+
+    stageExportBtn?.addEventListener("click", () => {
+        downloadJpgBtn?.click();
+    });
+
     downloadJpgBtn?.addEventListener("click", async () => {
         const origLabel = downloadJpgBtn.innerText;
         downloadJpgBtn.disabled = true;
+        if (stageExportBtn) stageExportBtn.disabled = true;
         downloadJpgBtn.innerText = "Generating 32K .JPG...";
+        if (exportStatusEl) exportStatusEl.innerText = "Rendering 32K Master .JPG (7680 × 3859 px)...";
 
         const safeName = (cardName?.innerText || "FEA-Member").trim().replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
         const safeId = (cardUniqueId?.innerText || "ID").trim().replace(/[^a-z0-9-]+/gi, "");
@@ -1210,8 +1327,10 @@ document.addEventListener("DOMContentLoaded", () => {
             } catch (err2) {
                 alert("Could not export JPG: " + err2.message);
             }
+            if (exportStatusEl) exportStatusEl.innerText = `✓ Exported ${filename} (32K Ultra-HD)`;
         } finally {
             downloadJpgBtn.disabled = false;
+            if (stageExportBtn) stageExportBtn.disabled = false;
             downloadJpgBtn.innerText = origLabel;
         }
     });

@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | FEA Uttarakhand</title>
+    <link rel="icon" type="image/png" href="1000021500-modified.png">
+    <meta property="og:title" content="Events | FEA Uttarakhand">
+    <meta property="og:description" content="Closed, ongoing, and upcoming events (up to 17 Feb) organized by Film Editor's Association, Uttarakhand.">
+    <meta property="og:image" content="1000021500-modified.png">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css?v=57">
+    <style>
+        body.theme-events {
+            --bg-color: #05070e;
+            --obsidian: #0b1020;
+            --obsidian-elevated: #121b33;
+            --accent-gold: #d4af37;
+            --gold-light: #f6e27a;
+            --gold-mid: #c59b27;
+            --gold-deep: #8a6510;
+            --theme-rgb: 212, 175, 55;
+            background-color: #05070e !important;
+            background-image:
+                radial-gradient(circle at 14% 8%, rgba(212, 175, 55, 0.2), transparent 46%),
+                radial-gradient(circle at 86% 16%, rgba(13, 59, 76, 0.3), transparent 48%),
+                linear-gradient(180deg, #090e1c 0%, #04060b 100%) !important;
+            color: #f8fafc;
+        }
+
+        .archive-hero {
+            max-width: 1520px;
+            margin: 115px auto 30px;
+            padding: 0 2.5% 26px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+        }
+
+        .archive-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #f6e27a;
+            margin-bottom: 10px;
+        }
+
+        .archive-hero h1 {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: clamp(2rem, 3.6vw, 2.85rem);
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.15;
+            margin: 0;
+        }
+
+        .archive-hero h1 span {
+            background: linear-gradient(135deg, #fef3c7 0%, #e5b869 55%, #b45309 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .archive-hero-sub {
+            color: #9ca3af;
+            max-width: 640px;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .archive-kpi-strip {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .archive-kpi {
+            background: rgba(16, 20, 36, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.34);
+            border-radius: 12px;
+            padding: 12px 18px;
+            min-width: 126px;
+            text-align: center;
+        }
+
+        .archive-kpi strong {
+            display: block;
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 1.28rem;
+            color: #f6e27a;
+        }
+
+        .archive-kpi span {
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #9ca3af;
+        }
+
+        .apex-ribbon-wrap {
+            max-width: 1520px;
+            margin: 0 auto 32px;
+            padding: 0 2.5%;
+        }
+
+        .apex-ribbon {
+            background: linear-gradient(135deg, #ffffff 0%, #fefcf5 100%);
+            border: 1.5px solid #c59b27;
+            border-left: 5px solid #0d3b4c;
+            border-radius: 16px;
+            padding: 20px 26px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .apex-ribbon-tag {
+            display: inline-block;
+            background: #fef9e7;
+            border: 1px solid #e6c667;
+            color: #78550a;
+            font-size: 0.64rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            padding: 4px 10px;
+            border-radius: 5px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .apex-ribbon h2 {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0 0 4px;
+        }
+
+        .apex-ribbon p {
+            font-size: 0.83rem;
+            color: #475569;
+            margin: 0;
+        }
+
+        .vault-workspace {
+            max-width: 1520px;
+            margin: 0 auto 80px;
+            padding: 0 2.5%;
+            display: grid;
+            grid-template-columns: 290px 1fr;
+            gap: 26px;
+            align-items: start;
+        }
+
+        .vault-sidebar {
+            position: sticky;
+            top: 96px;
+            background: #ffffff;
+            border: 1.5px solid #e6c667;
+            border-top: 4px solid #c59b27;
+            border-radius: 16px;
+            padding: 22px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            color: #0f172a;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .vault-side-title {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #78550a;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .wing-pills {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .wing-pill {
+            display: block;
+            width: 100%;
+            text-align: left;
+            text-decoration: none;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #334155;
+            padding: 9px 12px;
+            border-radius: 9px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .wing-pill:hover,
+        .wing-pill.active {
+            border-color: #0d3b4c;
+            background: #0d3b4c;
+            color: #ffffff;
+        }
+
+        .events-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .event-card {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-left: 5px solid #0d3b4c;
+            border-radius: 16px;
+            padding: 22px 26px;
+            color: #0f172a;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+            display: grid;
+            grid-template-columns: 165px 1fr;
+            gap: 20px;
+            align-items: start;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .event-card:hover {
+            transform: translateX(4px);
+            border-color: #c59b27;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48), 0 0 18px rgba(212, 175, 55, 0.2);
+        }
+
+        .event-card.status-closed {
+            border-left-color: #dc2626;
+            background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%);
+        }
+
+        .event-card.status-ongoing {
+            border-left-color: #16a34a;
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+        }
+
+        .event-card.status-upcoming {
+            border-left-color: #c59b27;
+            background: linear-gradient(135deg, #ffffff 0%, #fefcf5 100%);
+        }
+
+        .event-left-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-right: 14px;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .event-date-box {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: #0d3b4c;
+        }
+
+        .event-status-badge {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 0.62rem;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 4px 9px;
+            border-radius: 5px;
+        }
+
+        .badge-closed {
+            background: #fee2e2;
+            border: 1px solid #fca5a5;
+            color: #b91c1c;
+        }
+
+        .badge-ongoing {
+            background: #dcfce7;
+            border: 1px solid #86efac;
+            color: #15803d;
+        }
+
+        .badge-upcoming {
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+            color: #92400e;
+        }
+
+        .event-card h3 {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 1.24rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0 0 6px;
+        }
+
+        .event-submeta {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #8a6510;
+            margin-bottom: 8px;
+        }
+
+        .event-card p {
+            font-size: 0.88rem;
+            color: #334155;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .event-card-cta {
+            margin-top: 12px;
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #0d3b4c;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 5px 11px;
+            border-radius: 999px;
+        }
+
+        /* Event Detail Modal */
+        #event-detail-modal .modal-content {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border: 2px solid #c59b27 !important;
+            border-top: 5px solid #0d3b4c !important;
+            border-radius: 16px !important;
+            max-width: 720px;
+            text-align: left;
+        }
+
+        #event-detail-modal .close-btn {
+            color: #475569 !important;
+        }
+
+        .event-modal-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        .event-modal-meta-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+
+        .event-modal-meta-box span {
+            display: block;
+            font-size: 0.62rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: #64748b;
+        }
+
+        .event-modal-meta-box strong {
+            display: block;
+            margin-top: 3px;
+            font-size: 0.84rem;
+            color: #0f172a;
+        }
+
+        .event-modal-points {
+            margin: 12px 0 0;
+            padding-left: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            font-size: 0.88rem;
+            color: #334155;
+            line-height: 1.55;
+        }
+
+        @media (max-width: 980px) {
+            .vault-workspace {
+                grid-template-columns: 1fr;
+            }
+            .vault-sidebar {
+                position: static;
+            }
+            .event-card {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 18px;
+            }
+            .event-left-meta {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+                padding-right: 0;
+                padding-bottom: 10px;
+            }
+        }
+        .three-events-board {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            align-items: start;
+        }
+
+        .events-col-panel {
+            background: rgba(11, 16, 32, 0.72);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .events-col-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.24);
+        }
+
+        .events-col-header h2 {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: #f6e27a;
+            margin: 0;
+        }
+
+        .events-col-badge {
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: rgba(212, 175, 55, 0.16);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #f6e27a;
+            white-space: nowrap;
+        }
+
+        .three-events-board .event-card {
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 18px;
+        }
+
+        .three-events-board .event-left-meta {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            border-right: none;
+            border-bottom: 1px solid #e2e8f0;
+            padding-right: 0;
+            padding-bottom: 8px;
+        }
+
+        @media (max-width: 1260px) {
+            .three-events-board {
+                grid-template-columns: 1fr;
+            }
+        }
+}
+
+    </style>
+</head>
+<body class="theme-events">
+<div id="site-header"></div>
+
+<div class="archive-hero">
+    <div>
+        <div class="archive-kicker">✦ Schedule Up to 17 Feb • Film Editor's Association, Uttarakhand</div>
+        <h1>FEA <span>Events</span></h1>
+        <p class="archive-hero-sub">Click any event card to view complete details, venue/schedule info, coordinators, and highlights.</p>
+    </div>
+    <div class="archive-kpi-strip">
+        <div class="archive-kpi">
+            <strong>17 FEB</strong>
+            <span>Window End</span>
+        </div>
+        <div class="archive-kpi">
+            <strong>7</strong>
+            <span>Listed Events</span>
+        </div>
+        <div class="archive-kpi">
+            <strong>NEWEST</strong>
+            <span>Sorted First</span>
+        </div>
+    </div>
+</div>
+
+<div class="apex-ribbon-wrap">
+    <div class="apex-ribbon">
+        <div>
+            <span class="apex-ribbon-tag">5 Wings + 1 Council • Up to 17 Feb</span>
+            <h2>Closed, Ongoing &amp; Upcoming Events (Up to 17 Feb, Newest First)</h2>
+            <p>Click any event card below to inspect full details, or filter by Closed, Ongoing, and Upcoming.</p>
+        </div>
+        <a href="notices.html" style="background: #0d3b4c; border: 1px solid #0d3b4c; color: #ffffff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-size: 0.72rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;">View Notices ↗</a>
+    </div>
+</div>
+
+<div class="vault-workspace">
+    <aside class="vault-sidebar">
+        <div class="vault-side-title">Filter Events</div>
+
+        <div>
+            <label for="events-search-input" style="display:block;font-size:0.67rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#475569;margin-bottom:6px;">Search Events</label>
+            <input type="text" id="events-search-input" placeholder="Title, city, or wing..." style="width:100%;padding:10px 12px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:0.82rem;font-weight:600;outline:none;">
+        </div>
+
+        <div class="wing-pills" id="events-filter-pills">
+            <button type="button" class="wing-pill active" data-phase="all">All Events (Up to 17 Feb)</button>
+            <button type="button" class="wing-pill" data-phase="ongoing">Ongoing</button>
+            <button type="button" class="wing-pill" data-phase="closed">Closed</button>
+            <button type="button" class="wing-pill" data-phase="upcoming">Upcoming</button>
+        </div>
+    </aside>
+    <main>
+        <div class="three-events-board" id="events-list">
+            <section class="events-col-panel" id="col-ongoing">
+                <div class="events-col-header">
+                    <h2>Ongoing</h2>
+                    <span class="events-col-badge">Active</span>
+                </div>
+                <div class="events-stack" id="events-ongoing-stack">
+<article class="event-card status-ongoing" data-phase="ongoing" data-ts="20261210" data-event-id="ev-dec10">
+                <div class="event-left-meta">
+                    <span class="event-status-badge badge-ongoing">Ongoing</span>
+                    <div class="event-date-box">10 DEC 2026</div>
+                </div>
+                <div>
+                    <h3>5th Annual Creative Awards Gala &amp; 4K Showcase</h3>
+                    <div class="event-submeta">Dehradun • 5 Wings + 1 Council</div>
+                    <p>Red-carpet showreel screening, fellowship, and annual recognition showcase across FEA Uttarakhand directorates.</p>
+                    <span class="event-card-cta">Click for Full Details ↗</span>
+                </div>
+            </article>
+                </div>
+            </section>
+
+            <section class="events-col-panel" id="col-closed">
+                <div class="events-col-header">
+                    <h2>Closed</h2>
+                    <span class="events-col-badge">Completed</span>
+                </div>
+                <div class="events-stack" id="events-closed-stack">
+<article class="event-card status-closed" data-phase="closed" data-ts="20261205" data-event-id="ev-dec05">
+                <div class="event-left-meta">
+                    <span class="event-status-badge badge-closed">Closed</span>
+                    <div class="event-date-box">05 DEC 2026</div>
+                </div>
+                <div>
+                    <h3>2027 Member ID &amp; Registry Verification Drive</h3>
+                    <div class="event-submeta">Dehradun HQ &amp; Online • Membership Desk</div>
+                    <p>Active member ID verification and credential issuance drive across Core Committee, Editorial, Creative, Audio &amp; Sound, and VFX &amp; CGI wings.</p>
+                    <span class="event-card-cta">Click for Full Details ↗</span>
+                </div>
+            </article>
+                </div>
+            </section>
+
+            <section class="events-col-panel" id="col-upcoming">
+                <div class="events-col-header">
+                    <h2>Upcoming</h2>
+                    <span class="events-col-badge">Up to 17 Feb</span>
+                </div>
+                <div class="events-stack" id="events-upcoming-stack">
+<article class="event-card status-upcoming" data-phase="upcoming" data-ts="20270217" data-event-id="ev-feb17">
+                <div class="event-left-meta">
+                    <span class="event-status-badge badge-upcoming">Upcoming</span>
+                    <div class="event-date-box">17 FEB 2027</div>
+                </div>
+                <div>
+                    <h3>Garhwal &amp; Kumaon Chapter Roundtable</h3>
+                    <div class="event-submeta">Uttarakhand Chapters • Executive Council</div>
+                    <p>Regional coordination meetup covering district chapter updates, freelancer guidelines, and post-production calendars.</p>
+                    <span class="event-card-cta">Click for Full Details ↗</span>
+                </div>
+            </article>
+
+<article class="event-card status-upcoming" data-phase="upcoming" data-ts="20270210" data-event-id="ev-feb10">
+                <div class="event-left-meta">
+                    <span class="event-status-badge badge-upcoming">Upcoming</span>
+                    <div class="event-date-box">10 FEB 2027</div>
+                </div>
+                <div>
+                    <h3>VFX Compositing, 3D &amp; Motion Sprint</h3>
+                    <div class="event-submeta">Dehradun • VFX, CGI &amp; Motion Directorate (FEA-VX)</div>
+                    <p>Practical session on clean plates, rotoscoping precision, camera tracking, title animation, and VFX-to-editorial roundtrips.</p>
+                    <span class="event-card-cta">Click for Full Details ↗</span>
+                </div>
+            </article>
+
+<article class="event-card status-upcoming" data-phase="upcoming" data-ts="20270128" data-event-id="ev-jan28">
+                <div class="event-left-meta">
+                    <span class="event-status-badge badge-upcoming">Upcoming</span>
+                    <div class="event-date-box">28 JAN 2027</div>
+                </div>
+                <div>
+                    <h3>Sound Design, Foley &amp; Surround Mix Workshop</h3>
+                    <div class="event-submeta">Dehradun • Audio &amp; Sound Directorate (FEA-SD)</div>
+                    <p>Focused workshop on foley recording, dialogue cleanup, background score balance, and loudness/surround readiness for regional cinema.</p>
+                    <span class="event-card-cta">Click for Full Details ↗</span>
+                </div>
+            </article>
+
+<article class="event-card status-upcoming" data-phase="upcoming" data-ts="20270112" data-event-id="ev-jan12">
+                <div class="event-left-meta">
+                    <span class="event-status-badge badge-upcoming">Upcoming</span>
+                    <div class="event-date-box">12 JAN 2027</div>
+                </div>
+                <div>
+                    <h3>DI Color Grading &amp; Finishing Masterclass</h3>
+                    <div class="event-submeta">Dehradun • Editorial Directorate (FEA-ED)</div>
+                    <p>Hands-on session covering color-managed timelines, skin-tone consistency, HDR/SDR delivery checks, and theatrical finishing standards.</p>
+                    <span class="event-card-cta">Click for Full Details ↗</span>
+                </div>
+            </article>
+
+<article class="event-card status-upcoming" data-phase="upcoming" data-ts="20261223" data-event-id="ev-dec23">
+                <div class="event-left-meta">
+                    <span class="event-status-badge badge-upcoming">Upcoming</span>
+                    <div class="event-date-box">23 DEC 2026</div>
+                </div>
+                <div>
+                    <h3>Winter Showreel &amp; Creator Mixer</h3>
+                    <div class="event-submeta">Dehradun • Core Committee &amp; All Wings</div>
+                    <p>Year-end showcase of regional showreels, editing breakdowns, sound mixes, and VFX shots bringing together post-production artists.</p>
+                    <span class="event-card-cta">Click for Full Details ↗</span>
+                </div>
+            </article>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<!-- Event Detail Modal -->
+<div id="event-detail-modal" class="modal-overlay">
+    <div class="modal-content" style="padding: 30px 32px;">
+        <span class="close-btn" id="close-event-detail-modal">×</span>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px;">
+            <span id="ev-modal-status" class="event-status-badge badge-upcoming">Upcoming</span>
+            <span id="ev-modal-date" style="font-size: 0.78rem; font-weight: 800; color: #0d3b4c; letter-spacing: 0.8px;">DATE</span>
+        </div>
+        <h2 id="ev-modal-title" style="font-family: 'Cinzel', Georgia, serif; font-size: 1.55rem; color: #0f172a; margin: 0 0 6px; line-height: 1.25;">Event Title</h2>
+        <div id="ev-modal-submeta" style="font-size: 0.8rem; font-weight: 700; color: #8a6510;">Wing &amp; Location</div>
+
+        <div class="event-modal-meta-grid">
+            <div class="event-modal-meta-box">
+                <span>Venue / Mode</span>
+                <strong id="ev-modal-venue">Dehradun, UK</strong>
+            </div>
+            <div class="event-modal-meta-box">
+                <span>Timing / Window</span>
+                <strong id="ev-modal-timing">04:30 PM IST</strong>
+            </div>
+            <div class="event-modal-meta-box">
+                <span>Lead / Desk</span>
+                <strong id="ev-modal-lead">FEA Secretariat</strong>
+            </div>
+        </div>
+
+        <p id="ev-modal-desc" style="font-size: 0.9rem; color: #1e293b; line-height: 1.65; margin: 0;"></p>
+
+        <ul class="event-modal-points" id="ev-modal-points"></ul>
+
+        <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+            <span style="font-size: 0.74rem; color: #64748b; font-weight: 600;">Film Editor's Association, Uttarakhand</span>
+            <a id="ev-modal-action-link" href="notices.html" style="background: #0d3b4c; color: #ffffff; text-decoration: none; padding: 9px 16px; border-radius: 8px; font-size: 0.72rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;">Open Related Portal ↗</a>
+        </div>
+    </div>
+</div>
+
+<div id="site-modals"></div>
+<div id="site-footer"></div>
+
+<script src="components.js?v=27"></script>
+<script src="script.js?v=55"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const listEl = document.getElementById("events-list");
+    const pills = document.querySelectorAll("#events-filter-pills .wing-pill");
+    const searchEl = document.getElementById("events-search-input");
+    ["events-ongoing-stack", "events-closed-stack", "events-upcoming-stack"].forEach(colId => {
+        const colEl = document.getElementById(colId);
+        if (!colEl) return;
+        const sorted = [...colEl.querySelectorAll(".event-card")].sort(
+            (a, b) => Number(b.getAttribute("data-ts") || 0) - Number(a.getAttribute("data-ts") || 0)
+        );
+        sorted.forEach(c => colEl.appendChild(c));
+    });
+
+    const cards = document.querySelectorAll("#events-list .event-card");
+    cards.forEach(card => {
+        card.addEventListener("click", () => {
+            const evId = card.getAttribute("data-event-id");
+            if (evId) openEventModal(evId);
+        });
+    });
+
+    closeModalBtn?.addEventListener("click", closeEventModal);
+    modalEl?.addEventListener("click", (e) => {
+        if (e.target === modalEl) closeEventModal();
+    });
+
+    let activePhase = "all";
+    let query = "";
+
+    function applyFilter() {
+        cards.forEach(card => {
+            const p = card.getAttribute("data-phase") || "";
+            const matchPhase = activePhase === "all" || p === activePhase;
+            const matchText = !query || card.innerText.toLowerCase().includes(query);
+            card.style.display = (matchPhase && matchText) ? "" : "none";
+        });
+    }
+
+    pills.forEach(btn => {
+        btn.addEventListener("click", () => {
+            pills.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            activePhase = btn.getAttribute("data-phase") || "all";
+            applyFilter();
+        });
+    });
+
+    searchEl?.addEventListener("input", (e) => {
+        query = e.target.value.trim().toLowerCase();
+        applyFilter();
+    });
+});
+</script>
+</body>
+</html>
