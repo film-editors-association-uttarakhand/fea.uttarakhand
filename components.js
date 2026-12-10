@@ -14,12 +14,13 @@
     <div class="fea-top-utility-bar">
         <div class="fea-utility-left">Film Editor's Association, Uttarakhand (Estd. 2021) • Dehradun, UK</div>
         <div class="fea-utility-pills">
-            <a href="verify.html" class="${utilActiveClass('verify.html')}">Verify ID</a>
-            <a href="id-generator.html" class="${utilActiveClass('id-generator.html')}">ID Generator</a>
-            <a href="charter.html" class="${utilActiveClass('charter.html')}">Rules &amp; Charter</a>
-            <a href="voting.html" class="${utilActiveClass('voting.html')}">Voting 2026</a>
-            <a href="certifications.html" class="${utilActiveClass('certifications.html')}">Certifications</a>
+            <a href="verify.html" class="fea-util-pill">Verify ID</a>
+            <a href="id-generator.html" class="fea-util-pill">ID Generator</a>
+            <a href="charter.html" class="fea-util-pill">Rules &amp; Charter</a>
+            <a href="voting.html" class="fea-util-pill">Voting 2026</a>
+            <a href="certifications.html" class="fea-util-pill">Certifications</a>
         </div>
+    </div>
     </div>
 
     <div class="fea-main-nav-row">
@@ -36,33 +37,13 @@
 
         <nav class="nav-container">
             <ul class="nav-links">
-                <li><a href="index.html"${activeClass('index.html')}>Home</a></li>
+                <li><a href="index.html">Home</a></li>
                 <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
-                <li><a href="board.html"${activeClass('board.html')}>Executive Council</a></li>
-                <li><a href="notices.html"${activeClass('notices.html')}>Notices</a></li>
-                <li><a href="events.html"${activeClass('events.html')}>Events</a></li>
+                <li><a href="board.html">Executive Council</a></li>
+                <li><a href="notices.html">Notices</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="admin.html">Admin Portal</a></li>
                 <li><a href="#" class="join-trigger">Join FEA</a></li>
-                <li class="fea-nav-dropdown">
-                    <button type="button" class="fea-drop-btn">Wings &amp; Registry ▾</button>
-                    <div class="fea-drop-menu">
-                        <a href="index.html#committee">Core Committee (FEA-CC)</a>
-                        <a href="index.html#video-editing">Editorial Wing (FEA-ED)</a>
-                        <a href="index.html#graphic-design">Creative Wing (FEA-GD)</a>
-                        <a href="index.html#audio-sound">Audio &amp; Sound (FEA-SD)</a>
-                        <a href="index.html#vfx-motion">VFX &amp; CGI (FEA-VX)</a>
-                        <a href="verify.html">Public ID Verification</a>
-                        <a href="charter.html">Rules &amp; Charter</a>
-                    </div>
-                </li>
-                <li class="fea-nav-dropdown">
-                    <button type="button" class="fea-drop-btn">Portals ▾</button>
-                    <div class="fea-drop-menu">
-                        <a href="admin.html"${activeClass('admin.html')}>Admin Portal</a>
-                        <a href="voting.html">Voting 2026 Results</a>
-                        <a href="certifications.html">650 Certifications</a>
-                        <a href="id-generator.html">2027 ID Generator</a>
-                    </div>
-                </li>
             </ul>
         </nav>
     </div>
@@ -209,4 +190,91 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
   setTimeout(run, 150);
+})();
+
+
+(function syncFeaHeaderOffset() {
+  function applyOffset() {
+    var hdr = document.querySelector("header");
+    if (!hdr) return;
+    var h = Math.ceil(hdr.getBoundingClientRect().height || 102);
+    document.documentElement.style.setProperty("--fea-header-height", h + "px");
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyOffset);
+  } else {
+    applyOffset();
+  }
+  window.addEventListener("load", applyOffset);
+  window.addEventListener("resize", applyOffset);
+  setTimeout(applyOffset, 120);
+})();
+
+
+(function ensureFeaAboutModalWorks() {
+  const ABOUT_MAP = {
+    intro: {
+      title: "History & Introduction",
+      desc: "Established in 2021 with its secretariat on Sahastradhara Road in Dehradun, Film Editor's Association (FEA), Uttarakhand unites post-production and visual artists across Garhwal and Kumaon through 5 Wings + 1 Council."
+    },
+    mission: {
+      title: "Our Mission",
+      desc: "To empower post-production artists through unity, fair compensation, on-screen credit protection, and professional standards across Uttarakhand."
+    },
+    vision: {
+      title: "Our Vision",
+      desc: "To establish Uttarakhand as a premier hub for post-production, color grading, graphic design, sound, and VFX talent."
+    }
+  };
+
+  function bindAbout() {
+    const modal = document.getElementById("about-modal");
+    if (!modal) return;
+    const titleEl = document.getElementById("about-modal-title");
+    const descEl = document.getElementById("about-modal-desc");
+    const closeBtn = document.getElementById("close-about-modal");
+
+    if (!document.body.dataset.feaAboutBound) {
+      document.body.dataset.feaAboutBound = "1";
+      document.addEventListener("click", (e) => {
+        const trig = e.target.closest(".about-trigger");
+        if (!trig) return;
+        e.preventDefault();
+        const type = trig.getAttribute("data-type") || "intro";
+        const item = ABOUT_MAP[type] || ABOUT_MAP.intro;
+        if (titleEl) titleEl.innerText = item.title;
+        if (descEl) descEl.innerHTML = item.desc;
+        modal.classList.add("active");
+        modal.style.display = "flex";
+        document.body.style.overflow = "hidden";
+      });
+    }
+
+    if (closeBtn && !closeBtn.dataset.feaBound) {
+      closeBtn.dataset.feaBound = "1";
+      closeBtn.addEventListener("click", () => {
+        modal.classList.remove("active");
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
+      });
+    }
+
+    if (!modal.dataset.feaOverlayBound) {
+      modal.dataset.feaOverlayBound = "1";
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          modal.classList.remove("active");
+          modal.style.display = "none";
+          document.body.style.overflow = "auto";
+        }
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindAbout);
+  } else {
+    bindAbout();
+  }
+  setTimeout(bindAbout, 150);
 })();

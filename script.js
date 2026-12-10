@@ -787,3 +787,20 @@ By pairing community solidarity with clear governance, FEA Uttarakhand works to 
 
 
 });
+
+(function syncFeaHeaderOffset() {
+  function applyOffset() {
+    var hdr = document.querySelector("header");
+    if (!hdr) return;
+    var h = Math.ceil(hdr.getBoundingClientRect().height || 102);
+    document.documentElement.style.setProperty("--fea-header-height", h + "px");
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyOffset);
+  } else {
+    applyOffset();
+  }
+  window.addEventListener("load", applyOffset);
+  window.addEventListener("resize", applyOffset);
+  setTimeout(applyOffset, 120);
+})();
