@@ -189,3 +189,24 @@
     const footerMount = document.getElementById('site-footer');
     if (footerMount) footerMount.outerHTML = footerHTML;
 })();
+(function initMobileDropdowns() {
+  const run = () => {
+    document.querySelectorAll(".fea-drop-btn").forEach((btn) => {
+        if (btn.dataset.mobileBound) return;
+        btn.dataset.mobileBound = "1";
+        btn.addEventListener("click", (e) => {
+            if (window.innerWidth <= 980) {
+                e.preventDefault();
+                e.stopPropagation();
+                const parent = btn.closest(".fea-nav-dropdown");
+                if (parent) {
+                    parent.classList.toggle("open");
+                }
+            }
+        });
+    });
+};
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+  setTimeout(run, 150);
+})();
