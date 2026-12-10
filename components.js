@@ -11,42 +11,30 @@
 
     const headerHTML = `
 <header>
-    <div class="fea-top-utility-bar">
-        <div class="fea-utility-left">Film Editor's Association, Uttarakhand (Estd. 2021) • Dehradun, UK</div>
-        <div class="fea-utility-pills">
-            <a href="verify.html" class="fea-util-pill">Verify ID</a>
-            <a href="id-generator.html" class="fea-util-pill">ID Generator</a>
-            <a href="charter.html" class="fea-util-pill">Rules &amp; Charter</a>
-            <a href="voting.html" class="fea-util-pill">Voting 2026</a>
-            <a href="certifications.html" class="fea-util-pill">Certifications</a>
-        </div>
+<a href="index.html" class="logo-link">
+        <img src="1000021500-modified.png" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='1000021500-modified.jpg';}" alt="FEA Logo" class="header-logo-img">
+        <div class="logo">FEA <span>Uttarakhand</span></div>
+    </a>
+    <div class="menu-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
     </div>
-    </div>
-
-    <div class="fea-main-nav-row">
-        <a href="index.html" class="logo-link">
-            <img src="1000021500-modified.png" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='1000021500-modified.jpg';}" alt="FEA Logo" class="header-logo-img">
-            <div class="logo">FEA <span>Uttarakhand</span></div>
-        </a>
-
-        <div class="menu-toggle" id="mobile-menu">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-        </div>
-
-        <nav class="nav-container">
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
-                <li><a href="board.html">Executive Council</a></li>
-                <li><a href="notices.html">Notices</a></li>
-                <li><a href="events.html">Events</a></li>
-                <li><a href="admin.html">Admin Portal</a></li>
-                <li><a href="#" class="join-trigger">Join FEA</a></li>
-            </ul>
-        </nav>
-    </div>
+    <nav class="nav-container">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#" class="about-trigger" data-type="about">About Us</a></li>
+            <li><a href="board.html">Executive Council</a></li>
+            <li><a href="notices.html">Notices</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="voting.html">Voting 2026</a></li>
+            <li><a href="certifications.html">Certifications</a></li>
+            <li><a href="verify.html">Verify ID</a></li>
+            <li><a href="id-generator.html">ID Generator</a></li>
+            <li><a href="charter.html">Rules &amp; Charter</a></li>
+            <li><a href="admin.html">Admin Portal</a></li>
+        </ul>
+    </nav>
 </header>`;
 
     const modalsHTML = `
@@ -214,16 +202,20 @@
 (function ensureFeaAboutModalWorks() {
   const ABOUT_MAP = {
     intro: {
-      title: "History & Introduction",
-      desc: "Established in 2021 with its secretariat on Sahastradhara Road in Dehradun, Film Editor's Association (FEA), Uttarakhand unites post-production and visual artists across Garhwal and Kumaon through 5 Wings + 1 Council."
+      title: "History & Introduction — Full Overview",
+      desc: "<p style=\"margin-bottom: 12px; line-height: 1.7;\">Established in 2021 with its secretariat on Sahastradhara Road, Dehradun, the Film Editor's Association (FEA), Uttarakhand unites post-production and visual artists across Garhwal and Kumaon across all 13 districts. It promotes fair studio compensation, protected on-screen credits, verified member credentials, and collaborative industry growth.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Core Committee (FEA-CC): Led by President Narendra Negi and Vice President Ronish, managing state-wide guild governance, secretariat records, district chapter coordination, legal and contract support, member registry audits, and flagship association events.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Editorial Directorate (FEA-ED): Led by Executive Director Sarvesh Kushwaha, overseeing offline narrative editing, trailers and promos, archival and documentary cutting, DI color grading, multi-cam workflows, and finishing quality control.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Creative Directorate (FEA-GD): Led by Creative Director Shivani Joshi, guiding theatrical key art, editorial layouts, typography and calligraphy, matte painting, storyboards, UI/UX screen design, and virtual set environments.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Audio & Sound Directorate (FEA-SD): Led by Director of Audio & Sound Mallika Arora, driving sound design, organic foley staging, dialogue and ADR cleanup, background score composition, audio mastering, and surround/spatial mixing.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">VFX, CGI & Motion Directorate (FEA-VX): Led by Director of VFX & CGI Sunita Dandriyal, advancing Nuke compositing, rotoscoping and clean-up, 3D matchmove, CGI assets, Houdini simulations, AI visual workflows, and motion titles.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Executive Council: Led by Chairperson Shivani Joshi and Vice Chairperson Sarvesh Kushwaha alongside council directors, aligning policy direction, council initiatives, member standards, outreach, and cross-wing coordination.</p>"
+    },
+    about: {
+      title: "About Us — Film Editor's Association, Uttarakhand",
+      desc: "<p style=\"margin-bottom: 12px; line-height: 1.7;\">Established in 2021 with its secretariat on Sahastradhara Road, Dehradun, the Film Editor's Association (FEA), Uttarakhand unites post-production and visual artists across Garhwal and Kumaon across all 13 districts. It promotes fair studio compensation, protected on-screen credits, verified member credentials, and collaborative industry growth.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Core Committee (FEA-CC): Led by President Narendra Negi and Vice President Ronish, managing state-wide guild governance, secretariat records, district chapter coordination, legal and contract support, member registry audits, and flagship association events.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Editorial Directorate (FEA-ED): Led by Executive Director Sarvesh Kushwaha, overseeing offline narrative editing, trailers and promos, archival and documentary cutting, DI color grading, multi-cam workflows, and finishing quality control.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Creative Directorate (FEA-GD): Led by Creative Director Shivani Joshi, guiding theatrical key art, editorial layouts, typography and calligraphy, matte painting, storyboards, UI/UX screen design, and virtual set environments.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Audio & Sound Directorate (FEA-SD): Led by Director of Audio & Sound Mallika Arora, driving sound design, organic foley staging, dialogue and ADR cleanup, background score composition, audio mastering, and surround/spatial mixing.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">VFX, CGI & Motion Directorate (FEA-VX): Led by Director of VFX & CGI Sunita Dandriyal, advancing Nuke compositing, rotoscoping and clean-up, 3D matchmove, CGI assets, Houdini simulations, AI visual workflows, and motion titles.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Executive Council: Led by Chairperson Shivani Joshi and Vice Chairperson Sarvesh Kushwaha alongside council directors, aligning policy direction, council initiatives, member standards, outreach, and cross-wing coordination.</p>"
     },
     mission: {
       title: "Our Mission",
-      desc: "To empower post-production artists through unity, fair compensation, on-screen credit protection, and professional standards across Uttarakhand."
+      desc: "To empower post-production artists through collective unity, fair studio compensation, transparent freelance agreements, protected on-screen credits, verified 2027 member credentials, and practical skill-building across editing, DI grading, graphic design, sound mixing, and VFX."
     },
     vision: {
       title: "Our Vision",
-      desc: "To establish Uttarakhand as a premier hub for post-production, color grading, graphic design, sound, and VFX talent."
+      desc: "To establish Uttarakhand as a premier hub for world-class post-production, color grading, creative design, sound engineering, and CGI/VFX talent—supporting regional films, music, and digital creators with modern technical standards and strong community infrastructure."
     }
   };
 
@@ -277,4 +269,147 @@
     bindAbout();
   }
   setTimeout(bindAbout, 150);
+})();
+
+
+
+
+
+(function ensureFeaMobileInteraction() {
+  function bindMobileControls() {
+    var toggle = document.getElementById("mobile-menu");
+    var navContainer = document.querySelector("header .nav-container");
+    if (toggle && navContainer && !toggle.dataset.feaMobileBound) {
+      toggle.dataset.feaMobileBound = "1";
+      toggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        navContainer.classList.toggle("active");
+        toggle.classList.toggle("active");
+      });
+    }
+
+    if (navContainer && !navContainer.dataset.feaLinkCloseBound) {
+      navContainer.dataset.feaLinkCloseBound = "1";
+      navContainer.addEventListener("click", function (e) {
+        var link = e.target.closest("a");
+        if (!link) return;
+        if (window.innerWidth <= 980 && navContainer.classList.contains("active") && !link.classList.contains("about-trigger") && !link.classList.contains("join-trigger")) {
+          navContainer.classList.remove("active");
+          if (toggle) toggle.classList.remove("active");
+        }
+      });
+    }
+
+    var joinModal = document.getElementById("join-modal");
+    var closeJoin = document.getElementById("close-join-modal");
+    if (!document.body.dataset.feaJoinMobileBound) {
+      document.body.dataset.feaJoinMobileBound = "1";
+      document.addEventListener("click", function (e) {
+        var jTrig = e.target.closest(".join-trigger");
+        if (jTrig && joinModal) {
+          e.preventDefault();
+          joinModal.classList.add("active");
+          joinModal.style.display = "flex";
+          document.body.style.overflow = "hidden";
+          if (navContainer) navContainer.classList.remove("active");
+        }
+      });
+    }
+    if (closeJoin && joinModal && !closeJoin.dataset.feaBound) {
+      closeJoin.dataset.feaBound = "1";
+      closeJoin.addEventListener("click", function () {
+        joinModal.classList.remove("active");
+        joinModal.style.display = "none";
+        document.body.style.overflow = "auto";
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindMobileControls);
+  } else {
+    bindMobileControls();
+  }
+  setTimeout(bindMobileControls, 200);
+})();
+
+
+(function hideJoinFeaOnHomeOnly() {
+  var page = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+  if (page !== "" && page !== "index.html") return;
+  function stripJoinOnHome() {
+    document.querySelectorAll("header .nav-links a.join-trigger, .hero .hero-secondary-btn.join-trigger").forEach(function (el) {
+      var li = el.closest("li");
+      if (li && li.parentElement && li.parentElement.classList.contains("nav-links")) {
+        li.remove();
+      } else {
+        el.remove();
+      }
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", stripJoinOnHome);
+  } else {
+    stripJoinOnHome();
+  }
+  setTimeout(stripJoinOnHome, 120);
+})();
+
+
+(function removeJoinFeaEverywhere() {
+  function cleanJoinNodes() {
+    document.querySelectorAll("header .nav-links a.join-trigger, .hero .hero-secondary-btn.join-trigger").forEach(function (el) {
+      var li = el.closest("li");
+      if (li && li.parentElement && li.parentElement.classList.contains("nav-links")) {
+        li.remove();
+      } else {
+        el.remove();
+      }
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", cleanJoinNodes);
+  } else {
+    cleanJoinNodes();
+  }
+  setTimeout(cleanJoinNodes, 120);
+})();
+
+
+(function enforceAdminOnlyIdGeneratorTab() {
+  var ADMIN_SESSION_KEY = "fea_2026_admin_session";
+  function isAdminLoggedIn() {
+    try {
+      var s = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+      return Boolean(s && s.wing);
+    } catch (e) {
+      return false;
+    }
+  }
+  function updateIdGenTabAccess() {
+    var loggedIn = isAdminLoggedIn();
+    document.querySelectorAll('a[href="id-generator.html"]').forEach(function (a) {
+      var li = a.closest("li");
+      if (li) {
+        li.style.display = loggedIn ? "" : "none";
+      }
+      a.style.display = loggedIn ? "" : "none";
+    });
+    var adminCard = document.getElementById("admin-idgen-tab-card");
+    if (adminCard) {
+      adminCard.style.display = loggedIn ? "" : "none";
+    }
+    var page = (window.location.pathname.split("/").pop() || "").toLowerCase();
+    if (page === "id-generator.html" && !loggedIn) {
+      window.location.replace("admin.html");
+    }
+  }
+  window.feaSyncIdGenTab = updateIdGenTabAccess;
+  updateIdGenTabAccess();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", updateIdGenTabAccess);
+  }
+  window.addEventListener("storage", updateIdGenTabAccess);
+  setTimeout(updateIdGenTabAccess, 100);
 })();

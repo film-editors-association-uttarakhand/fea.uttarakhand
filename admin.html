@@ -9,7 +9,7 @@
     <meta property="og:description" content="Official FEA Uttarakhand Admin Portal for managing notices, member ID verifications, and live voting controls.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css?v=64">
+    <link rel="stylesheet" href="style.css?v=74">
     <style>
         /* =========================================================
            WARM AMBER-GOLD & OBSIDIAN ADMIN COMMAND VAULT THEME
@@ -428,42 +428,30 @@
 </head>
 <body class="theme-admin">
 <header>
-    <div class="fea-top-utility-bar">
-        <div class="fea-utility-left">Film Editor's Association, Uttarakhand (Estd. 2021) • Dehradun, UK</div>
-        <div class="fea-utility-pills">
-            <a href="verify.html" class="fea-util-pill">Verify ID</a>
-            <a href="id-generator.html" class="fea-util-pill">ID Generator</a>
-            <a href="charter.html" class="fea-util-pill">Rules &amp; Charter</a>
-            <a href="voting.html" class="fea-util-pill">Voting 2026</a>
-            <a href="certifications.html" class="fea-util-pill">Certifications</a>
-        </div>
+<a href="index.html" class="logo-link">
+        <img src="1000021500-modified.png" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='1000021500-modified.jpg';}" alt="FEA Logo" class="header-logo-img">
+        <div class="logo">FEA <span>Uttarakhand</span></div>
+    </a>
+    <div class="menu-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
     </div>
-    </div>
-
-    <div class="fea-main-nav-row">
-        <a href="index.html" class="logo-link">
-            <img src="1000021500-modified.png" alt="FEA Logo" class="header-logo-img">
-            <div class="logo">FEA <span>Uttarakhand</span></div>
-        </a>
-
-        <div class="menu-toggle" id="mobile-menu">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-        </div>
-
-        <nav class="nav-container">
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="#" class="about-trigger" data-type="intro">About Us</a></li>
-                <li><a href="board.html">Executive Council</a></li>
-                <li><a href="notices.html">Notices</a></li>
-                <li><a href="events.html">Events</a></li>
-                <li><a href="admin.html" class="active">Admin Portal</a></li>
-                <li><a href="#" class="join-trigger">Join FEA</a></li>
-            </ul>
-        </nav>
-    </div>
+    <nav class="nav-container">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#" class="about-trigger" data-type="about">About Us</a></li>
+            <li><a href="board.html">Executive Council</a></li>
+            <li><a href="notices.html">Notices</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="voting.html">Voting 2026</a></li>
+            <li><a href="certifications.html">Certifications</a></li>
+            <li><a href="verify.html">Verify ID</a></li>
+            <li style="display:none;"><a href="id-generator.html">ID Generator</a></li>
+            <li><a href="charter.html">Rules &amp; Charter</a></li>
+            <li><a href="admin.html" class="active">Admin Portal</a></li>
+        </ul>
+    </nav>
 </header>
 
 <!-- Editorial Archive Header -->
@@ -570,6 +558,20 @@
         <!-- DASHBOARD VIEW (SHOWN AFTER LOGIN) -->
         <section id="admin-dashboard-section" style="display: none;">
             <div class="admin-dashboard-grid">
+
+                <!-- ID GENERATOR TAB CARD (SHOWN AFTER ADMIN LOGIN) -->
+                <div class="notice-card" id="admin-idgen-tab-card">
+                    <div class="notice-meta">
+                        <span class="notice-badge live">Admin Only</span>
+                        <span class="notice-date">2027 CREDENTIALS</span>
+                    </div>
+                    <h3>ID Generator Tab</h3>
+                    <p>Open the official 2027 Member ID Card Generator &amp; verifier available exclusively to logged-in admins.</p>
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+                        <a href="id-generator.html" class="glass-btn" style="text-align: center; text-decoration: none;">Open ID Generator Tab ↗</a>
+                    </div>
+                </div>
+
                 <!-- 1. NOTICE BOARD & SCHEDULE / SHIFT CONTROLS -->
                 <div class="notice-card">
                     <div class="notice-meta">
@@ -739,7 +741,7 @@
     <div class="divider" style="width: 100%; opacity: 0.2; margin-bottom: 20px;"></div>
     <p>© 2021-2026 Film Editor's Association. All Rights Reserved.</p>
 </footer>
-<script src="script.js?v=61"></script>
+<script src="script.js?v=70"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const ADMIN_SESSION_KEY = "fea_2026_admin_session";
@@ -1047,6 +1049,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function renderAdminState() {
         const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (typeof window.feaSyncIdGenTab === "function") {
+            window.feaSyncIdGenTab();
+        }
         if (session && session.wing) {
             const wingLabel = getWingDisplayName(session.wing);
             loginSection.style.display = "none";
