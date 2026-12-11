@@ -3776,3 +3776,186 @@ header .nav-links a.join-trigger,
         display: none !important;
     }
 }
+/* =========================================================
+   MOBILE 3-LINE HAMBURGER DRAWER & TOP SLIDER FIX (v78)
+   Desktop (>980px) stays untouched.
+   ========================================================= */
+@media (max-width: 980px) {
+    header {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        min-height: 62px !important;
+        padding: 10px 12px !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        z-index: 1200 !important;
+    }
+
+    header .fea-mobile-nav-strip {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 6px !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        max-width: calc(100vw - 185px) !important;
+        padding: 2px 0 !important;
+    }
+
+    header .fea-mobile-nav-strip::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    header .fea-mobile-nav-strip a {
+        flex-shrink: 0 !important;
+        text-decoration: none !important;
+        font-size: 0.64rem !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.5px !important;
+        text-transform: uppercase !important;
+        padding: 5px 10px !important;
+        border-radius: 999px !important;
+        color: #f8fafc !important;
+        background: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        white-space: nowrap !important;
+    }
+
+    header .fea-mobile-nav-strip a.active {
+        background: #d4af37 !important;
+        color: #090d16 !important;
+        border-color: #f6e27a !important;
+    }
+
+    /* Reset any right-offset drawer rules so full-width dropdown/drawer shows all tabs cleanly */
+    header .nav-container {
+        display: none !important;
+        position: fixed !important;
+        top: 62px !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: calc(100vh - 62px) !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        background: rgba(7, 8, 13, 0.99) !important;
+        border-left: none !important;
+        border-bottom: 1px solid rgba(var(--theme-rgb), 0.35) !important;
+        padding: 16px 5% 28px !important;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9) !important;
+        z-index: 1250 !important;
+        transition: none !important;
+    }
+
+    header .nav-container.active {
+        display: block !important;
+        right: 0 !important;
+    }
+
+    header .nav-container .nav-links,
+    header .nav-container.active .nav-links {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+
+    header .nav-container .nav-links li,
+    header .nav-container.active .nav-links li {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    header .nav-container .nav-links a,
+    header .nav-container.active .nav-links a {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+        min-height: 44px !important;
+        padding: 10px 14px !important;
+        font-size: 0.82rem !important;
+        letter-spacing: 1.4px !important;
+        border-radius: 10px !important;
+        background: rgba(255, 255, 255, 0.05) !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        white-space: normal !important;
+    }
+}
+
+@media (min-width: 981px) {
+    header .fea-mobile-nav-strip {
+        display: none !important;
+    }
+}
+
+
+/* =========================================================
+   UNIFIED WHITE CARD STYLING FOR ABOUT & EVENT DETAIL MODALS (v80)
+   ========================================================= */
+#about-modal .modal-content {
+    background: #ffffff !important;
+    border: 2px solid #cbd5e1 !important;
+    border-top: 5px solid #c59b27 !important;
+    border-radius: 16px !important;
+    color: #0f172a !important;
+    box-shadow: 0 28px 75px rgba(0, 0, 0, 0.85) !important;
+    padding: 44px 36px 34px !important;
+    max-width: 720px !important;
+}
+
+#about-modal .close-btn,
+#event-detail-modal .close-btn {
+    position: absolute !important;
+    top: 14px !important;
+    right: 16px !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #334155 !important;
+    font-size: 1.45rem !important;
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 20 !important;
+    cursor: pointer !important;
+}
+
+#about-modal .close-btn:hover,
+#event-detail-modal .close-btn:hover {
+    background: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #ffffff !important;
+}
+
+#about-modal #about-modal-title {
+    color: #0d3b4c !important;
+    font-size: 1.55rem !important;
+}
+
+#about-modal #about-modal-desc,
+#about-modal #about-modal-desc p {
+    color: #334155 !important;
+    font-size: 0.94rem !important;
+    line-height: 1.72 !important;
+}
+
+#about-modal #about-modal-desc strong {
+    color: #0f172a !important;
+}

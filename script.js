@@ -363,65 +363,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // 4. About Us Modal Logic
-    const aboutTriggers = document.querySelectorAll('.about-trigger');
-    const aboutModal = document.getElementById('about-modal');
-
-    if (aboutTriggers.length > 0 && aboutModal) {
-        const aboutData = {
-            'intro': {
-                title: 'History & Introduction',
-                desc: 'Formed in 2021, the Film Editor\
-
-Established in 2021 with its secretariat on Sahastradhara Road in Dehradun, FEA Uttarakhand brings together artists from Garhwal and Kumaon under one institutional roof.
-The association connects professionals across all 13 districts of Uttarakhand, bridging independent editors and creators with production houses and regional media.
-It operates through 5 Wings + 1 Council: the Executive Council, Core Committee (FEA-CC), Editorial Directorate (FEA-ED), Creative Directorate (FEA-GD), Audio & Sound Directorate (FEA-SD), and VFX, CGI & Motion Directorate (FEA-VX).
-Every directorate focuses on craft excellence—from offline narrative editing, trailers, and DI color grading to theatrical key art, typography, and virtual sets.
-Specialized technical wings also support sound design, foley, ADR, BGM scoring, surround mixing, Nuke compositing, 3D CGI, matchmove, and modern visual workflows.
-FEA advocates for transparent commercial rate cards, structured milestone payouts, and protection against delayed or unpaid post-production dues.
-Strict guidelines safeguard on-screen and digital credits so editors, colorists, designers, sound artists, and VFX creators receive accurate attribution for their work.
-Workprint security and confidentiality standards encourage disciplined project handovers, clean timelines, and studio-grade data practices.
-Each registered member receives a unique FEA Member ID with a clear wing prefix so studios and clients can verify active standing.
-Public verification and annual registry audits up to 2027 help production houses confirm authentic credentials without confusion.
-Technical workshops, editing clinics, and practical sessions help emerging talent and students build real-world skills alongside experienced leads.
-Annual gatherings and showcase events create spaces for regional filmmakers, post-production teams, and creative directors to collaborate and share work.
-A shared resource culture—including curated editing assets, LUTs, presets, templates, and workflow references—supports faster, higher-quality output.
-By pairing community solidarity with clear governance, FEA Uttarakhand works to grow sustainable careers and elevate regional cinema standards.'s Association (FEA) of Uttarakhand stands as the premier collective representing the true backbone of the state\'s post-production industry. Born out of the critical necessity to unite isolated creative talents, the FEA serves as the unified voice for visual and sonic storytelling professionals—encompassing video editors, graphic designers, audio engineers, VFX artists, and colorists. Now boasting over 15,000+ members across Uttarakhand, the FEA enforces fair pay scales, conducts masterclasses, resolves contract disputes, and hosts the annual FEA Creative Awards.'
-            },
-            'mission': {
-                title: 'Our Mission',
-                desc: 'To empower post-production artists through unity, ensuring fair compensation, credit protection, and safe, professional working environments across Uttarakhand.'
-            },
-            'vision': {
-                title: 'Our Vision',
-                desc: 'To establish Uttarakhand as a premier hub for world-class post-production, sound design, VFX, and digital art by nurturing local talent and setting global industry benchmarks.'
-            }
-        };
-
-        aboutTriggers.forEach(trigger => {
-            trigger.addEventListener('click', (e) => {
-                e.preventDefault();
-                const type = trigger.getAttribute('data-type');
-                if (aboutData[type]) {
-                    document.getElementById('about-modal-title').innerText = aboutData[type].title;
-                    document.getElementById('about-modal-desc').innerHTML = aboutData[type].desc.replace(/\n\n/g, '<br><br>');
-                    aboutModal.classList.add('active');
-                    document.body.style.overflow = 'hidden';
-                }
-            });
-        });
-
-        document.getElementById('close-about-modal')?.addEventListener('click', () => {
-            aboutModal.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        });
-        aboutModal.addEventListener('click', (e) => {
-            if (e.target === aboutModal) {
-                aboutModal.classList.remove('active');
-                document.body.style.overflow = 'auto';
-            }
-        });
-    }
+    // 4. About Us Modal Logic (Handled globally in components.js)
 
     // 5. Profiles Modal Logic (Member ID + Conferred Titles + Verified Upto 2027 Badge)
     const profileModal = document.getElementById('profile-modal');
@@ -546,11 +488,13 @@ By pairing community solidarity with clear governance, FEA Uttarakhand works to 
 
         document.getElementById('close-profile-modal')?.addEventListener('click', () => {
             profileModal.classList.remove('active');
+            profileModal.style.display = '';
             document.body.style.overflow = 'auto';
         });
         profileModal.addEventListener('click', (e) => {
             if (e.target === profileModal) {
                 profileModal.classList.remove('active');
+                profileModal.style.display = '';
                 document.body.style.overflow = 'auto';
             }
         });
@@ -581,7 +525,10 @@ By pairing community solidarity with clear governance, FEA Uttarakhand works to 
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            document.querySelectorAll('.modal-overlay.active').forEach(modal => modal.classList.remove('active'));
+            document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+                modal.classList.remove('active');
+                if (modal.style.display === 'flex') modal.style.display = 'none';
+            });
             document.body.style.overflow = 'auto';
         }
     });

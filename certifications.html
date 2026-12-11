@@ -9,7 +9,7 @@
     <meta property="og:description" content="650 Official Accreditations & Institutional Certifications conferred upon FEA Uttarakhand.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css?v=77">
+    <link rel="stylesheet" href="style.css?v=80">
     <style>
         /* =========================================================
            DEEP FOREST GREEN & JADE-GOLD ARCHIVE VAULT THEME
@@ -933,8 +933,8 @@
 <div id="site-modals"></div>
 <div id="site-footer"></div>
 
-<script src="components.js?v=44"></script>
-<script src="script.js?v=72"></script>
+<script src="components.js?v=47"></script>
+<script src="script.js?v=75"></script>
 <script src="certifications.js?v=25"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -971,12 +971,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         certModal.style.display = "flex";
         certModal.classList.add("active");
+        document.body.style.overflow = "hidden";
     }
 
     function closeCitationModal() {
         if (!certModal) return;
         certModal.classList.remove("active");
-        certModal.style.display = "none";
+        certModal.style.display = "";
+        document.body.style.overflow = "auto";
     }
 
 

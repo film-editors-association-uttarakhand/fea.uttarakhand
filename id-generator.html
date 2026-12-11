@@ -10,7 +10,7 @@
     <meta property="og:description" content="Official FEA Uttarakhand ID card & unique credential generator for all members — Verified Upto 2027.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css?v=77">
+    <link rel="stylesheet" href="style.css?v=80">
     <style>
         body.theme-idgen {
             --bg-color: #05080d;
@@ -611,6 +611,13 @@
         </div>
 
         <div class="idgen-field">
+            <label for="idgen-member-select">Select Registered Member (Auto-Fill)</label>
+            <select id="idgen-member-select" class="idgen-select">
+                <option value="">-- Custom New Member Entry --</option>
+            </select>
+        </div>
+
+        <div class="idgen-field">
             <label for="idgen-name">Member Full Name *</label>
             <input type="text" id="idgen-name" class="idgen-input" placeholder="e.g. Aarav Uniyal" value="Aarav Uniyal">
         </div>
@@ -716,8 +723,8 @@
 <div id="site-modals"></div>
 <div id="site-footer"></div>
 
-<script src="components.js?v=44"></script>
-<script src="script.js?v=72"></script>
+<script src="components.js?v=47"></script>
+<script src="script.js?v=75"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const memberSelect = document.getElementById("idgen-member-select");
@@ -842,6 +849,78 @@ document.addEventListener("DOMContentLoaded", () => {
         if (cardUniqueId) cardUniqueId.innerText = currentUniqueId;
     }
 
+    const quickVerifyInput = document.getElementById("idgen-quick-verify");
+    const verifyBtn = document.getElementById("idgen-verify-btn");
+    const verifyCardEl = document.getElementById("idgen-verify-card");
+    const vcardStatusEl = document.getElementById("idgen-vcard-status");
+    const vcardIdEl = document.getElementById("idgen-vcard-id");
+    const vcardNameEl = document.getElementById("idgen-vcard-name");
+    const vcardPostEl = document.getElementById("idgen-vcard-post");
+    const vcardWingEl = document.getElementById("idgen-vcard-wing");
+
+    function showVerificationCard(match, queryRaw) {
+        if (!verifyCardEl) return;
+        verifyCardEl.style.display = "block";
+        if (!match) {
+            verifyCardEl.style.background = "#fef2f2";
+            verifyCardEl.style.borderColor = "#fca5a5";
+            if (vcardStatusEl) {
+                vcardStatusEl.style.color = "#b91c1c";
+                vcardStatusEl.innerText = "✕ Unverified / Not Found";
+            }
+            if (vcardIdEl) vcardIdEl.innerText = queryRaw.toUpperCase();
+            if (vcardNameEl) vcardNameEl.innerText = "No Matching Registry Record";
+            if (vcardPostEl) vcardPostEl.innerText = "Check Member ID format (e.g. FEA-ED2322)";
+            if (vcardWingEl) vcardWingEl.innerText = "Film Editor's Association, Uttarakhand";
+            return;
+        }
+        verifyCardEl.style.background = "#f0fdf4";
+        verifyCardEl.style.borderColor = "#86efac";
+        if (vcardStatusEl) {
+            vcardStatusEl.style.color = "#15803d";
+            vcardStatusEl.innerText = "✓ Verified Upto 2027 • Active Credential";
+        }
+        const councilNote = COUNCIL_POSTS[match.name] ? ` • ${COUNCIL_POSTS[match.name]}` : "";
+        if (vcardIdEl) vcardIdEl.innerText = match.id;
+        if (vcardNameEl) vcardNameEl.innerText = match.name;
+        if (vcardPostEl) vcardPostEl.innerText = `${match.role}${councilNote}`;
+        if (vcardWingEl) vcardWingEl.innerText = `${match.directorate} • Exp: ${match.exp || "3+ Years"}`;
+    }
+
+    function runQuickIdVerification() {
+        const raw = (quickVerifyInput?.value || "").trim();
+        const q = raw.toLowerCase();
+        if (!q) {
+            showVerificationCard(null, "EMPTY");
+            if (vcardNameEl) vcardNameEl.innerText = "Enter a Member ID or Name to Verify";
+            return;
+        }
+        const match = uniqueMembers.find(m =>
+            m.id.toLowerCase() === q ||
+            m.id.toLowerCase().includes(q) ||
+            m.name.toLowerCase().includes(q)
+        );
+        showVerificationCard(match || null, raw);
+        if (!match) return;
+        if (wingFilterSelect && wingFilterSelect.value !== "all" && !match.id.startsWith(wingFilterSelect.value)) {
+            wingFilterSelect.value = "all";
+            populateMemberDropdown("all");
+        }
+        const idx = uniqueMembers.indexOf(match);
+        if (memberSelect && idx >= 0) {
+            memberSelect.value = String(idx);
+            memberSelect.dispatchEvent(new Event("change"));
+        }
+    }
+
+    verifyBtn?.addEventListener("click", runQuickIdVerification);
+    quickVerifyInput?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            runQuickIdVerification();
+        }
+    });
+
     memberSelect?.addEventListener("change", () => {
         const idx = parseInt(memberSelect.value, 10);
         if (isNaN(idx) || !uniqueMembers[idx]) return;
@@ -854,78 +933,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (expInput) expInput.value = m.exp || "3+ Years";
         mapWingOptionFromIdOrDir(m.id, m.directorate);
         currentUniqueId = m.id;
-        const quickVerifyInput = document.getElementById("idgen-quick-verify");
-        const verifyBtn = document.getElementById("idgen-verify-btn");
-        const verifyCardEl = document.getElementById("idgen-verify-card");
-        const vcardStatusEl = document.getElementById("idgen-vcard-status");
-        const vcardIdEl = document.getElementById("idgen-vcard-id");
-        const vcardNameEl = document.getElementById("idgen-vcard-name");
-        const vcardPostEl = document.getElementById("idgen-vcard-post");
-        const vcardWingEl = document.getElementById("idgen-vcard-wing");
-
-        function showVerificationCard(match, queryRaw) {
-            if (!verifyCardEl) return;
-            verifyCardEl.style.display = "block";
-            if (!match) {
-                verifyCardEl.style.background = "#fef2f2";
-                verifyCardEl.style.borderColor = "#fca5a5";
-                if (vcardStatusEl) {
-                    vcardStatusEl.style.color = "#b91c1c";
-                    vcardStatusEl.innerText = "✕ Unverified / Not Found";
-                }
-                if (vcardIdEl) vcardIdEl.innerText = queryRaw.toUpperCase();
-                if (vcardNameEl) vcardNameEl.innerText = "No Matching Registry Record";
-                if (vcardPostEl) vcardPostEl.innerText = "Check Member ID format (e.g. FEA-ED2322)";
-                if (vcardWingEl) vcardWingEl.innerText = "Film Editor's Association, Uttarakhand";
-                return;
-            }
-            verifyCardEl.style.background = "#f0fdf4";
-            verifyCardEl.style.borderColor = "#86efac";
-            if (vcardStatusEl) {
-                vcardStatusEl.style.color = "#15803d";
-                vcardStatusEl.innerText = "✓ Verified Upto 2027 • Active Credential";
-            }
-            const councilNote = COUNCIL_POSTS[match.name] ? ` • ${COUNCIL_POSTS[match.name]}` : "";
-            if (vcardIdEl) vcardIdEl.innerText = match.id;
-            if (vcardNameEl) vcardNameEl.innerText = match.name;
-            if (vcardPostEl) vcardPostEl.innerText = `${match.role}${councilNote}`;
-            if (vcardWingEl) vcardWingEl.innerText = `${match.directorate} • Exp: ${match.exp || "3+ Years"}`;
-        }
-
-        function runQuickIdVerification() {
-            const raw = (quickVerifyInput?.value || "").trim();
-            const q = raw.toLowerCase();
-            if (!q) {
-                showVerificationCard(null, "EMPTY");
-                if (vcardNameEl) vcardNameEl.innerText = "Enter a Member ID or Name to Verify";
-                return;
-            }
-            const match = uniqueMembers.find(m =>
-                m.id.toLowerCase() === q ||
-                m.id.toLowerCase().includes(q) ||
-                m.name.toLowerCase().includes(q)
-            );
-            showVerificationCard(match || null, raw);
-            if (!match) return;
-            if (wingFilterSelect && wingFilterSelect.value !== "all" && !match.id.startsWith(wingFilterSelect.value)) {
-                wingFilterSelect.value = "all";
-                populateMemberDropdown("all");
-            }
-            const idx = uniqueMembers.indexOf(match);
-            if (memberSelect && idx >= 0) {
-                memberSelect.value = String(idx);
-                memberSelect.dispatchEvent(new Event("change"));
-            }
-        }
-
-        verifyBtn?.addEventListener("click", runQuickIdVerification);
-        quickVerifyInput?.addEventListener("keydown", (e) => {
-            if (e.key === "Enter") {
-                e.preventDefault();
-                runQuickIdVerification();
-            }
-        });
-    syncCardPreview();
+        syncCardPreview();
     });
 
     wingSelect?.addEventListener("change", () => {

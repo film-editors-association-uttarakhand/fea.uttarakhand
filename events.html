@@ -9,7 +9,7 @@
     <meta property="og:description" content="Closed, ongoing, and upcoming events (up to 17 Feb) organized by Film Editor's Association, Uttarakhand.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css?v=77">
+    <link rel="stylesheet" href="style.css?v=80">
     <style>
         body.theme-events {
             --bg-color: #05070e;
@@ -702,13 +702,176 @@
 <div id="site-modals"></div>
 <div id="site-footer"></div>
 
-<script src="components.js?v=44"></script>
-<script src="script.js?v=72"></script>
+<script src="components.js?v=47"></script>
+<script src="script.js?v=75"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-    const listEl = document.getElementById("events-list");
+    const EVENT_DETAILS = {
+        "ev-dec10": {
+            status: "Ongoing",
+            badgeClass: "badge-ongoing",
+            date: "10 DEC 2026",
+            title: "5th Annual Creative Awards Gala & 4K Showcase",
+            submeta: "Dehradun • 5 Wings + 1 Council",
+            venue: "Sahastradhara Road, Dehradun (UK)",
+            timing: "04:00 PM Check-In • 04:30 PM Showreel & Gala",
+            lead: "Core Committee & Event Logistics Desk",
+            desc: "Flagship annual gathering bringing together editors, DI colorists, graphic designers, sound engineers, and VFX/CGI artists from across Uttarakhand for a 4K showreel screening and title conferment ceremony.",
+            points: [
+                "Red-carpet delegate check-in begins at 04:00 PM IST.",
+                "4K theatrical showreel showcase featuring regional cinema and post-production highlights.",
+                "Carry your issued Gala VIP Pass (JPG) and verified FEA Member ID at reception."
+            ],
+            actionHref: "gala.html",
+            actionLabel: "Get Gala VIP Pass ↗"
+        },
+        "ev-dec05": {
+            status: "Closed",
+            badgeClass: "badge-closed",
+            date: "05 DEC 2026",
+            title: "2027 Member ID & Registry Verification Drive",
+            submeta: "Dehradun HQ & Online • Membership Desk",
+            venue: "FEA Secretariat & Public Verification Portal",
+            timing: "Completed • Registry Updated for 2027",
+            lead: "Office of Membership Director",
+            desc: "State-wide credential audit and ID verification drive covering Core Committee (FEA-CC), Editorial (FEA-ED), Creative (FEA-GD), Audio & Sound (FEA-SD), and VFX & CGI (FEA-VX) members.",
+            points: [
+                "All active members validated for the 2027 registry cycle.",
+                "Production houses and studios can verify any Member ID publicly on the Verify ID desk."
+            ],
+            actionHref: "verify.html",
+            actionLabel: "Verify Member ID ↗"
+        },
+        "ev-feb17": {
+            status: "Upcoming",
+            badgeClass: "badge-upcoming",
+            date: "17 FEB 2027",
+            title: "Garhwal & Kumaon Chapter Roundtable",
+            submeta: "Uttarakhand Chapters • Executive Council",
+            venue: "Dehradun & Regional Chapter Hybrid Session",
+            timing: "11:00 AM IST",
+            lead: "Executive Council & Regional Chapters Desk",
+            desc: "Joint coordination roundtable bringing together district coordinators from Garhwal and Kumaon to review 2027 production schedules, studio partnerships, and freelancer credit guidelines.",
+            points: [
+                "District-level onboarding and mentorship plans for emerging editors and designers.",
+                "Review of standardized commercial rate cards and contract protection protocols."
+            ],
+            actionHref: "board.html",
+            actionLabel: "View Executive Council ↗"
+        },
+        "ev-feb10": {
+            status: "Upcoming",
+            badgeClass: "badge-upcoming",
+            date: "10 FEB 2027",
+            title: "VFX Compositing, 3D & Motion Sprint",
+            submeta: "Dehradun • VFX, CGI & Motion Directorate (FEA-VX)",
+            venue: "Dehradun Post-Production Lab",
+            timing: "02:00 PM IST",
+            lead: "VFX, CGI & Motion Directorate (FEA-VX)",
+            desc: "Hands-on technical sprint focused on Nuke node compositing, clean-plate reconstruction, sub-pixel camera tracking, and XML/EXR roundtrips with offline editorial.",
+            points: [
+                "Live breakdown of Himalayan set extensions, rotoscoping mattes, and title animation.",
+                "Open to verified FEA-VX, FEA-ED, and FEA-GD members."
+            ],
+            actionHref: "notices.html",
+            actionLabel: "Check Circulars ↗"
+        },
+        "ev-jan28": {
+            status: "Upcoming",
+            badgeClass: "badge-upcoming",
+            date: "28 JAN 2027",
+            title: "Sound Design, Foley & Surround Mix Workshop",
+            submeta: "Dehradun • Audio & Sound Directorate (FEA-SD)",
+            venue: "Dehradun Acoustic & Mix Suite",
+            timing: "02:30 PM IST",
+            lead: "Audio & Sound Directorate (FEA-SD)",
+            desc: "Practical audio post-production clinic covering organic foley recording, outdoor dialogue restoration, background score balancing, and -24 LKFS / surround mastering.",
+            points: [
+                "Hands-on demonstration of dialogue cleanup and multi-stem final mixdown.",
+                "Streaming and theatrical loudness compliance checklist for regional releases."
+            ],
+            actionHref: "notices.html",
+            actionLabel: "Check Circulars ↗"
+        },
+        "ev-jan12": {
+            status: "Upcoming",
+            badgeClass: "badge-upcoming",
+            date: "12 JAN 2027",
+            title: "DI Color Grading & Finishing Masterclass",
+            submeta: "Dehradun • Editorial Directorate (FEA-ED)",
+            venue: "Dehradun DI & Finishing Theater",
+            timing: "02:00 PM IST",
+            lead: "Editorial Directorate (FEA-ED)",
+            desc: "Comprehensive color science and finishing session covering ACEScct pipelines, multi-camera skin-tone matching, HDR/SDR deliverables, and DCP quality checks.",
+            points: [
+                "Practical node-tree structuring in DaVinci Resolve for theatrical and OTT masters.",
+                "Zero-artifact QC audit workflow prior to release lock."
+            ],
+            actionHref: "notices.html",
+            actionLabel: "Check Circulars ↗"
+        },
+        "ev-dec23": {
+            status: "Upcoming",
+            badgeClass: "badge-upcoming",
+            date: "23 DEC 2026",
+            title: "Winter Showreel & Creator Mixer",
+            submeta: "Dehradun • Core Committee & All Wings",
+            venue: "Dehradun, Uttarakhand",
+            timing: "04:00 PM IST",
+            lead: "Core Committee & All Directorates",
+            desc: "Year-end community showcase highlighting member showreels, before/after DI grades, sound design breakdowns, and VFX shots across Uttarakhand.",
+            points: [
+                "Open networking mixer connecting independent freelancers with regional directors and studios.",
+                "Showreel screening slots prioritized for verified 2027 FEA members."
+            ],
+            actionHref: "notices.html",
+            actionLabel: "View Notice Board ↗"
+        }
+    };
+
+    const modalEl = document.getElementById("event-detail-modal");
+    const closeModalBtn = document.getElementById("close-event-detail-modal");
     const pills = document.querySelectorAll("#events-filter-pills .wing-pill");
     const searchEl = document.getElementById("events-search-input");
+
+    function openEventModal(evId) {
+        const item = EVENT_DETAILS[evId];
+        if (!item || !modalEl) return;
+        const statusEl = document.getElementById("ev-modal-status");
+        if (statusEl) {
+            statusEl.textContent = item.status;
+            statusEl.className = "event-status-badge " + item.badgeClass;
+        }
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setTxt("ev-modal-date", item.date);
+        setTxt("ev-modal-title", item.title);
+        setTxt("ev-modal-submeta", item.submeta);
+        setTxt("ev-modal-venue", item.venue);
+        setTxt("ev-modal-timing", item.timing);
+        setTxt("ev-modal-lead", item.lead);
+        setTxt("ev-modal-desc", item.desc);
+
+        const ptsEl = document.getElementById("ev-modal-points");
+        if (ptsEl) {
+            ptsEl.innerHTML = (item.points || []).map(p => `<li>${p}</li>`).join("");
+        }
+        const linkEl = document.getElementById("ev-modal-action-link");
+        if (linkEl) {
+            linkEl.href = item.actionHref || "notices.html";
+            linkEl.textContent = item.actionLabel || "Open Related Portal ↗";
+        }
+        modalEl.classList.add("active");
+        modalEl.style.display = "flex";
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeEventModal() {
+        if (!modalEl) return;
+        modalEl.classList.remove("active");
+        modalEl.style.display = "";
+        document.body.style.overflow = "auto";
+    }
+
     ["events-ongoing-stack", "events-closed-stack", "events-upcoming-stack"].forEach(colId => {
         const colEl = document.getElementById(colId);
         if (!colEl) return;

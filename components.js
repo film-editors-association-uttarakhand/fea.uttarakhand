@@ -8,6 +8,26 @@
     function utilActiveClass(page) {
         return currentPage === page ? ' fea-util-pill active' : ' fea-util-pill';
     }
+    function navActiveClass(page) {
+        return currentPage === page ? ' class="active"' : '';
+    }
+
+
+    const mobileTabs = [
+        ['index.html', 'Home'],
+        ['board.html', 'Council'],
+        ['notices.html', 'Notices'],
+        ['events.html', 'Events'],
+        ['voting.html', 'Voting'],
+        ['certifications.html', 'Certs'],
+        ['verify.html', 'Verify'],
+        ['charter.html', 'Charter'],
+        ['id-generator.html', 'ID Gen'],
+        ['admin.html', 'Admin']
+    ];
+    const mobileStripHTML = '<div class="fea-mobile-nav-strip" aria-label="Quick Mobile Navigation">' +
+        mobileTabs.map(([href, label]) => '<a href="' + href + '"' + (currentPage === href ? ' class="active"' : '') + '>' + label + '</a>').join('') +
+        '</div>';
 
     const headerHTML = `
 <header>
@@ -20,19 +40,20 @@
         <span class="bar"></span>
         <span class="bar"></span>
     </div>
+    ${mobileStripHTML}
     <nav class="nav-container">
         <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html"${navActiveClass('index.html')}>Home</a></li>
             <li><a href="#" class="about-trigger" data-type="about">About Us</a></li>
-            <li><a href="board.html">Executive Council</a></li>
-            <li><a href="notices.html">Notices</a></li>
-            <li><a href="events.html">Events</a></li>
-            <li><a href="voting.html">Voting 2026</a></li>
-            <li><a href="certifications.html">Certifications</a></li>
-            <li><a href="verify.html">Verify ID</a></li>
-            <li><a href="id-generator.html">ID Generator</a></li>
-            <li><a href="charter.html">Rules &amp; Charter</a></li>
-            <li><a href="admin.html">Admin Portal</a></li>
+            <li><a href="board.html"${navActiveClass('board.html')}>Executive Council</a></li>
+            <li><a href="notices.html"${navActiveClass('notices.html')}>Notices</a></li>
+            <li><a href="events.html"${navActiveClass('events.html')}>Events</a></li>
+            <li><a href="voting.html"${navActiveClass('voting.html')}>Voting 2026</a></li>
+            <li><a href="certifications.html"${navActiveClass('certifications.html')}>Certifications</a></li>
+            <li><a href="verify.html"${navActiveClass('verify.html')}>Verify ID</a></li>
+            <li><a href="id-generator.html"${navActiveClass('id-generator.html')}>ID Generator</a></li>
+            <li><a href="charter.html"${navActiveClass('charter.html')}>Rules &amp; Charter</a></li>
+            <li><a href="admin.html"${navActiveClass('admin.html')}>Admin Portal</a></li>
         </ul>
     </nav>
 </header>`;
@@ -203,11 +224,11 @@
   const ABOUT_MAP = {
     intro: {
       title: "History & Introduction — Full Overview",
-      desc: "<p style=\"margin-bottom: 12px; line-height: 1.7;\">Established in 2021 with its secretariat on Sahastradhara Road, Dehradun, the Film Editor's Association (FEA), Uttarakhand unites post-production and visual artists across Garhwal and Kumaon across all 13 districts. It promotes fair studio compensation, protected on-screen credits, verified member credentials, and collaborative industry growth.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Core Committee (FEA-CC): Led by President Narendra Negi and Vice President Ronish, managing state-wide guild governance, secretariat records, district chapter coordination, legal and contract support, member registry audits, and flagship association events.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Editorial Directorate (FEA-ED): Led by Executive Director Sarvesh Kushwaha, overseeing offline narrative editing, trailers and promos, archival and documentary cutting, DI color grading, multi-cam workflows, and finishing quality control.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Creative Directorate (FEA-GD): Led by Creative Director Shivani Joshi, guiding theatrical key art, editorial layouts, typography and calligraphy, matte painting, storyboards, UI/UX screen design, and virtual set environments.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Audio & Sound Directorate (FEA-SD): Led by Director of Audio & Sound Mallika Arora, driving sound design, organic foley staging, dialogue and ADR cleanup, background score composition, audio mastering, and surround/spatial mixing.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">VFX, CGI & Motion Directorate (FEA-VX): Led by Director of VFX & CGI Sunita Dandriyal, advancing Nuke compositing, rotoscoping and clean-up, 3D matchmove, CGI assets, Houdini simulations, AI visual workflows, and motion titles.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Executive Council: Led by Chairperson Shivani Joshi and Vice Chairperson Sarvesh Kushwaha alongside council directors, aligning policy direction, council initiatives, member standards, outreach, and cross-wing coordination.</p>"
+      desc: "<p style=\"margin-bottom: 12px; line-height: 1.7;\">Established in 2021 with its secretariat on Sahastradhara Road, Dehradun, the Film Editor's Association (FEA), Uttarakhand unites post-production and visual artists across Garhwal and Kumaon across all 13 districts. It promotes fair studio compensation, protected on-screen credits, verified member credentials, and collaborative industry growth.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\"><strong>Core Committee (FEA-CC):</strong> Led by President Narendra Negi and Vice President Ronish, managing state-wide guild governance, secretariat records, district chapter coordination, legal and contract support, member registry audits, and flagship association events.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\"><strong>Editorial Directorate (FEA-ED):</strong> Led by Executive Director Sarvesh Kushwaha, overseeing offline narrative editing, trailers and promos, archival and documentary cutting, DI color grading, multi-cam workflows, and finishing quality control.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\"><strong>Creative Directorate (FEA-GD):</strong> Led by Creative Director Shivani Joshi, guiding theatrical key art, editorial layouts, typography and calligraphy, matte painting, storyboards, UI/UX screen design, and virtual set environments.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\"><strong>Audio & Sound Directorate (FEA-SD):</strong> Led by Director of Audio & Sound Mallika Arora, driving sound design, organic foley staging, dialogue and ADR cleanup, background score composition, audio mastering, and surround/spatial mixing.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\"><strong>VFX, CGI & Motion Directorate (FEA-VX):</strong> Led by Director of VFX & CGI Sunita Dandriyal, advancing Nuke compositing, rotoscoping and clean-up, 3D matchmove, CGI assets, Houdini simulations, AI visual workflows, and motion titles.</p><p style=\"margin-bottom: 0; line-height: 1.7;\"><strong>Executive Council:</strong> Led by Chairperson Shivani Joshi and Vice Chairperson Sarvesh Kushwaha alongside council directors, aligning policy direction, council initiatives, member standards, outreach, and cross-wing coordination.</p>"
     },
     about: {
       title: "About Us — Film Editor's Association, Uttarakhand",
-      desc: "<p style=\"margin-bottom: 12px; line-height: 1.7;\">Established in 2021 with its secretariat on Sahastradhara Road, Dehradun, the Film Editor's Association (FEA), Uttarakhand unites post-production and visual artists across Garhwal and Kumaon across all 13 districts. It promotes fair studio compensation, protected on-screen credits, verified member credentials, and collaborative industry growth.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Core Committee (FEA-CC): Led by President Narendra Negi and Vice President Ronish, managing state-wide guild governance, secretariat records, district chapter coordination, legal and contract support, member registry audits, and flagship association events.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Editorial Directorate (FEA-ED): Led by Executive Director Sarvesh Kushwaha, overseeing offline narrative editing, trailers and promos, archival and documentary cutting, DI color grading, multi-cam workflows, and finishing quality control.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Creative Directorate (FEA-GD): Led by Creative Director Shivani Joshi, guiding theatrical key art, editorial layouts, typography and calligraphy, matte painting, storyboards, UI/UX screen design, and virtual set environments.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Audio & Sound Directorate (FEA-SD): Led by Director of Audio & Sound Mallika Arora, driving sound design, organic foley staging, dialogue and ADR cleanup, background score composition, audio mastering, and surround/spatial mixing.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">VFX, CGI & Motion Directorate (FEA-VX): Led by Director of VFX & CGI Sunita Dandriyal, advancing Nuke compositing, rotoscoping and clean-up, 3D matchmove, CGI assets, Houdini simulations, AI visual workflows, and motion titles.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\">Executive Council: Led by Chairperson Shivani Joshi and Vice Chairperson Sarvesh Kushwaha alongside council directors, aligning policy direction, council initiatives, member standards, outreach, and cross-wing coordination.</p>"
+      desc: "<p style=\"margin-bottom: 12px; line-height: 1.7;\">Established in 2021 with its secretariat on Sahastradhara Road, Dehradun, the Film Editor's Association (FEA), Uttarakhand unites post-production and visual artists across Garhwal and Kumaon across all 13 districts. It promotes fair studio compensation, protected on-screen credits, verified member credentials, and collaborative industry growth.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\"><strong>Core Committee (FEA-CC):</strong> Led by President Narendra Negi and Vice President Ronish, managing state-wide guild governance, secretariat records, district chapter coordination, legal and contract support, member registry audits, and flagship association events.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\"><strong>Editorial Directorate (FEA-ED):</strong> Led by Executive Director Sarvesh Kushwaha, overseeing offline narrative editing, trailers and promos, archival and documentary cutting, DI color grading, multi-cam workflows, and finishing quality control.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\"><strong>Creative Directorate (FEA-GD):</strong> Led by Creative Director Shivani Joshi, guiding theatrical key art, editorial layouts, typography and calligraphy, matte painting, storyboards, UI/UX screen design, and virtual set environments.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\"><strong>Audio & Sound Directorate (FEA-SD):</strong> Led by Director of Audio & Sound Mallika Arora, driving sound design, organic foley staging, dialogue and ADR cleanup, background score composition, audio mastering, and surround/spatial mixing.</p><p style=\"margin-bottom: 12px; line-height: 1.7;\"><strong>VFX, CGI & Motion Directorate (FEA-VX):</strong> Led by Director of VFX & CGI Sunita Dandriyal, advancing Nuke compositing, rotoscoping and clean-up, 3D matchmove, CGI assets, Houdini simulations, AI visual workflows, and motion titles.</p><p style=\"margin-bottom: 0; line-height: 1.7;\"><strong>Executive Council:</strong> Led by Chairperson Shivani Joshi and Vice Chairperson Sarvesh Kushwaha alongside council directors, aligning policy direction, council initiatives, member standards, outreach, and cross-wing coordination.</p>"
     },
     mission: {
       title: "Our Mission",
@@ -218,6 +239,13 @@
       desc: "To establish Uttarakhand as a premier hub for world-class post-production, color grading, creative design, sound engineering, and CGI/VFX talent—supporting regional films, music, and digital creators with modern technical standards and strong community infrastructure."
     }
   };
+
+  function closeAboutModal(modal) {
+    if (!modal) return;
+    modal.classList.remove("active");
+    modal.style.display = "";
+    document.body.style.overflow = "auto";
+  }
 
   function bindAbout() {
     const modal = document.getElementById("about-modal");
@@ -232,33 +260,31 @@
         const trig = e.target.closest(".about-trigger");
         if (!trig) return;
         e.preventDefault();
+        e.stopPropagation();
+        const navContainer = document.querySelector("header .nav-container");
+        const toggle = document.getElementById("mobile-menu");
+        if (navContainer) navContainer.classList.remove("active");
+        if (toggle) toggle.classList.remove("active");
+
         const type = trig.getAttribute("data-type") || "intro";
         const item = ABOUT_MAP[type] || ABOUT_MAP.intro;
         if (titleEl) titleEl.innerText = item.title;
         if (descEl) descEl.innerHTML = item.desc;
-        modal.classList.add("active");
         modal.style.display = "flex";
+        modal.classList.add("active");
         document.body.style.overflow = "hidden";
       });
     }
 
     if (closeBtn && !closeBtn.dataset.feaBound) {
       closeBtn.dataset.feaBound = "1";
-      closeBtn.addEventListener("click", () => {
-        modal.classList.remove("active");
-        modal.style.display = "none";
-        document.body.style.overflow = "auto";
-      });
+      closeBtn.addEventListener("click", () => closeAboutModal(modal));
     }
 
     if (!modal.dataset.feaOverlayBound) {
       modal.dataset.feaOverlayBound = "1";
       modal.addEventListener("click", (e) => {
-        if (e.target === modal) {
-          modal.classList.remove("active");
-          modal.style.display = "none";
-          document.body.style.overflow = "auto";
-        }
+        if (e.target === modal) closeAboutModal(modal);
       });
     }
   }
@@ -270,9 +296,6 @@
   }
   setTimeout(bindAbout, 150);
 })();
-
-
-
 
 
 (function ensureFeaMobileInteraction() {
