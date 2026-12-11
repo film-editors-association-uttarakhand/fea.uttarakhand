@@ -436,3 +436,58 @@
   window.addEventListener("storage", updateIdGenTabAccess);
   setTimeout(updateIdGenTabAccess, 100);
 })();
+
+
+(function mountFeaMobileSlideTabBar() {
+  var currentPage = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+  var tabs = [
+    ["index.html", "Home"],
+    ["board.html", "Executive Council"],
+    ["notices.html", "Notices"],
+    ["events.html", "Events"],
+    ["voting.html", "Voting 2026"],
+    ["certifications.html", "Certifications"],
+    ["verify.html", "Verify ID"],
+    ["charter.html", "Rules & Charter"],
+    ["admin.html", "Admin Portal"]
+  ];
+
+  function injectBar() {
+    var hdr = document.querySelector("header");
+    if (!hdr || document.getElementById("fea-mobile-tab-bar")) return;
+
+    // Remove cramped inline strip inside header if present
+    var oldStrip = hdr.querySelector(".fea-mobile-nav-strip");
+    if (oldStrip) oldStrip.remove();
+
+    var bar = document.createElement("nav");
+    bar.id = "fea-mobile-tab-bar";
+    bar.className = "fea-mobile-tab-bar";
+    bar.setAttribute("aria-label", "Mobile Tab Switcher");
+
+    tabs.forEach(function (item) {
+      var a = document.createElement("a");
+      a.href = item[0];
+      a.textContent = item[1];
+      if (currentPage === item[0]) a.className = "active";
+      bar.appendChild(a);
+    });
+
+    hdr.insertAdjacentElement("afterend", bar);
+
+    // Auto-scroll active pill into center view on mobile
+    var activePill = bar.querySelector("a.active");
+    if (activePill && typeof activePill.scrollIntoView === "function") {
+      try {
+        activePill.scrollIntoView({ behavior: "instant", inline: "center", block: "nearest" });
+      } catch (e) {}
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", injectBar);
+  } else {
+    injectBar();
+  }
+  setTimeout(injectBar, 120);
+})();
