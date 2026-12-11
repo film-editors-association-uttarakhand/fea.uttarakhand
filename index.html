@@ -9,7 +9,7 @@
     <meta property="og:description" content="Film Editor's Association Uttarakhand — Official portal for post-production artists, titles, certifications, and community updates.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css?v=85">
+    <link rel="stylesheet" href="style.css?v=89">
     <style>
         /* =========================================================
            HOME SPLIT-SCREEN ARCHIVE VAULT (1520px WIDE ALIGNED)
@@ -575,6 +575,22 @@
                 grid-template-columns: 1fr !important;
             }
         }
+    
+        @media (min-width: 981px) {
+            body.theme-home-vault .home-top-gala-sticky {
+                position: sticky !important;
+                top: 76px !important;
+                z-index: 40 !important;
+            }
+            body.theme-home-vault .vault-sidebar {
+                position: sticky !important;
+                top: 215px !important;
+                max-height: calc(100vh - 230px) !important;
+                overflow-y: auto !important;
+                z-index: 20 !important;
+            }
+        }
+
     </style>
     <script type="application/ld+json">
 {
@@ -657,13 +673,13 @@
         </div>
     </div>
 
-    <!-- White Top Secretariat Ribbon -->
-    <div class="apex-ribbon-wrap">
+    <!-- Sticky Top Gala Pass Card (PC) -->
+    <div class="apex-ribbon-wrap home-top-gala-sticky">
         <div class="apex-ribbon">
             <div>
-                <span class="apex-ribbon-tag">Official Gala & 2027 Directorate Expansion • DEC 2026</span>
-                <h3>5 Wings + 1 Council Active — 5th Annual Creative Awards Gala in Dehradun</h3>
-                <p>Audio & Sound (FEA-SD) and VFX, CGI & Motion (FEA-VX) Directorates are now live and pre-verified through 2027. Issue your Gala VIP Pass on the Gala Portal.</p>
+                <span class="apex-ribbon-tag">2027 Directorate Expansion Notice • Passed</span>
+                <h3>New Directorates for 2027 Will Be Announced on 5th Jan</h3>
+                <p>The notice for 2027 directorate expansion has already been passed; official announcements will follow on 5th January. Issue your Gala VIP Pass on the Gala Portal.</p>
             </div>
             <a href="gala.html" class="apex-ribbon-btn">🎟️ Gala VIP Pass ↗</a>
         </div>
@@ -957,8 +973,8 @@
     <div id="site-modals"></div>
     <div id="site-footer"></div>
 
-    <script src="components.js?v=50"></script>
-    <script src="script.js?v=76"></script>
+    <script src="components.js?v=54"></script>
+    <script src="script.js?v=80"></script>
     <script>
     document.addEventListener("DOMContentLoaded", async () => {
         const MASTERMIND_CONTRIBUTIONS = {

@@ -1,11 +1,12 @@
 {
-  "name": "FEA Uttarakhand \u2014 Film Editor's Association",
+  "name": "FEA Uttarakhand — Film Editor's Association",
   "short_name": "FEA UK",
-  "description": "Official mobile app for Film Editor's Association (FEA), Uttarakhand \u2014 Notices, Events, Voting 2026 Results, Certifications & Member ID Verification.",
+  "description": "Official PC & Mobile App for Film Editor's Association (FEA), Uttarakhand — Notices, Events, Voting 2026 Results, Certifications & Member ID Verification.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
   "background_color": "#05060b",
   "theme_color": "#0d3b4c",
   "categories": [
