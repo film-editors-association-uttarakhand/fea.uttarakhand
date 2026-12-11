@@ -438,34 +438,54 @@
 })();
 
 
+
 (function mountFeaMobileSlideTabBar() {
   var currentPage = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
-  var tabs = [
-    ["index.html", "Home"],
-    ["board.html", "Executive Council"],
-    ["notices.html", "Notices"],
-    ["events.html", "Events"],
-    ["voting.html", "Voting 2026"],
-    ["certifications.html", "Certifications"],
-    ["verify.html", "Verify ID"],
-    ["charter.html", "Rules & Charter"],
-    ["admin.html", "Admin Portal"]
-  ];
+  if (!currentPage) currentPage = "index.html";
+
+  function isAdmin() {
+    try {
+      var s = JSON.parse(localStorage.getItem("fea_2026_admin_session") || "null");
+      return Boolean(s && s.wing);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function buildTabsList() {
+    var list = [
+      ["index.html", "Home"],
+      ["board.html", "Executive Council"],
+      ["notices.html", "Notices"],
+      ["events.html", "Events"],
+      ["voting.html", "Voting 2026"],
+      ["certifications.html", "Certifications"],
+      ["verify.html", "Verify ID"],
+      ["charter.html", "Rules & Charter"]
+    ];
+    if (isAdmin()) {
+      list.push(["id-generator.html", "ID Generator"]);
+    }
+    list.push(["admin.html", "Admin Portal"]);
+    return list;
+  }
 
   function injectBar() {
     var hdr = document.querySelector("header");
-    if (!hdr || document.getElementById("fea-mobile-tab-bar")) return;
+    if (!hdr) return;
 
-    // Remove cramped inline strip inside header if present
     var oldStrip = hdr.querySelector(".fea-mobile-nav-strip");
     if (oldStrip) oldStrip.remove();
+
+    var existing = document.getElementById("fea-mobile-tab-bar");
+    if (existing) existing.remove();
 
     var bar = document.createElement("nav");
     bar.id = "fea-mobile-tab-bar";
     bar.className = "fea-mobile-tab-bar";
     bar.setAttribute("aria-label", "Mobile Tab Switcher");
 
-    tabs.forEach(function (item) {
+    buildTabsList().forEach(function (item) {
       var a = document.createElement("a");
       a.href = item[0];
       a.textContent = item[1];
@@ -475,7 +495,6 @@
 
     hdr.insertAdjacentElement("afterend", bar);
 
-    // Auto-scroll active pill into center view on mobile
     var activePill = bar.querySelector("a.active");
     if (activePill && typeof activePill.scrollIntoView === "function") {
       try {
@@ -484,10 +503,11 @@
     }
   }
 
+  injectBar();
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", injectBar);
-  } else {
-    injectBar();
   }
-  setTimeout(injectBar, 120);
+  window.addEventListener("load", injectBar);
+  window.addEventListener("storage", injectBar);
+  setTimeout(injectBar, 150);
 })();
