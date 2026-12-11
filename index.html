@@ -713,7 +713,7 @@
                     <p style="color: var(--text-muted); margin-top: 4px;">Live circulars and active directives from FEA Uttarakhand.</p>
                     <div class="divider"></div>
                 </div>
-                <div id="home-latest-notices-grid" class="notice-grid"></div>
+                <div id="home-latest-notices-grid" class="notice-grid"><div class="notice-card"><div class="notice-meta"><span class="notice-badge live">Live Sync</span><span class="notice-date">PLEASE WAIT</span></div><div><h3>Loading Latest Official Notices...</h3><p>Please wait 10 seconds for the results to load from Firebase.</p></div><a href="notices.html" class="notice-link">Open Notice Board ↗</a></div></div>
                 <div class="home-notices-footer">
                     <a href="notices.html" class="share-ballot-btn" style="text-decoration: none; display: inline-block;">View All Official Notices →</a>
                 </div>
@@ -723,33 +723,17 @@
             <section id="home-roadmap-sec" class="roadmap-section">
                 <div class="section-header">
                     <h2>Upcoming Roadmap & Milestones</h2>
-                    <p style="color: var(--text-muted); margin-top: 4px;">Official association events, technical clinics, and 2027 panel announcements.</p>
+                    <p style="color: var(--text-muted); margin-top: 4px;">Live association events, technical clinics, and 2027 panel announcements (Please wait 10 seconds for the results).</p>
                     <div class="divider"></div>
                 </div>
-                <div class="roadmap-grid">
-                    <a href="gala.html" class="roadmap-card gold" style="text-decoration:none;">
-                        <span class="roadmap-date">10 DEC 2026</span>
+                <div id="home-live-events-grid" class="roadmap-grid">
+                    <a href="events.html" class="roadmap-card gold" style="text-decoration:none;">
+                        <span class="roadmap-date">LIVE SYNC</span>
                         <div>
-                            <h3>5th Annual Awards Gala</h3>
-                            <p>Red carpet showreel screening & official 2026 title conferment ceremony in Dehradun. Download your VIP Gala Pass & Invitation Letter.</p>
+                            <h3>Loading Events Schedule...</h3>
+                            <p>Please wait 10 seconds for the results to load from Firebase.</p>
                         </div>
-                        <span class="roadmap-cta">Gala Pass ↗</span>
-                    </a>
-                    <a href="notices.html" class="roadmap-card" style="text-decoration:none;">
-                        <span class="roadmap-date">11 DEC 2026</span>
-                        <div>
-                            <h3>Post-Gala Technical Clinic</h3>
-                            <p>Hands-on Dehradun post-production summit covering HDR DI grading, Dolby Atmos mixing, node-based VFX compositing, and 2027 workflows.</p>
-                        </div>
-                        <span class="roadmap-cta">Event Notice ↗</span>
-                    </a>
-                    <a href="notices.html" class="roadmap-card" style="text-decoration:none;">
-                        <span class="roadmap-date">23 DEC 2026</span>
-                        <div>
-                            <h3>Winter Showreel & Industry Mixer</h3>
-                            <p>Year-end regional filmmakers, editors, sound engineers, VFX leads, and creative directors networking showcase celebrating Uttarakhand's 15,000+ creator network.</p>
-                        </div>
-                        <span class="roadmap-cta">Check Details ↗</span>
+                        <span class="roadmap-cta">View Events ↗</span>
                     </a>
                 </div>
             </section>
@@ -1312,6 +1296,29 @@
                     renderTop3(items);
                 }
             });
+
+            const evGrid = document.getElementById("home-live-events-grid");
+            if (evGrid) {
+                onValue(ref(db, "fea_2026_events"), (snap) => {
+                    const data = snap.val() || {};
+                    const evItems = Object.values(data).filter(v => v && !v.deleted && v.title);
+                    evItems.sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0));
+                    if (evItems.length === 0) {
+                        evGrid.innerHTML = `<a href="events.html" class="roadmap-card" style="text-decoration:none;"><span class="roadmap-date">EVENTS</span><div><h3>No Events Listed Yet</h3><p>Check the Events tab for upcoming schedules and workshops.</p></div><span class="roadmap-cta">Events Tab ↗</span></a>`;
+                        return;
+                    }
+                    evGrid.innerHTML = evItems.slice(0, 3).map((ev, i) => `
+                        <a href="${esc(ev.actionHref || "events.html")}" class="roadmap-card ${i === 0 ? "gold" : ""}" style="text-decoration:none;">
+                            <span class="roadmap-date">${esc(ev.date || "")}</span>
+                            <div>
+                                <h3>${esc(ev.title)}</h3>
+                                <p>${esc(ev.desc || "")}</p>
+                            </div>
+                            <span class="roadmap-cta">${esc(ev.actionLabel || "Event Details ↗")}</span>
+                        </a>
+                    `).join("");
+                });
+            }
         } catch (err) {
             console.warn("Homepage live notice sync using fallback:", err);
         }

@@ -495,17 +495,17 @@
 
 <div class="archive-hero">
     <div>
-        <div class="archive-kicker">✦ Schedule Up to 17 Feb • Film Editor's Association, Uttarakhand</div>
+        <div class="archive-kicker">✦ Live Events Registry • Film Editor's Association, Uttarakhand</div>
         <h1>FEA <span>Events</span></h1>
         <p class="archive-hero-sub">Click any event card to view complete details, venue/schedule info, coordinators, and highlights.</p>
     </div>
     <div class="archive-kpi-strip">
         <div class="archive-kpi">
-            <strong>17 FEB</strong>
-            <span>Window End</span>
+            <strong>LIVE</strong>
+            <span>Firebase Sync</span>
         </div>
         <div class="archive-kpi">
-            <strong>7</strong>
+            <strong id="events-total-count">0</strong>
             <span>Listed Events</span>
         </div>
         <div class="archive-kpi">
@@ -515,14 +515,33 @@
     </div>
 </div>
 
+<!-- Live Firebase Sync 10-Second Wait Notice Banner -->
+<div class="apex-ribbon-wrap" style="margin-bottom: 16px;">
+    <div style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 1.5px solid #f59e0b; border-left: 5px solid #d97706; border-radius: 12px; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; color: #78350f; box-shadow: 0 8px 22px rgba(0,0,0,0.3);">
+        <div style="font-size: 0.84rem; font-weight: 700;">
+            ⏳ <strong>Live Registry Notice:</strong> Please wait 10 seconds for the results to load from Firebase.
+        </div>
+        <span style="font-size: 0.68rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; background: #ffffff; border: 1px solid #fcd34d; padding: 3px 10px; border-radius: 999px; color: #92400e;">Auto-Sync Active</span>
+    </div>
+</div>
+
 <div class="apex-ribbon-wrap">
     <div class="apex-ribbon">
         <div>
-            <span class="apex-ribbon-tag">5 Wings + 1 Council • Up to 17 Feb</span>
-            <h2>Closed, Ongoing &amp; Upcoming Events (Up to 17 Feb, Newest First)</h2>
-            <p>Click any event card below to inspect full details, or filter by Closed, Ongoing, and Upcoming.</p>
+            <span class="apex-ribbon-tag">5 Wings + 1 Council • Official Events Board</span>
+            <h2>Ongoing, Closed &amp; Upcoming Events (Newest First)</h2>
+            <p>Click any event card below to inspect full details, or sign in as Admin to publish, edit, or manage events live.</p>
         </div>
-        <a href="notices.html" style="background: #0d3b4c; border: 1px solid #0d3b4c; color: #ffffff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-size: 0.72rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;">View Notices ↗</a>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+            <div id="ev-admin-session-info" class="admin-session-pill" style="display: none;">
+                <span class="live-dot"></span>
+                <span id="ev-admin-session-label">Logged in</span>
+            </div>
+            <button type="button" id="open-ev-admin-login-btn" style="background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a; padding: 10px 16px; border-radius: 8px; font-size: 0.72rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; cursor: pointer;">🔒 Admin Login</button>
+            <button type="button" id="open-post-event-btn" style="display: none; background: #0d3b4c; border: 1px solid #0d3b4c; color: #ffffff; padding: 10px 18px; border-radius: 8px; font-size: 0.72rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer;">+ Publish Event</button>
+            <button type="button" id="ev-admin-logout-btn" style="display: none; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 10px 14px; border-radius: 8px; font-size: 0.72rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; cursor: pointer;">Logout</button>
+            <a href="notices.html" style="background: #0d3b4c; border: 1px solid #0d3b4c; color: #ffffff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-size: 0.72rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;">View Notices ↗</a>
+        </div>
     </div>
 </div>
 
@@ -536,7 +555,7 @@
         </div>
 
         <div class="wing-pills" id="events-filter-pills">
-            <button type="button" class="wing-pill active" data-phase="all">All Events (Up to 17 Feb)</button>
+            <button type="button" class="wing-pill active" data-phase="all">All Events</button>
             <button type="button" class="wing-pill" data-phase="ongoing">Ongoing</button>
             <button type="button" class="wing-pill" data-phase="closed">Closed</button>
             <button type="button" class="wing-pill" data-phase="upcoming">Upcoming</button>
@@ -549,20 +568,7 @@
                     <h2>Ongoing</h2>
                     <span class="events-col-badge">Active</span>
                 </div>
-                <div class="events-stack" id="events-ongoing-stack">
-<article class="event-card status-ongoing" data-phase="ongoing" data-ts="20261210" data-event-id="ev-dec10">
-                <div class="event-left-meta">
-                    <span class="event-status-badge badge-ongoing">Ongoing</span>
-                    <div class="event-date-box">10 DEC 2026</div>
-                </div>
-                <div>
-                    <h3>5th Annual Creative Awards Gala &amp; 4K Showcase</h3>
-                    <div class="event-submeta">Dehradun • 5 Wings + 1 Council</div>
-                    <p>Red-carpet showreel screening, fellowship, and annual recognition showcase across FEA Uttarakhand directorates.</p>
-                    <span class="event-card-cta">Click for Full Details ↗</span>
-                </div>
-            </article>
-                </div>
+                <div class="events-stack" id="events-ongoing-stack"></div>
             </section>
 
             <section class="events-col-panel" id="col-closed">
@@ -570,93 +576,15 @@
                     <h2>Closed</h2>
                     <span class="events-col-badge">Completed</span>
                 </div>
-                <div class="events-stack" id="events-closed-stack">
-<article class="event-card status-closed" data-phase="closed" data-ts="20261205" data-event-id="ev-dec05">
-                <div class="event-left-meta">
-                    <span class="event-status-badge badge-closed">Closed</span>
-                    <div class="event-date-box">05 DEC 2026</div>
-                </div>
-                <div>
-                    <h3>2027 Member ID &amp; Registry Verification Drive</h3>
-                    <div class="event-submeta">Dehradun HQ &amp; Online • Membership Desk</div>
-                    <p>Active member ID verification and credential issuance drive across Core Committee, Editorial, Creative, Audio &amp; Sound, and VFX &amp; CGI wings.</p>
-                    <span class="event-card-cta">Click for Full Details ↗</span>
-                </div>
-            </article>
-                </div>
+                <div class="events-stack" id="events-closed-stack"></div>
             </section>
 
             <section class="events-col-panel" id="col-upcoming">
                 <div class="events-col-header">
                     <h2>Upcoming</h2>
-                    <span class="events-col-badge">Up to 17 Feb</span>
+                    <span class="events-col-badge">Scheduled</span>
                 </div>
-                <div class="events-stack" id="events-upcoming-stack">
-<article class="event-card status-upcoming" data-phase="upcoming" data-ts="20270217" data-event-id="ev-feb17">
-                <div class="event-left-meta">
-                    <span class="event-status-badge badge-upcoming">Upcoming</span>
-                    <div class="event-date-box">17 FEB 2027</div>
-                </div>
-                <div>
-                    <h3>Garhwal &amp; Kumaon Chapter Roundtable</h3>
-                    <div class="event-submeta">Uttarakhand Chapters • Executive Council</div>
-                    <p>Regional coordination meetup covering district chapter updates, freelancer guidelines, and post-production calendars.</p>
-                    <span class="event-card-cta">Click for Full Details ↗</span>
-                </div>
-            </article>
-
-<article class="event-card status-upcoming" data-phase="upcoming" data-ts="20270210" data-event-id="ev-feb10">
-                <div class="event-left-meta">
-                    <span class="event-status-badge badge-upcoming">Upcoming</span>
-                    <div class="event-date-box">10 FEB 2027</div>
-                </div>
-                <div>
-                    <h3>VFX Compositing, 3D &amp; Motion Sprint</h3>
-                    <div class="event-submeta">Dehradun • VFX, CGI &amp; Motion Directorate (FEA-VX)</div>
-                    <p>Practical session on clean plates, rotoscoping precision, camera tracking, title animation, and VFX-to-editorial roundtrips.</p>
-                    <span class="event-card-cta">Click for Full Details ↗</span>
-                </div>
-            </article>
-
-<article class="event-card status-upcoming" data-phase="upcoming" data-ts="20270128" data-event-id="ev-jan28">
-                <div class="event-left-meta">
-                    <span class="event-status-badge badge-upcoming">Upcoming</span>
-                    <div class="event-date-box">28 JAN 2027</div>
-                </div>
-                <div>
-                    <h3>Sound Design, Foley &amp; Surround Mix Workshop</h3>
-                    <div class="event-submeta">Dehradun • Audio &amp; Sound Directorate (FEA-SD)</div>
-                    <p>Focused workshop on foley recording, dialogue cleanup, background score balance, and loudness/surround readiness for regional cinema.</p>
-                    <span class="event-card-cta">Click for Full Details ↗</span>
-                </div>
-            </article>
-
-<article class="event-card status-upcoming" data-phase="upcoming" data-ts="20270112" data-event-id="ev-jan12">
-                <div class="event-left-meta">
-                    <span class="event-status-badge badge-upcoming">Upcoming</span>
-                    <div class="event-date-box">12 JAN 2027</div>
-                </div>
-                <div>
-                    <h3>DI Color Grading &amp; Finishing Masterclass</h3>
-                    <div class="event-submeta">Dehradun • Editorial Directorate (FEA-ED)</div>
-                    <p>Hands-on session covering color-managed timelines, skin-tone consistency, HDR/SDR delivery checks, and theatrical finishing standards.</p>
-                    <span class="event-card-cta">Click for Full Details ↗</span>
-                </div>
-            </article>
-
-<article class="event-card status-upcoming" data-phase="upcoming" data-ts="20261223" data-event-id="ev-dec23">
-                <div class="event-left-meta">
-                    <span class="event-status-badge badge-upcoming">Upcoming</span>
-                    <div class="event-date-box">23 DEC 2026</div>
-                </div>
-                <div>
-                    <h3>Winter Showreel &amp; Creator Mixer</h3>
-                    <div class="event-submeta">Dehradun • Core Committee &amp; All Wings</div>
-                    <p>Year-end showcase of regional showreels, editing breakdowns, sound mixes, and VFX shots bringing together post-production artists.</p>
-                    <span class="event-card-cta">Click for Full Details ↗</span>
-                </div>
-            </article>
-                </div>
+                <div class="events-stack" id="events-upcoming-stack"></div>
             </section>
         </div>
     </main>
@@ -699,227 +627,126 @@
     </div>
 </div>
 
+<!-- Events Admin Login Modal -->
+<div id="ev-admin-login-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 500px; text-align: center;">
+        <span class="close-btn" id="close-ev-admin-login">×</span>
+        <div class="modal-header">
+            <h2>Events Admin Login</h2>
+            <p style="color: var(--accent-gold); font-size: 0.85rem; margin-top: 6px;">Authorized FEA Uttarakhand Officials Only</p>
+            <div class="divider" style="margin-bottom: 24px;"></div>
+        </div>
+        <form id="ev-admin-login-form" style="display: flex; flex-direction: column; gap: 15px; text-align: left;">
+            <label class="admin-field-label">Admin Wing</label>
+            <select id="ev-admin-role-select" class="glass-input" required>
+                <option value="" disabled selected>Select Admin Category</option>
+                <option value="Board of Directors">0. Executive Council</option>
+                <option value="Core Committee">1. Core Committee Member</option>
+                <option value="Editorial Directorate">2. Editorial Directorate</option>
+                <option value="Graphic Designer">3. Creative Directorate (GD)</option>
+                <option value="Audio & Sound Directorate">4. Audio &amp; Sound Directorate (SD)</option>
+                <option value="VFX, CGI & Motion Directorate">5. VFX, CGI &amp; Motion Directorate (VX)</option>
+            </select>
+
+            <label class="admin-field-label">Admin Login ID</label>
+            <input type="text" id="ev-admin-id-input" class="glass-input" placeholder="e.g. bod / cc / ed / gd / sd / vx" required autocomplete="off">
+
+            <label class="admin-field-label">Passcode</label>
+            <div class="password-input-wrap">
+                <input type="password" id="ev-admin-pass-input" class="glass-input" placeholder="Enter Admin Passcode" required style="padding-right: 76px;">
+                <button type="button" id="toggle-ev-admin-pass" class="toggle-pass-btn" aria-label="Show password">Show</button>
+            </div>
+
+            <p id="ev-admin-login-error" class="admin-error-msg" style="display: none;"></p>
+            <button type="submit" class="glass-btn" style="width: 100%; margin-top: 6px;">Verify &amp; Login</button>
+        </form>
+    </div>
+</div>
+
+<!-- Publish / Edit Event Modal -->
+<div id="post-event-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 640px; text-align: left;">
+        <span class="close-btn" id="close-post-event">×</span>
+        <div class="modal-header" style="text-align: center;">
+            <h2 id="post-event-modal-heading">Publish Official Event</h2>
+            <p id="ev-publisher-wing-badge" style="color: var(--accent-gold); font-size: 0.85rem; margin-top: 6px; letter-spacing: 1.5px; text-transform: uppercase;"></p>
+            <div class="divider" style="margin-bottom: 24px;"></div>
+        </div>
+        <form id="post-event-form" style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                <div>
+                    <label class="admin-field-label">Event Status *</label>
+                    <select id="ev-phase-select" class="glass-input" required>
+                        <option value="ongoing">Ongoing</option>
+                        <option value="upcoming" selected>Upcoming</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="admin-field-label">Event Date *</label>
+                    <input type="date" id="ev-date-iso-input" class="glass-input" required>
+                </div>
+            </div>
+
+            <div>
+                <label class="admin-field-label">Event Title *</label>
+                <input type="text" id="ev-title-input" class="glass-input" placeholder="e.g. DI Color Grading & Finishing Masterclass" required>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                <div>
+                    <label class="admin-field-label">City &amp; Wing Tagline *</label>
+                    <input type="text" id="ev-submeta-input" class="glass-input" placeholder="e.g. Dehradun • Editorial Directorate (FEA-ED)" required>
+                </div>
+                <div>
+                    <label class="admin-field-label">Venue / Mode *</label>
+                    <input type="text" id="ev-venue-input" class="glass-input" placeholder="e.g. Sahastradhara Road, Dehradun (UK)" required>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                <div>
+                    <label class="admin-field-label">Timing / Window *</label>
+                    <input type="text" id="ev-timing-input" class="glass-input" placeholder="e.g. 04:30 PM IST" required>
+                </div>
+                <div>
+                    <label class="admin-field-label">Lead / Coordinating Desk *</label>
+                    <input type="text" id="ev-lead-input" class="glass-input" placeholder="e.g. Core Committee & Event Logistics Desk" required>
+                </div>
+            </div>
+
+            <div>
+                <label class="admin-field-label">Event Description *</label>
+                <textarea id="ev-desc-input" class="glass-input" rows="3" placeholder="Write complete event summary..." required style="resize: vertical;"></textarea>
+            </div>
+
+            <div>
+                <label class="admin-field-label">Key Highlights / Bullet Points (One Per Line)</label>
+                <textarea id="ev-points-input" class="glass-input" rows="3" placeholder="Point 1&#10;Point 2&#10;Point 3" style="resize: vertical;"></textarea>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                <div>
+                    <label class="admin-field-label">Action Link URL (Optional)</label>
+                    <input type="text" id="ev-action-href-input" class="glass-input" placeholder="e.g. gala.html or notices.html">
+                </div>
+                <div>
+                    <label class="admin-field-label">Action Link Label (Optional)</label>
+                    <input type="text" id="ev-action-label-input" class="glass-input" placeholder="e.g. Get Gala VIP Pass ↗">
+                </div>
+            </div>
+
+            <button type="submit" id="post-event-submit-btn" class="glass-btn" style="width: 100%; margin-top: 8px;">Publish Event Live</button>
+        </form>
+    </div>
+</div>
+
+<div id="vote-toast" class="vote-toast"></div>
 <div id="site-modals"></div>
 <div id="site-footer"></div>
 
 <script src="components.js?v=47"></script>
 <script src="script.js?v=75"></script>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    const EVENT_DETAILS = {
-        "ev-dec10": {
-            status: "Ongoing",
-            badgeClass: "badge-ongoing",
-            date: "10 DEC 2026",
-            title: "5th Annual Creative Awards Gala & 4K Showcase",
-            submeta: "Dehradun • 5 Wings + 1 Council",
-            venue: "Sahastradhara Road, Dehradun (UK)",
-            timing: "04:00 PM Check-In • 04:30 PM Showreel & Gala",
-            lead: "Core Committee & Event Logistics Desk",
-            desc: "Flagship annual gathering bringing together editors, DI colorists, graphic designers, sound engineers, and VFX/CGI artists from across Uttarakhand for a 4K showreel screening and title conferment ceremony.",
-            points: [
-                "Red-carpet delegate check-in begins at 04:00 PM IST.",
-                "4K theatrical showreel showcase featuring regional cinema and post-production highlights.",
-                "Carry your issued Gala VIP Pass (JPG) and verified FEA Member ID at reception."
-            ],
-            actionHref: "gala.html",
-            actionLabel: "Get Gala VIP Pass ↗"
-        },
-        "ev-dec05": {
-            status: "Closed",
-            badgeClass: "badge-closed",
-            date: "05 DEC 2026",
-            title: "2027 Member ID & Registry Verification Drive",
-            submeta: "Dehradun HQ & Online • Membership Desk",
-            venue: "FEA Secretariat & Public Verification Portal",
-            timing: "Completed • Registry Updated for 2027",
-            lead: "Office of Membership Director",
-            desc: "State-wide credential audit and ID verification drive covering Core Committee (FEA-CC), Editorial (FEA-ED), Creative (FEA-GD), Audio & Sound (FEA-SD), and VFX & CGI (FEA-VX) members.",
-            points: [
-                "All active members validated for the 2027 registry cycle.",
-                "Production houses and studios can verify any Member ID publicly on the Verify ID desk."
-            ],
-            actionHref: "verify.html",
-            actionLabel: "Verify Member ID ↗"
-        },
-        "ev-feb17": {
-            status: "Upcoming",
-            badgeClass: "badge-upcoming",
-            date: "17 FEB 2027",
-            title: "Garhwal & Kumaon Chapter Roundtable",
-            submeta: "Uttarakhand Chapters • Executive Council",
-            venue: "Dehradun & Regional Chapter Hybrid Session",
-            timing: "11:00 AM IST",
-            lead: "Executive Council & Regional Chapters Desk",
-            desc: "Joint coordination roundtable bringing together district coordinators from Garhwal and Kumaon to review 2027 production schedules, studio partnerships, and freelancer credit guidelines.",
-            points: [
-                "District-level onboarding and mentorship plans for emerging editors and designers.",
-                "Review of standardized commercial rate cards and contract protection protocols."
-            ],
-            actionHref: "board.html",
-            actionLabel: "View Executive Council ↗"
-        },
-        "ev-feb10": {
-            status: "Upcoming",
-            badgeClass: "badge-upcoming",
-            date: "10 FEB 2027",
-            title: "VFX Compositing, 3D & Motion Sprint",
-            submeta: "Dehradun • VFX, CGI & Motion Directorate (FEA-VX)",
-            venue: "Dehradun Post-Production Lab",
-            timing: "02:00 PM IST",
-            lead: "VFX, CGI & Motion Directorate (FEA-VX)",
-            desc: "Hands-on technical sprint focused on Nuke node compositing, clean-plate reconstruction, sub-pixel camera tracking, and XML/EXR roundtrips with offline editorial.",
-            points: [
-                "Live breakdown of Himalayan set extensions, rotoscoping mattes, and title animation.",
-                "Open to verified FEA-VX, FEA-ED, and FEA-GD members."
-            ],
-            actionHref: "notices.html",
-            actionLabel: "Check Circulars ↗"
-        },
-        "ev-jan28": {
-            status: "Upcoming",
-            badgeClass: "badge-upcoming",
-            date: "28 JAN 2027",
-            title: "Sound Design, Foley & Surround Mix Workshop",
-            submeta: "Dehradun • Audio & Sound Directorate (FEA-SD)",
-            venue: "Dehradun Acoustic & Mix Suite",
-            timing: "02:30 PM IST",
-            lead: "Audio & Sound Directorate (FEA-SD)",
-            desc: "Practical audio post-production clinic covering organic foley recording, outdoor dialogue restoration, background score balancing, and -24 LKFS / surround mastering.",
-            points: [
-                "Hands-on demonstration of dialogue cleanup and multi-stem final mixdown.",
-                "Streaming and theatrical loudness compliance checklist for regional releases."
-            ],
-            actionHref: "notices.html",
-            actionLabel: "Check Circulars ↗"
-        },
-        "ev-jan12": {
-            status: "Upcoming",
-            badgeClass: "badge-upcoming",
-            date: "12 JAN 2027",
-            title: "DI Color Grading & Finishing Masterclass",
-            submeta: "Dehradun • Editorial Directorate (FEA-ED)",
-            venue: "Dehradun DI & Finishing Theater",
-            timing: "02:00 PM IST",
-            lead: "Editorial Directorate (FEA-ED)",
-            desc: "Comprehensive color science and finishing session covering ACEScct pipelines, multi-camera skin-tone matching, HDR/SDR deliverables, and DCP quality checks.",
-            points: [
-                "Practical node-tree structuring in DaVinci Resolve for theatrical and OTT masters.",
-                "Zero-artifact QC audit workflow prior to release lock."
-            ],
-            actionHref: "notices.html",
-            actionLabel: "Check Circulars ↗"
-        },
-        "ev-dec23": {
-            status: "Upcoming",
-            badgeClass: "badge-upcoming",
-            date: "23 DEC 2026",
-            title: "Winter Showreel & Creator Mixer",
-            submeta: "Dehradun • Core Committee & All Wings",
-            venue: "Dehradun, Uttarakhand",
-            timing: "04:00 PM IST",
-            lead: "Core Committee & All Directorates",
-            desc: "Year-end community showcase highlighting member showreels, before/after DI grades, sound design breakdowns, and VFX shots across Uttarakhand.",
-            points: [
-                "Open networking mixer connecting independent freelancers with regional directors and studios.",
-                "Showreel screening slots prioritized for verified 2027 FEA members."
-            ],
-            actionHref: "notices.html",
-            actionLabel: "View Notice Board ↗"
-        }
-    };
-
-    const modalEl = document.getElementById("event-detail-modal");
-    const closeModalBtn = document.getElementById("close-event-detail-modal");
-    const pills = document.querySelectorAll("#events-filter-pills .wing-pill");
-    const searchEl = document.getElementById("events-search-input");
-
-    function openEventModal(evId) {
-        const item = EVENT_DETAILS[evId];
-        if (!item || !modalEl) return;
-        const statusEl = document.getElementById("ev-modal-status");
-        if (statusEl) {
-            statusEl.textContent = item.status;
-            statusEl.className = "event-status-badge " + item.badgeClass;
-        }
-        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-        setTxt("ev-modal-date", item.date);
-        setTxt("ev-modal-title", item.title);
-        setTxt("ev-modal-submeta", item.submeta);
-        setTxt("ev-modal-venue", item.venue);
-        setTxt("ev-modal-timing", item.timing);
-        setTxt("ev-modal-lead", item.lead);
-        setTxt("ev-modal-desc", item.desc);
-
-        const ptsEl = document.getElementById("ev-modal-points");
-        if (ptsEl) {
-            ptsEl.innerHTML = (item.points || []).map(p => `<li>${p}</li>`).join("");
-        }
-        const linkEl = document.getElementById("ev-modal-action-link");
-        if (linkEl) {
-            linkEl.href = item.actionHref || "notices.html";
-            linkEl.textContent = item.actionLabel || "Open Related Portal ↗";
-        }
-        modalEl.classList.add("active");
-        modalEl.style.display = "flex";
-        document.body.style.overflow = "hidden";
-    }
-
-    function closeEventModal() {
-        if (!modalEl) return;
-        modalEl.classList.remove("active");
-        modalEl.style.display = "";
-        document.body.style.overflow = "auto";
-    }
-
-    ["events-ongoing-stack", "events-closed-stack", "events-upcoming-stack"].forEach(colId => {
-        const colEl = document.getElementById(colId);
-        if (!colEl) return;
-        const sorted = [...colEl.querySelectorAll(".event-card")].sort(
-            (a, b) => Number(b.getAttribute("data-ts") || 0) - Number(a.getAttribute("data-ts") || 0)
-        );
-        sorted.forEach(c => colEl.appendChild(c));
-    });
-
-    const cards = document.querySelectorAll("#events-list .event-card");
-    cards.forEach(card => {
-        card.addEventListener("click", () => {
-            const evId = card.getAttribute("data-event-id");
-            if (evId) openEventModal(evId);
-        });
-    });
-
-    closeModalBtn?.addEventListener("click", closeEventModal);
-    modalEl?.addEventListener("click", (e) => {
-        if (e.target === modalEl) closeEventModal();
-    });
-
-    let activePhase = "all";
-    let query = "";
-
-    function applyFilter() {
-        cards.forEach(card => {
-            const p = card.getAttribute("data-phase") || "";
-            const matchPhase = activePhase === "all" || p === activePhase;
-            const matchText = !query || card.innerText.toLowerCase().includes(query);
-            card.style.display = (matchPhase && matchText) ? "" : "none";
-        });
-    }
-
-    pills.forEach(btn => {
-        btn.addEventListener("click", () => {
-            pills.forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            activePhase = btn.getAttribute("data-phase") || "all";
-            applyFilter();
-        });
-    });
-
-    searchEl?.addEventListener("input", (e) => {
-        query = e.target.value.trim().toLowerCase();
-        applyFilter();
-    });
-});
-</script>
+<script src="events.js?v=1"></script>
 </body>
 </html>

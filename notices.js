@@ -561,7 +561,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (showingCountEl) showingCountEl.innerText = filtered.length;
         if (emptyStateEl) {
             emptyStateEl.innerText = all.length === 0
-                ? "No notices found in Firebase (fea_2026_notices) yet. Publish a notice to see it here."
+                ? "Loading notices from Firebase... Please wait 10 seconds for the results."
                 : "No matching notices found in the FEA archive.";
             emptyStateEl.style.display = filtered.length === 0 ? "block" : "none";
         }
