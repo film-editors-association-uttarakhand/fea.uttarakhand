@@ -1,0 +1,52 @@
+{
+  "name": "FEA Uttarakhand \u2014 Film Editor's Association",
+  "short_name": "FEA UK",
+  "description": "Official mobile app for Film Editor's Association (FEA), Uttarakhand \u2014 Notices, Events, Voting 2026 Results, Certifications & Member ID Verification.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#05060b",
+  "theme_color": "#0d3b4c",
+  "categories": [
+    "entertainment",
+    "productivity",
+    "social"
+  ],
+  "icons": [
+    {
+      "src": "./1000021500-modified.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./1000021500-modified.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Official Notices",
+      "short_name": "Notices",
+      "url": "./notices.html"
+    },
+    {
+      "name": "Live Events",
+      "short_name": "Events",
+      "url": "./events.html"
+    },
+    {
+      "name": "Verify Member ID",
+      "short_name": "Verify ID",
+      "url": "./verify.html"
+    },
+    {
+      "name": "Voting 2026 Results",
+      "short_name": "Results",
+      "url": "./voting.html"
+    }
+  ]
+}

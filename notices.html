@@ -846,6 +846,12 @@
 }
 
     </style>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d3b4c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="FEA UK">
+    <link rel="apple-touch-icon" href="1000021500-modified.png">
 </head>
 <body class="theme-notices">
 <header>
@@ -1290,5 +1296,6 @@
     </div>
 </div>
 <script>(function(){document.querySelectorAll('.fea-drop-btn').forEach(function(b){if(b.dataset.mobileBound)return;b.dataset.mobileBound='1';b.addEventListener('click',function(e){if(window.innerWidth<=980){e.preventDefault();e.stopPropagation();var p=b.closest('.fea-nav-dropdown');if(p)p.classList.toggle('open');}});});})();</script>
+<script src="pwa.js?v=1"></script>
 </body>
 </html>
