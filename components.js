@@ -206,7 +206,11 @@
   function applyOffset() {
     var hdr = document.querySelector("header");
     if (!hdr) return;
-    var h = Math.ceil(hdr.getBoundingClientRect().height || 102);
+    var h = Math.ceil(hdr.getBoundingClientRect().height || 60);
+    var tabBar = document.getElementById("fea-mobile-tab-bar");
+    if (tabBar && window.innerWidth <= 980) {
+      h += Math.ceil(tabBar.getBoundingClientRect().height || 46);
+    }
     document.documentElement.style.setProperty("--fea-header-height", h + "px");
   }
   if (document.readyState === "loading") {
