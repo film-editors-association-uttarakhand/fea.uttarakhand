@@ -9,7 +9,7 @@
     <meta property="og:description" content="Official circulars, directives, and announcements from the Film Editor's Association, Uttarakhand.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css?v=89">
+    <link rel="stylesheet" href="style.css?v=91">
     <style>
         .archive-hero,
         .apex-ribbon-wrap,
@@ -725,11 +725,23 @@
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
-            body > *:not(#official-circular-print-sheet) {
+            body > *:not(#official-circular-print-sheet),
+            header,
+            nav,
+            .nav-container,
+            .fea-mobile-tab-bar,
+            .fea-mobile-nav-strip,
+            .modal-overlay,
+            footer,
+            #fea-pwa-install-pill,
+            .back-to-top {
                 display: none !important;
+                visibility: hidden !important;
             }
             #official-circular-print-sheet {
                 display: block !important;
+                visibility: visible !important;
+                position: relative !important;
                 width: 100% !important;
                 box-sizing: border-box !important;
                 background: #fdfbf6 !important;
@@ -737,6 +749,7 @@
                 border-radius: 8px !important;
                 padding: 10px !important;
                 color: #0f172a !important;
+                z-index: 99999 !important;
             }
             #official-circular-print-sheet .letter-inner-border {
                 border: 1.5px solid #c59b27 !important;
@@ -1245,9 +1258,9 @@
     <p>© 2021-2026 Film Editor's Association. All Rights Reserved.</p>
 </footer>
 
-<script src="components.js?v=54"></script>
-<script src="script.js?v=80"></script>
-<script src="notices.js?v=18"></script>
+<script src="components.js?v=55"></script>
+<script src="script.js?v=81"></script>
+<script src="notices.js?v=19"></script>
 
 
 <!-- Isolated Official Letterhead Print / Save as PDF Sheet (Single Notice Only) -->
@@ -1298,5 +1311,18 @@
 </div>
 <script>(function(){document.querySelectorAll('.fea-drop-btn').forEach(function(b){if(b.dataset.mobileBound)return;b.dataset.mobileBound='1';b.addEventListener('click',function(e){if(window.innerWidth<=980){e.preventDefault();e.stopPropagation();var p=b.closest('.fea-nav-dropdown');if(p)p.classList.toggle('open');}});});})();</script>
 <script src="pwa.js?v=1"></script>
+
+<script>
+(function(){
+  function movePrintSheetToBodyRoot(){
+    var sheet = document.getElementById("official-circular-print-sheet");
+    if (sheet && sheet.parentElement !== document.body) {
+      document.body.appendChild(sheet);
+    }
+  }
+  window.addEventListener("beforeprint", movePrintSheetToBodyRoot);
+  document.addEventListener("DOMContentLoaded", movePrintSheetToBodyRoot);
+})();
+</script>
 </body>
 </html>
