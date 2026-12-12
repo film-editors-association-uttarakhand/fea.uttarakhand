@@ -516,8 +516,7 @@ document.addEventListener("DOMContentLoaded", () => {
             titleEl.innerText = featuredNotice.title || "";
         }
         if (descEl) {
-            const roleText = featuredNotice.designation ? ` (${escapeHTML(featuredNotice.designation)})` : "";
-            descEl.innerHTML = `Issued by <strong>${escapeHTML(featuredNotice.postedBy)}${roleText}</strong> • ${escapeHTML(getWingDisplayName(featuredNotice.adminType))} — Click to read full circular & access portal links.`;
+            descEl.innerHTML = `${escapeHTML(getWingDisplayName(featuredNotice.adminType))} — Click to read full circular & access portal links.`;
         }
     }
 
